@@ -780,5 +780,37 @@
     "מֵרְשׁוּת הַיָּחִיד לִרְשׁוּת הַיָּחִיד מַאי קָא עָבֵיד? אַבָּיֵי וְרָבָא דְּאָמְרִי תַּרְוַויְהוּ, וְאִיתֵּימָא רַב אַדָּא בַּר אַהֲבָה: מֵרְשׁוּת הַיָּחִיד לִרְשׁוּת הַיָּחִיד דֶּרֶךְ רְשׁוּת הָרַבִּים."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1376,
+  "h": 768,
+  "g": {
+   "intro": [
+    "sl-shabbat-49-01-9c931d.webp"
+   ],
+   "s1": [
+    "sl-shabbat-49-02-3cbb98.webp",
+    "sl-shabbat-49-03-8deb36.webp"
+   ],
+   "s2": [
+    "sl-shabbat-49-04-f216b9.webp",
+    "sl-shabbat-49-05-f9a949.webp",
+    "sl-shabbat-49-06-15cb1a.webp"
+   ],
+   "s3": [
+    "sl-shabbat-49-07-479776.webp",
+    "sl-shabbat-49-08-831b45.webp",
+    "sl-shabbat-49-09-a45b57.webp"
+   ],
+   "s4": [
+    "sl-shabbat-49-10-8eb1a9.webp",
+    "sl-shabbat-49-11-222989.webp",
+    "sl-shabbat-49-12-fdabee.webp"
+   ],
+   "end": [
+    "sl-shabbat-49-13-2166c3.webp"
+   ]
+  }
  }
 }
