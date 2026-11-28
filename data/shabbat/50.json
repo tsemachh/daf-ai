@@ -997,5 +997,41 @@
     "לֹא מִשּׁוּם כִּלְאַיִם, וְלֹא מִשּׁוּם שְׁבִיעִית, וְלֹא מִשּׁוּם מַעֲשֵׂר, וְנִיטָּלִין בְּשַׁבָּת! תְּיוּבְתָּא."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1376,
+  "h": 768,
+  "g": {
+   "intro": [
+    "sl-shabbat-50-01-c56cda.webp"
+   ],
+   "s1": [
+    "sl-shabbat-50-02-e60c38.webp"
+   ],
+   "s2": [
+    "sl-shabbat-50-03-62bc77.webp",
+    "sl-shabbat-50-04-d14c38.webp"
+   ],
+   "s3": [
+    "sl-shabbat-50-05-24bddd.webp",
+    "sl-shabbat-50-06-e47ce7.webp"
+   ],
+   "s4": [
+    "sl-shabbat-50-07-aa7762.webp"
+   ],
+   "s5": [
+    "sl-shabbat-50-08-959997.webp"
+   ],
+   "s6": [
+    "sl-shabbat-50-09-799ce8.webp"
+   ],
+   "s7": [
+    "sl-shabbat-50-10-4912c0.webp"
+   ],
+   "end": [
+    "sl-shabbat-50-11-e0f189.webp"
+   ]
+  }
  }
 }
