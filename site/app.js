@@ -693,7 +693,11 @@ function remK(){ return (parseFloat(getComputedStyle(document.documentElement).f
         var btns={};
         order.forEach(function(j){ var t=item.o[j];
           var b=document.createElement('button'); b.type='button'; b.className='opt'; b.dataset.j=j; setMath(b,t); btns[j]=b;
-          b.addEventListener('click',function(){
+          /* a tap counts only on the option it started on: if the page shifted under the finger (late fonts, a
+             re-align after load), the click lands on a neighbour — ignore it rather than mark the wrong answer */
+          b.addEventListener('pointerdown',function(){ d._pd=b; });
+          b.addEventListener('click',function(e){
+            if(e.isTrusted&&d._pd&&d._pd!==b){ d._pd=null; return; } d._pd=null;
             if(d.dataset.done) return; d.dataset.done=1;
             var ok=j===item.a, v=document.createElement('b'); v.className='qv '+(ok?'ok':'no'); v.textContent=ok?'✓ נכון.':'✗ לא בדיוק.';
             if(ok){b.classList.add('right'); right++;} else{b.classList.add('wrong'); btns[item.a].classList.add('right');}
@@ -720,7 +724,8 @@ function remK(){ return (parseFloat(getComputedStyle(document.documentElement).f
   addEventListener('hashchange',function(){ var t=document.getElementById(location.hash.slice(1)); if(t&&t.tagName==='DETAILS'&&!t.open){ t.open=true; t.scrollIntoView(); } });
   var arts=document.querySelectorAll('article.daf'); arts.forEach(function(a){a.hidden=false;}); jump();
   arts.forEach(function(a){ initDaf(a); if(window.__enrichDaf) window.__enrichDaf(a); });
-  jump(); if(location.hash){ requestAnimationFrame(function(){ requestAnimationFrame(jump); }); setTimeout(jump,450); }
+  jump(); if(location.hash){ var moved=false; ['pointerdown','wheel','keydown'].forEach(function(t){ addEventListener(t,function(){ moved=true; },{once:true,passive:true}); });
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ if(!moved) jump(); }); }); setTimeout(function(){ if(!moved) jump(); },450); }
 
 })();
 
