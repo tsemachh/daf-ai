@@ -1277,3 +1277,20 @@ details.aids>summary::after,details.flowd>summary::after{content:"";position:abs
 .card-links{display:flex;flex-wrap:wrap;gap:0.5rem;padding:0.5rem 1.125rem 0.625rem;background:var(--card);border:1px solid var(--line);border-top:1px dashed var(--line);border-radius:0 0 0.875rem 0.875rem}
 .card-links a{font-size:0.9375rem;font-weight:700;color:var(--accent);text-decoration:none;padding:0.25rem 0.625rem;border-radius:999px;background:var(--accent-soft);min-height:2.25rem;display:inline-flex;align-items:center}
 .card-links a:hover{text-decoration:underline}
+
+/* chapter break: a hard stop with the hadran, then the next chapter's opening */
+.perek-end{margin:3rem -0.5rem;padding:2rem 1.25rem 1.75rem;text-align:center;border-radius:1rem;
+  background:linear-gradient(180deg,var(--gold-soft),var(--card));border:2px solid var(--gold);
+  box-shadow:0 0 0 6px var(--paper),0 0 0 7px var(--line)}
+.perek-end .pe-orn{color:var(--gold);letter-spacing:.6em;font-size:.875rem;margin-bottom:.5rem}
+.perek-end .pe-k{display:block;font-size:.8125rem;font-weight:700;letter-spacing:.08em;color:var(--gold)}
+.perek-end .pe-h{font-family:var(--serif);font-size:2rem;font-weight:800;line-height:1.25;margin:.25rem 0 .75rem;color:var(--ink)}
+.perek-end .pe-t{font-family:var(--serif);font-size:1rem;color:var(--muted);max-width:32rem;margin:0 auto;line-height:1.7}
+.perek-end .pe-next{margin-top:1.5rem;padding-top:1.25rem;border-top:1px dashed var(--gold);display:flex;flex-direction:column;align-items:center;gap:.25rem}
+.perek-end .pe-n{font-family:var(--serif);font-size:1.5rem;font-weight:700;color:var(--accent)}
+.perek-end .pe-go{margin-top:.75rem;font:inherit;font-size:1rem;font-weight:700;color:#fff;background:var(--accent);border:0;border-radius:999px;padding:.55rem 1.25rem;cursor:pointer;text-decoration:none}
+.perek-end .pe-go:hover{filter:brightness(1.1)}
+:root[data-theme="dark"] .perek-end .pe-go{color:var(--paper)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .perek-end .pe-go{color:var(--paper)}}
+.perek-end + .sugya{margin-top:0}
+@media (max-width:420px){.perek-end .pe-h{font-size:1.625rem}.perek-end{margin-inline:-0.25rem}}

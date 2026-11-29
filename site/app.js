@@ -1593,3 +1593,10 @@ document.addEventListener('click',function(e){
   var hm=!hn&&location.hash.match(/^#(.+)-slides$/); if(hm){ var sid0=hm[1]===key?null:hm[1].slice(key.length+1); setTimeout(function(){ open('*',sid0); },300); }
   document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('.sl-btn'); if(!b||!art.contains(b)) return; open(b.dataset.sl); });
 })();
+
+/* chapter break: "ממשיכים לפרק החדש" scrolls to the first section of the new chapter */
+document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('.perek-end button.pe-go'); if(!b) return;
+  var n=b.closest('.perek-end').nextElementSibling; while(n&&!/^(SECTION)$/.test(n.tagName)) n=n.nextElementSibling;
+  if(n) n.scrollIntoView({behavior:'smooth',block:'start'});
+});

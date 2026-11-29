@@ -861,6 +861,64 @@ def lab_registry():
 
 LAB = {}
 
+PEREK_RE = re.compile(r"פרק\s+(?:(?!״)(\S+?)\s*)?(?:\(([^)]+)\)|״([^״]+)״)?(?=\s|$|,|—|–|·|\))")
+HADRAN_RE = re.compile(r"הדרן עלך\s+(?:פרק\s+)?([^״<.,]+)")
+HADRAN_TXT = ("הדרן עלך פרק {n} והדרך עלן, דעתן עלך ודעתך עלן, לא נתנשי מינך ולא תתנשי מינן — "
+              "לא בעלמא הדין ולא בעלמא דאתי.")
+
+
+def perakim(eyebrow):
+    """[(ordinal or '', name or '')] for each chapter the eyebrow mentions, in order."""
+    out = []
+    for m in PEREK_RE.finditer(eyebrow):
+        o, n = (m.group(1) or "").strip(), (m.group(2) or m.group(3) or "").strip()
+        if o in ("״",) or (not o and not n): continue
+        out.append((o, n))
+    return out
+
+
+def perek_breaks(d):
+    """{section index: (ended chapter name, next chapter (ord, name) or None, end of masechet)} for each section holding a הדרן."""
+    secs, per, out = d.get("sections", []), perakim(d.get("eyebrow", "")), {}
+    same = lambda a, b: bool(a and b) and (a.startswith(b) or b.startswith(a))
+    for i, s in enumerate(secs):
+        for st in s.get("steps") or []:
+            m = HADRAN_RE.search(re.sub(r"<[^>]+>", "", st.get("body", "")))
+            if not m: continue
+            name = m.group(1).strip().strip("״()").strip()
+            fin = "סליקא" in name
+            name = re.sub(r"\s*וסליקא.*$", "", name).strip()
+            j = next((x for x, (o, n) in enumerate(per) if same(n, name)), None)
+            if j is not None:
+                nxt = per[j + 1] if j + 1 < len(per) else None
+            else:
+                nxt = next(((o, n) for o, n in per if n and not same(n, name)), None)
+            fin = fin or ("סוף המסכת" in d.get("eyebrow", "") and nxt is None and i == len(secs) - 1)
+            out[i] = (name, nxt, fin)
+            break
+    return out
+
+
+def perek_divider(d, ended, nxt, end_of_mas, nxt_href, more):
+    """A hard stop between chapters: the hadran, then the opening of the next chapter (on this page or the next)."""
+    o, n = nxt or ("", "")
+    label = (f'פרק {esc(o)}' if o else "הפרק הבא") + (f" · {esc(n)}" if n else "")
+    if end_of_mas and not more:
+        go = '<div class="pe-next"><span class="pe-n">כאן מסתיימת המסכת</span></div>'
+    elif more:
+        go = (f'<div class="pe-next"><span class="pe-k">פותחים את</span><span class="pe-n">{label}</span>'
+              f'<button class="pe-go" type="button">ממשיכים לפרק החדש ↓</button></div>')
+    elif nxt_href:
+        go = (f'<div class="pe-next"><span class="pe-k">ממשיכים מחר</span><span class="pe-n">{label}</span>'
+              f'<a class="pe-go" href="{esc(nxt_href)}">הפרק מתחיל בדף הבא ←</a></div>')
+    else:
+        go = ""
+    return (f'\n<div class="perek-end" role="separator" aria-label="סיום פרק {esc(ended)}">'
+            f'<div class="pe-orn" aria-hidden="true">✦ ✦ ✦</div>'
+            f'<span class="pe-k">סיום פרק</span>'
+            f'<div class="pe-h">הדרן עלך {esc(ended)}</div>'
+            f'<p class="pe-t">{esc(HADRAN_TXT.format(n=ended))}</p>{go}</div>')
+
 
 def render_daf(d, prev, nxt, glossary, sources):
     key = d["key"]
@@ -884,7 +942,10 @@ def render_daf(d, prev, nxt, glossary, sources):
     nav = "\n".join(f'    <li><a href="#{key}-{n["id"]}"><span class="amud">{n["amud"]}</span>{n["title"]}</a></li>' for n in d["nav"])
     story = (f'<details class="storyline"><summary class="sl-h">הקדמה — הסיפור של הדף</summary>{"".join(f"<p>{x}</p>" for x in split_paras(d["storyline"], 160))}</details>'
              if d.get("storyline") else "")
-    sections = "\n\n".join(render_section(d, s) for s in d["sections"])
+    brk = perek_breaks(d)
+    nxt_href = f"../{nxt}/" if nxt else ""
+    sections = "\n\n".join(render_section(d, s) + (perek_divider(d, *brk[i], nxt_href, i < len(d["sections"]) - 1) if i in brk else "")
+                           for i, s in enumerate(d["sections"]))
     lk = list(d.get("links", []))
     ds = DAFSPOILER.get(d["slug"])
     if ds and d["daf"] in ds.get("dapim", []) and not any("dafspoiler.com" in l["href"] for l in lk):
