@@ -224,3 +224,33 @@
 2026-11-27 berachot/23 minutes=0.2 tokens=n/a changed=short lines in 47 steps (no measures needing a scale)
 2026-11-27 berachot/24 minutes=0.2 tokens=n/a changed=short lines in 43 steps (no measures needing a scale)
 2026-11-27 berachot/25 minutes=0.2 tokens=n/a changed=short lines in 35 steps; ד׳ אמות from עיקר vs מקום שפסק הריח (s4#1-2) would suit a to-scale fig
+2026-11-29 berachot/26 minutes=3.2 tokens=n/a changed=short lines in 35 steps; to-scale hours bars for זמני התפילות at the פלג המנחה step (s7)
+2026-11-29 berachot/27 minutes=0.2 tokens=n/a changed=short lines in 19 steps; to-scale hours: מוסף vs מנחה גדולה (s1 k6), מן/בקר times (s2 k9)
+2026-11-29 berachot/28 minutes=0.2 tokens=n/a changed=short lines in 20 steps (no measures needing a scale)
+2026-11-29 berachot/29 minutes=0.2 tokens=n/a changed=short lines in 19 steps (no measures needing a scale)
+2026-11-29 berachot/30 minutes=0.2 tokens=n/a changed=short lines in 17 steps (no measures needing a scale)
+2026-11-29 berachot/31 minutes=0.2 tokens=n/a changed=short lines in 30 steps (no measures needing a scale)
+2026-11-29 berachot/32 minutes=0.2 tokens=n/a changed=short lines in 25 steps; 3x3 hours too simple for a scale
+2026-11-29 berachot/33 minutes=0.2 tokens=n/a changed=short lines in 31 steps (no measures needing a scale)
+2026-11-29 berachot/34 minutes=0.1 tokens=n/a changed=short lines in 29 steps
+2026-11-29 berachot/35 minutes=0.1 tokens=n/a changed=short lines in 20 steps
+2026-11-29 berachot/36 minutes=0.1 tokens=n/a changed=short lines in 31 steps
+2026-11-29 berachot/37 minutes=0.1 tokens=n/a changed=short lines in 21 steps; s2 table row labels shortened
+2026-11-29 berachot/38 minutes=0.1 tokens=n/a changed=short lines in 20 steps
+2026-11-29 berachot/39 minutes=0.1 tokens=n/a changed=short lines in 16 steps
+2026-11-29 berachot/40 minutes=0.1 tokens=n/a changed=short lines in 20 steps
+2026-11-29 berachot/41 minutes=0.1 tokens=n/a changed=short lines in 18 steps; שיעורי שבעת המינים in different units, no scale
+2026-11-29 berachot/42 minutes=0.1 tokens=n/a changed=short lines in 29 steps
+2026-11-29 berachot/43 minutes=0.1 tokens=n/a changed=short lines in 18 steps
+2026-11-29 berachot/44 minutes=0.1 tokens=n/a changed=short lines in 16 steps; to-scale bars ביצה vs מידות סולת (s5 k2)
+2026-11-29 berachot/45 minutes=0.1 tokens=n/a changed=short lines in 34 steps
+2026-11-29 berachot/46 minutes=0.1 tokens=n/a changed=short lines in 15 steps
+2026-11-29 berachot/47 minutes=0.1 tokens=n/a changed=short lines in 29 steps
+2026-11-29 berachot/48 minutes=0.1 tokens=n/a changed=short lines in 17 steps
+2026-11-29 berachot/49 minutes=0.1 tokens=n/a changed=short lines in 25 steps; כזית/כביצה no stated ratio, no scale
+2026-11-29 berachot/50 minutes=0.1 tokens=n/a changed=short lines in 32 steps
+2026-11-29 berachot/51 minutes=0.1 tokens=n/a changed=short lines in 17 steps
+2026-11-29 berachot/52 minutes=0.1 tokens=n/a changed=short lines in 32 steps
+2026-11-29 berachot/53 minutes=0.1 tokens=n/a changed=short lines in 40 steps
+2026-11-29 berachot/54 minutes=0.1 tokens=n/a changed=short lines in 21 steps; Og aggada measures left without a scale
+2026-11-29 berachot/55 minutes=0.1 tokens=n/a changed=short lines in 25 steps; 22-year count already has calc
