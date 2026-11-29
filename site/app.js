@@ -708,6 +708,7 @@ function remK(){ return (parseFloat(getComputedStyle(document.documentElement).f
               sm.appendChild(document.createTextNode('סיימתם את החזרה: '+right+' מתוך '+Q.length+(right===Q.length?' — כל הכבוד!':'')));
               var nx=[].slice.call(art.querySelectorAll('.pager a')).filter(function(a){return a.textContent.indexOf('←')>=0})[0];
               if(nx){var a=document.createElement('a'); a.href=nx.href; a.className='btn'; a.textContent='לדף הבא ←'; sm.appendChild(a);}
+              if(window.dafShareAsk) window.dafShareAsk(sm,'quiz');
               box.appendChild(sm);
             }
           });
@@ -1605,3 +1606,26 @@ document.addEventListener('click',function(e){
   var n=b.closest('.perek-end').nextElementSibling; while(n&&!/^(SECTION)$/.test(n.tagName)) n=n.nextElementSibling;
   if(n) n.scrollIntoView({behavior:'smooth',block:'start'});
 });
+
+/* share with a chavruta: offered at a natural finish (quiz done, end of a chapter), at most once every few days,
+   never on a reader's first day. Uses the phone's share sheet, else WhatsApp. ?s=share marks shared links. */
+(function(){
+  var K='dafShare', DAY=864e5, GAP=3*DAY;
+  function st(){ try{ return JSON.parse(localStorage.getItem(K)||'{}')||{}; }catch(e){ return {}; } }
+  function put(o){ try{ localStorage.setItem(K,JSON.stringify(o)); }catch(e){} }
+  var S=st(); if(!S.first){ S.first=Date.now(); put(S); }
+  function may(){ var o=st(); return Date.now()-(o.first||Date.now())>=DAY && Date.now()-(o.asked||0)>=GAP; }
+  function title(){ var h=document.querySelector('article.daf:not([hidden]) h1')||document.querySelector('h1'); return h?h.textContent.trim():'הדף היומי'; }
+  function url(){ return location.origin+location.pathname+'?s=share'; }
+  function msg(kind){ return (kind==='perek'?'סיום פרק בדף היומי! מצטרפים לפרק הבא? ':'')+
+      'דפי חזרה ללימוד הדף היומי — הסבר סוגיה אחר סוגיה ושאלות חזרה, בחינם. '+title()+':'; }
+  function share(kind){ var t=msg(kind), u=url();
+    if(navigator.share){ navigator.share({title:title(),text:t,url:u}).catch(function(){}); return; }
+    window.open('https://wa.me/?text='+encodeURIComponent(t+' '+u),'_blank','noopener'); }
+  window.dafShareAsk=function(host,kind){ if(!may()) return;
+    var o=st(); o.asked=Date.now(); put(o);
+    var b=document.createElement('button'); b.type='button'; b.className='btn share-ask';
+    b.textContent=kind==='perek'?'📤 הזמינו חבר ללמוד איתכם את הפרק הבא':'📤 שלחו לחברותא את הדף של היום';
+    b.addEventListener('click',function(){ share(kind); }); host.appendChild(b); };
+  document.querySelectorAll('.perek-end').forEach(function(c){ var n=c.querySelector('.pe-next')||c; window.dafShareAsk(n,'perek'); });
+})();

@@ -1297,3 +1297,7 @@ details.aids>summary::after,details.flowd>summary::after{content:"";position:abs
 /* review questions sit beside the deck at the top of the page */
 .meta .q-page{display:inline-flex;align-items:center;min-height:1.75rem;padding:0.125rem 0.625rem;margin-inline-start:0.375rem;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font-size:0.8125rem;font-weight:700;text-decoration:none;white-space:nowrap}
 .meta .q-page:hover{border-color:var(--accent);color:var(--accent)}
+/* "send to a chavruta" — offered at the end of the quiz and at a chapter's end */
+.share-ask{display:inline-flex;align-items:center;gap:0.375rem;margin-top:0.75rem;min-height:2.5rem;padding:0 1rem;border:1px solid var(--accent);border-radius:999px;background:none;color:var(--accent);font:inherit;font-weight:700;cursor:pointer}
+.qsum .share-ask{margin-inline-start:0.5rem}
+.perek-end .share-ask{margin-top:0.5rem}
