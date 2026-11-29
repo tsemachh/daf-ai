@@ -976,7 +976,7 @@ def render_daf(d, prev, nxt, glossary, sources):
   {f'<div class="eyebrow">{esc(eyebrow)}</div>' if eyebrow else ''}
   <div class="titlerow"><h1>{esc(d['title'])}</h1><span class="tmeta">{f'<span class="perek">{esc(perek)}</span>' if perek else ''}{f'<span>{mins}</span>' if mins else ''}<a class="src" target="_blank" rel="noopener" href="https://www.sefaria.org/{d['tractate']}.{d['daf']}a?lang=he">ספריא</a></span></div>
   <p class="thesis">{d['thesis']}</p>
-  <div class="meta">{meta}{'<button class="sl-btn sl-page" type="button" data-sl="*" title="מצגת לדף — למלמדים: תרשימים של כל הסוגיות">📊 מצגת הדף</button>' if d.get("slides") else ""}<span class="sec-tools pg-tools"></span></div>
+  <div class="meta">{meta}{f'<a class="q-page" href="#{key}-quiz" title="שאלות הבנה על הדף — בסוף הדף">✎ שאלות הבנה ({len(d["quiz"])})</a>' if d.get("quiz") else ""}{'<button class="sl-btn sl-page" type="button" data-sl="*" title="מצגת לדף — למלמדים: תרשימים של כל הסוגיות">📊 מצגת הדף</button>' if d.get("slides") else ""}<span class="sec-tools pg-tools"></span></div>
   <div class="legend"><span class="lg-gem">״לשון הגמרא״</span><span>ביאור</span><span class="lp">חכם</span><span class="lt">מושג</span><span>— הקש על מילה מסומנת או על ציטוט להסבר</span></div>
   <div class="controls">
     <button class="btn btn-ic" data-role="prefs" aria-expanded="false" type="button" aria-label="הגדרות" title="הגדרות">⚙</button>
@@ -991,7 +991,6 @@ def render_daf(d, prev, nxt, glossary, sources):
 {nav}
   </ol>
 </nav>
-<div class="to-quiz-row"><a class="to-quiz" href="#{key}-quiz">✎ שאלות הבנה על הדף — בסוף הדף ↓</a>{'<button class="to-quiz sl-btn" type="button" data-sl="*">📊 מצגת הדף — לחזרה מהירה</button>' if d.get("slides") else ""}</div>
 {sw_top}
 {story}
 

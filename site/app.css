@@ -1294,3 +1294,6 @@ details.aids>summary::after,details.flowd>summary::after{content:"";position:abs
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .perek-end .pe-go{color:var(--paper)}}
 .perek-end + .sugya{margin-top:0}
 @media (max-width:420px){.perek-end .pe-h{font-size:1.625rem}.perek-end{margin-inline:-0.25rem}}
+/* review questions sit beside the deck at the top of the page */
+.meta .q-page{display:inline-flex;align-items:center;min-height:1.75rem;padding:0.125rem 0.625rem;margin-inline-start:0.375rem;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font-size:0.8125rem;font-weight:700;text-decoration:none;white-space:nowrap}
+.meta .q-page:hover{border-color:var(--accent);color:var(--accent)}

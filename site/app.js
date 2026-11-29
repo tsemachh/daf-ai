@@ -716,7 +716,7 @@ function remK(){ return (parseFloat(getComputedStyle(document.documentElement).f
         d.appendChild(opts); d.appendChild(fb); box.appendChild(d);
       });
     }
-    render(); var rs=art.querySelector('[data-role="resetQuiz"]'); if(rs) rs.addEventListener('click',render);
+    render(); var rs=art.querySelector('[data-role="resetQuiz"]'); if(rs) rs.addEventListener('click',function(){ render(); var f=box&&box.querySelector('.qitem'); if(f) f.scrollIntoView({behavior:'smooth',block:'center'}); });
   }
   /* a link to a sugya (#…-s6): jump there first, before the page's heavy setup, then re-align once the setup and
      lazy-rendered sections above it have settled */
