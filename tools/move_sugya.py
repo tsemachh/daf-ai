@@ -56,6 +56,7 @@ def split_chars(ref):
     m = RX.match(ref or '')
     if not m or m[2] == m[5]: return None
     slug = SL[m[1]]; d1, a1, x1, d2, a2, x2 = int(m[2]), m[3], int(m[4]), int(m[5]), m[6], int(m[7])
+    if d2 - d1 >= 2: return None  # spans a whole middle daf, which holds it; no two-daf split to judge
     L = R = 0
     for am in (['a', 'b'] if a1 == 'a' else ['b']):
         z = seglens(slug, d1, am)
