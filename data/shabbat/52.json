@@ -922,5 +922,37 @@
     "הָא תַּרְגְּמַהּ אַבָּיֵי אַלִּיבָּא דְּרָבָא — בְּגֻלְמֵי."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1376,
+  "h": 768,
+  "g": {
+   "intro": [
+    "sl-shabbat-52-01-2b8585.webp"
+   ],
+   "s1": [
+    "sl-shabbat-52-02-d1edfc.webp"
+   ],
+   "s2": [
+    "sl-shabbat-52-03-497e76.webp",
+    "sl-shabbat-52-04-c9c700.webp"
+   ],
+   "s3": [
+    "sl-shabbat-52-05-53af7f.webp",
+    "sl-shabbat-52-06-a8b106.webp"
+   ],
+   "s4": [
+    "sl-shabbat-52-07-02ae34.webp",
+    "sl-shabbat-52-08-0fd3e5.webp"
+   ],
+   "s5": [
+    "sl-shabbat-52-09-b82be9.webp",
+    "sl-shabbat-52-10-65aeda.webp"
+   ],
+   "end": [
+    "sl-shabbat-52-11-e76b1e.webp"
+   ]
+  }
  }
 }
