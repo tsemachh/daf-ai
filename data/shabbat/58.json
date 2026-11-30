@@ -930,5 +930,38 @@
     "הוֹאִיל וְרָאוּי לְהַקִּישׁוֹ עַל גַּבֵּי חֶרֶס."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1376,
+  "h": 768,
+  "g": {
+   "intro": [
+    "sl-shabbat-58-01-77f201.webp"
+   ],
+   "s1": [
+    "sl-shabbat-58-02-e25176.webp",
+    "sl-shabbat-58-03-791a77.webp"
+   ],
+   "s2": [
+    "sl-shabbat-58-04-60b1c9.webp",
+    "sl-shabbat-58-05-b7aaf7.webp",
+    "sl-shabbat-58-06-1964d4.webp"
+   ],
+   "s3": [
+    "sl-shabbat-58-07-6cdfdb.webp"
+   ],
+   "s4": [
+    "sl-shabbat-58-08-28172a.webp",
+    "sl-shabbat-58-09-a33ae3.webp"
+   ],
+   "s5": [
+    "sl-shabbat-58-10-90fd7c.webp",
+    "sl-shabbat-58-11-29632e.webp"
+   ],
+   "end": [
+    "sl-shabbat-58-12-f53f96.webp"
+   ]
+  }
  }
 }
