@@ -1221,5 +1221,42 @@
     "שִׁית זוֹנָה וּנְצוּרַת לֵב״."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1376,
+  "h": 768,
+  "g": {
+   "intro": [
+    "sl-shabbat-53-01-732a1c.webp"
+   ],
+   "s1": [
+    "sl-shabbat-53-02-0bcd05.webp"
+   ],
+   "s2": [
+    "sl-shabbat-53-03-12faee.webp"
+   ],
+   "s3": [
+    "sl-shabbat-53-04-f8ade7.webp"
+   ],
+   "s4": [
+    "sl-shabbat-53-05-b8b755.webp"
+   ],
+   "s5": [
+    "sl-shabbat-53-06-5801bb.webp"
+   ],
+   "s6": [
+    "sl-shabbat-53-07-1c82a2.webp"
+   ],
+   "s7": [
+    "sl-shabbat-53-08-1f7e18.webp"
+   ],
+   "s8": [
+    "sl-shabbat-53-09-2780f5.webp"
+   ],
+   "end": [
+    "sl-shabbat-53-10-0967aa.webp"
+   ]
+  }
  }
 }
