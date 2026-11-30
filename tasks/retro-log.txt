@@ -254,3 +254,33 @@
 2026-11-29 berachot/53 minutes=0.1 tokens=n/a changed=short lines in 40 steps
 2026-11-29 berachot/54 minutes=0.1 tokens=n/a changed=short lines in 21 steps; Og aggada measures left without a scale
 2026-11-29 berachot/55 minutes=0.1 tokens=n/a changed=short lines in 25 steps; 22-year count already has calc
+2026-11-30 berachot/56 minutes=0.1 tokens=n/a changed=short lines in 38 steps (no measures needing a scale)
+2026-11-30 berachot/57 minutes=0.1 tokens=n/a changed=short lines in 13 steps (no measures needing a scale)
+2026-11-30 berachot/58 minutes=0.1 tokens=n/a changed=short lines in 21 steps (no measures needing a scale)
+2026-11-30 berachot/59 minutes=0.1 tokens=n/a changed=short lines in 16 steps (no measures needing a scale)
+2026-11-30 berachot/60 minutes=0.1 tokens=n/a changed=short lines in 33 steps (no measures needing a scale)
+2026-11-30 berachot/61 minutes=0.1 tokens=n/a changed=short lines in 25 steps (no measures needing a scale)
+2026-11-30 berachot/62 minutes=0.3 tokens=n/a changed=short lines in 25 steps; table of the two distance traditions moved inline to s4#1
+2026-11-30 berachot/63 minutes=0.3 tokens=n/a changed=short lines in 26 steps; new calc of עובד אדום's 62 (8 + 9×6) at s9#8
+2026-11-30 berachot/64 minutes=0.1 tokens=n/a changed=short lines in 12 steps (no measures needing a scale)
+2026-11-30 shabbat/2 minutes=0.1 tokens=n/a changed=short lines in 17 steps (no measures needing a scale)
+2026-11-30 shabbat/3 minutes=0.1 tokens=n/a changed=short lines in 24 steps (no measures needing a scale)
+2026-11-30 shabbat/4 minutes=0.1 tokens=n/a changed=short lines in 8 steps (no measures needing a scale)
+2026-11-30 shabbat/5 minutes=0.1 tokens=n/a changed=short lines in 39 steps (no measures needing a scale)
+2026-11-30 shabbat/6 minutes=0.1 tokens=n/a changed=short lines in 31 steps (no measures needing a scale)
+2026-11-30 shabbat/7 minutes=0.1 tokens=n/a changed=short lines in 24 steps (no measures needing a scale)
+2026-11-30 shabbat/8 minutes=0.3 tokens=n/a changed=short lines in 32 steps; new scale of the inverted hive (7+ vs 7.5 טפחים, bottom vs the 10 line) at s2#4
+2026-11-30 sukkah/20 minutes=0.1 tokens=n/a changed=short lines in 18 steps (no measures needing a scale)
+2026-11-30 sukkah/21 minutes=0.1 tokens=n/a changed=short lines in 16 steps (no measures needing a scale)
+2026-11-30 sukkah/22 minutes=0.3 tokens=n/a changed=short lines in 19 steps; levud / חבוט רמי drawing moved inline to s2#1
+2026-11-30 sukkah/23 minutes=0.1 tokens=n/a changed=short lines in 9 steps (no measures needing a scale)
+2026-11-30 sukkah/24 minutes=0.3 tokens=n/a changed=short lines in 24 steps; trees-as-walls drawings moved inline to s3#5
+2026-11-30 sukkah/25 minutes=0.1 tokens=n/a changed=short lines in 29 steps (no measures needing a scale)
+2026-11-30 sukkah/26 minutes=0.1 tokens=n/a changed=short lines in 30 steps (no measures needing a scale)
+2026-11-30 sukkah/27 minutes=0.1 tokens=n/a changed=short lines in 20 steps (no measures needing a scale)
+2026-11-30 sukkah/28 minutes=0.1 tokens=n/a changed=short lines in 30 steps (no measures needing a scale)
+2026-11-30 sukkah/29 minutes=0.1 tokens=n/a changed=short lines in 17 steps (no measures needing a scale)
+2026-11-30 beitzah/35 minutes=0.1 tokens=n/a changed=short lines in 43 steps (no measures needing a scale)
+2026-11-30 bechorot/60 minutes=0.1 tokens=n/a changed=short lines in 31 steps (no measures needing a scale)
+2026-11-30 bechorot/59 minutes=0.3 tokens=n/a changed=short lines in 26 steps; drawing of the two-door pen moved inline to s3#0
+2026-11-30 bechorot/58 minutes=0.3 tokens=n/a changed=short lines in 23 steps; seq of the tithing order moved inline to s4#0; s3 table heads shortened (rule 10), reasons to its note
