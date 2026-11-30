@@ -724,5 +724,36 @@
     "אוֹ דִלְמָא, אֲפִילּוּ לְמַאן דְּאָמַר אֵין מַעֲרִימִין בִּדְלֵיקָה, הָתָם — דֶּרֶךְ הוֹצָאָה בְּכָךְ, אֲבָל הָכָא — אֵין דֶּרֶךְ הוֹצָאָה בְּכָךְ, אֵימָא שַׁפִּיר דָּמֵי. תֵּיקוּ."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1376,
+  "h": 768,
+  "g": {
+   "intro": [
+    "sl-shabbat-65-01-526b6b.webp"
+   ],
+   "s1": [
+    "sl-shabbat-65-02-2c05df.webp",
+    "sl-shabbat-65-03-045c7e.webp"
+   ],
+   "s2": [
+    "sl-shabbat-65-04-06ab09.webp",
+    "sl-shabbat-65-05-26fbb6.webp"
+   ],
+   "s3": [
+    "sl-shabbat-65-06-ebcb60.webp"
+   ],
+   "s4": [
+    "sl-shabbat-65-07-8f3778.webp",
+    "sl-shabbat-65-08-4aa12f.webp"
+   ],
+   "s5": [
+    "sl-shabbat-65-09-43cd83.webp"
+   ],
+   "end": [
+    "sl-shabbat-65-10-03ca7b.webp"
+   ]
+  }
  }
 }
