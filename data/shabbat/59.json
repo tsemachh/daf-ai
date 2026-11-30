@@ -768,5 +768,34 @@
     "וְלֹא בְּקַטְלָא. מַאי קַטְלָא — מְנַקְּטָא פָּארֵי. נְזָמִים — נִזְמֵי הָאָף."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1376,
+  "h": 768,
+  "g": {
+   "s1": [
+    "sl-shabbat-59-02-88a0d5.webp",
+    "sl-shabbat-59-03-ebc91d.webp",
+    "sl-shabbat-59-04-b95dc4.webp",
+    "sl-shabbat-59-05-2bd679.webp"
+   ],
+   "s2": [
+    "sl-shabbat-59-06-054056.webp"
+   ],
+   "s3": [
+    "sl-shabbat-59-07-a7876c.webp",
+    "sl-shabbat-59-08-49fc6f.webp"
+   ],
+   "s4": [
+    "sl-shabbat-59-09-c4c69e.webp"
+   ],
+   "s5": [
+    "sl-shabbat-59-10-8e371b.webp"
+   ],
+   "end": [
+    "sl-shabbat-59-11-c63ae5.webp"
+   ]
+  }
  }
 }
