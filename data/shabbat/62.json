@@ -981,5 +981,39 @@
     "״וַה׳ פׇּתְהֵן יְעָרֶה״. רַב וּשְׁמוּאֵל, חַד אָמַר: שֶׁנִּשְׁפְּכוּ כְּקִיתוֹן, וְחַד אָמַר: שֶׁנַּעֲשׂוּ פִּתְחֵיהֶן כְּיַעַר."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1376,
+  "h": 768,
+  "g": {
+   "intro": [
+    "sl-shabbat-62-01-acea0d.webp"
+   ],
+   "s1": [
+    "sl-shabbat-62-02-0edf50.webp"
+   ],
+   "s2": [
+    "sl-shabbat-62-03-aed3d0.webp"
+   ],
+   "s3": [
+    "sl-shabbat-62-04-a04903.webp"
+   ],
+   "s4": [
+    "sl-shabbat-62-05-33f7cd.webp"
+   ],
+   "s5": [
+    "sl-shabbat-62-06-ba217a.webp"
+   ],
+   "s6": [
+    "sl-shabbat-62-07-b705e0.webp"
+   ],
+   "s7": [
+    "sl-shabbat-62-08-137cc5.webp"
+   ],
+   "end": [
+    "sl-shabbat-62-09-eb329a.webp"
+   ]
+  }
  }
 }
