@@ -896,5 +896,35 @@
     "הדרן עלך במה בהמה"
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1376,
+  "h": 768,
+  "g": {
+   "intro": [
+    "sl-shabbat-56-01-c41269.webp"
+   ],
+   "s1": [
+    "sl-shabbat-56-02-4f9e21.webp"
+   ],
+   "s2": [
+    "sl-shabbat-56-03-7f7e05.webp"
+   ],
+   "s3": [
+    "sl-shabbat-56-04-477bf6.webp",
+    "sl-shabbat-56-05-fe044c.webp"
+   ],
+   "s4": [
+    "sl-shabbat-56-06-28e3e2.webp",
+    "sl-shabbat-56-07-88e954.webp"
+   ],
+   "s5": [
+    "sl-shabbat-56-08-02973a.webp"
+   ],
+   "end": [
+    "sl-shabbat-56-09-8bacfb.webp"
+   ]
+  }
  }
 }
