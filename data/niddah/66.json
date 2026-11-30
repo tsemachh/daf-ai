@@ -895,5 +895,42 @@
   }
  ],
  "footer": "נוצר על ידי סוכן AI (Claude) ונבדק אוטומטית מול לשון הגמרא — מומלץ לעיין במקור. ההסבר נכתב כעזר ללימוד ואינו מחליף עיון בגמרא ובמפרשים. להלכה למעשה — יש לשאול רב.",
- "to_next": "Niddah.66b.11-11"
+ "to_next": "Niddah.66b.11-11",
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1376,
+  "h": 768,
+  "g": {
+   "intro": [
+    "sl-niddah-66-01-673713.webp"
+   ],
+   "s1": [
+    "sl-niddah-66-02-f131cf.webp"
+   ],
+   "s2": [
+    "sl-niddah-66-03-c4789f.webp"
+   ],
+   "s3": [
+    "sl-niddah-66-04-8569d4.webp"
+   ],
+   "s4": [
+    "sl-niddah-66-05-caa81d.webp"
+   ],
+   "s5": [
+    "sl-niddah-66-06-1c8da5.webp"
+   ],
+   "s6": [
+    "sl-niddah-66-07-a58bb5.webp"
+   ],
+   "s7": [
+    "sl-niddah-66-08-51028c.webp"
+   ],
+   "s8": [
+    "sl-niddah-66-09-e4a144.webp"
+   ],
+   "end": [
+    "sl-niddah-66-10-a6e934.webp"
+   ]
+  }
+ }
 }
