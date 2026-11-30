@@ -829,5 +829,42 @@
     "אַב מְלָאכָה וּמְלָאכָה. הָעוֹשֶׂה מְלָאכוֹת הַרְבֵּה מֵעֵין מְלָאכָה אַחַת, אֵינוֹ חַיָּיב אֶלָּא חַטָּאת אַחַת."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1376,
+  "h": 768,
+  "g": {
+   "intro": [
+    "sl-shabbat-67-01-4b3e06.webp"
+   ],
+   "s1": [
+    "sl-shabbat-67-02-5785b6.webp"
+   ],
+   "s2": [
+    "sl-shabbat-67-03-21a221.webp"
+   ],
+   "s3": [
+    "sl-shabbat-67-04-050d10.webp"
+   ],
+   "s4": [
+    "sl-shabbat-67-05-7d6c49.webp"
+   ],
+   "s5": [
+    "sl-shabbat-67-06-0d97d2.webp"
+   ],
+   "s6": [
+    "sl-shabbat-67-07-88bfe8.webp"
+   ],
+   "s7": [
+    "sl-shabbat-67-08-154d63.webp"
+   ],
+   "s8": [
+    "sl-shabbat-67-09-ac9506.webp"
+   ],
+   "end": [
+    "sl-shabbat-67-10-561d26.webp"
+   ]
+  }
  }
 }
