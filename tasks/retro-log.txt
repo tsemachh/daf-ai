@@ -284,3 +284,33 @@
 2026-11-30 bechorot/60 minutes=0.1 tokens=n/a changed=short lines in 31 steps (no measures needing a scale)
 2026-11-30 bechorot/59 minutes=0.3 tokens=n/a changed=short lines in 26 steps; drawing of the two-door pen moved inline to s3#0
 2026-11-30 bechorot/58 minutes=0.3 tokens=n/a changed=short lines in 23 steps; seq of the tithing order moved inline to s4#0; s3 table heads shortened (rule 10), reasons to its note
+2026-11-30 bechorot/57 minutes=0.1 tokens=n/a changed=short lines in 21 steps (no measures needing a scale)
+2026-11-30 bechorot/56 minutes=0.1 tokens=n/a changed=short lines in 17 steps (no measures needing a scale)
+2026-11-30 bechorot/55 minutes=0.1 tokens=n/a changed=short lines in 23 steps (no measures needing a scale)
+2026-11-30 bechorot/54 minutes=0.5 tokens=n/a changed=short lines in 25 steps; herd-distance drawing moved inline to s3#10
+2026-11-30 bechorot/53 minutes=0.1 tokens=n/a changed=short lines in 14 steps (no measures needing a scale)
+2026-11-30 bechorot/52 minutes=0.1 tokens=n/a changed=short lines in 16 steps (no measures needing a scale)
+2026-11-30 bechorot/51 minutes=0.1 tokens=n/a changed=short lines in 22 steps (no measures needing a scale)
+2026-11-30 bechorot/50 minutes=0.1 tokens=n/a changed=short lines in 17 steps (no measures needing a scale)
+2026-11-30 bechorot/49 minutes=0.5 tokens=n/a changed=short lines in 27 steps; Rabbi Yochanan's calc moved inline to s5#9
+2026-11-30 bechorot/48 minutes=0.1 tokens=n/a changed=short lines in 29 steps (no measures needing a scale)
+2026-11-30 bechorot/47 minutes=0.1 tokens=n/a changed=short lines in 16 steps (no measures needing a scale)
+2026-11-30 bechorot/46 minutes=0.1 tokens=n/a changed=short lines in 13 steps (no measures needing a scale)
+2026-11-30 bechorot/45 minutes=0.1 tokens=n/a changed=short lines in 21 steps (no measures needing a scale)
+2026-11-30 bechorot/44 minutes=0.5 tokens=n/a changed=short lines in 19 steps; new scale of Rav Shimi's objection (3 vs 10 of one's own cubits) at s3#2
+2026-11-30 bechorot/43 minutes=0.1 tokens=n/a changed=short lines in 25 steps (no measures needing a scale)
+2026-11-30 bechorot/42 minutes=0.1 tokens=n/a changed=short lines in 22 steps (no measures needing a scale)
+2026-11-30 bechorot/41 minutes=0.1 tokens=n/a changed=short lines in 36 steps (no measures needing a scale)
+2026-11-30 bechorot/40 minutes=0.1 tokens=n/a changed=short lines in 23 steps (no measures needing a scale)
+2026-11-30 bechorot/39 minutes=0.5 tokens=n/a changed=short lines in 24 steps; section scale split into three and placed at its steps (s8#0 אצבע, #3 ציצית, #6 the Shushan cubits)
+2026-11-30 bechorot/38 minutes=0.1 tokens=n/a changed=short lines in 29 steps (no measures needing a scale)
+2026-11-30 bechorot/37 minutes=0.1 tokens=n/a changed=short lines in 23 steps (no measures needing a scale)
+2026-11-30 bechorot/36 minutes=0.1 tokens=n/a changed=short lines in 36 steps (no measures needing a scale)
+2026-11-30 bechorot/35 minutes=0.1 tokens=n/a changed=short lines in 22 steps (no measures needing a scale)
+2026-11-30 bechorot/34 minutes=0.1 tokens=n/a changed=short lines in 10 steps (no measures needing a scale)
+2026-11-30 bechorot/33 minutes=0.1 tokens=n/a changed=short lines in 19 steps (no measures needing a scale)
+2026-11-30 bechorot/32 minutes=0.1 tokens=n/a changed=short lines in 14 steps (no measures needing a scale)
+2026-11-30 bechorot/31 minutes=0.1 tokens=n/a changed=short lines in 21 steps (no measures needing a scale)
+2026-11-30 bechorot/30 minutes=0.1 tokens=n/a changed=short lines in 28 steps (no measures needing a scale)
+2026-11-30 bechorot/29 minutes=0.1 tokens=n/a changed=short lines in 15 steps (no measures needing a scale)
+2026-11-30 bechorot/28 minutes=0.5 tokens=n/a changed=short lines in 22 steps; new scale of the fifteen-day baraita (15 / 15+15 / 15+30 days from the blemish) at s2#6
