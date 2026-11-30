@@ -692,5 +692,39 @@
     "אָמַר רַב הוּנָא: עֲנִיּוֹת עוֹשִׂין אוֹתָן שֶׁל מִינֵי צִבְעוֹנִין, עֲשִׁירוֹת עוֹשִׂין אוֹתָן שֶׁל כֶּסֶף וְשֶׁל זָהָב."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1376,
+  "h": 768,
+  "g": {
+   "intro": [
+    "sl-shabbat-57-01-6f48d8.webp"
+   ],
+   "s1": [
+    "sl-shabbat-57-02-be3f7e.webp"
+   ],
+   "s2": [
+    "sl-shabbat-57-03-dfac0a.webp",
+    "sl-shabbat-57-04-84caa6.webp",
+    "sl-shabbat-57-05-1561ea.webp"
+   ],
+   "s3": [
+    "sl-shabbat-57-06-a86ddf.webp",
+    "sl-shabbat-57-07-3b429c.webp",
+    "sl-shabbat-57-08-3a8861.webp"
+   ],
+   "s4": [
+    "sl-shabbat-57-09-f7c139.webp",
+    "sl-shabbat-57-10-c88fad.webp"
+   ],
+   "s5": [
+    "sl-shabbat-57-11-16e796.webp",
+    "sl-shabbat-57-12-b315aa.webp"
+   ],
+   "end": [
+    "sl-shabbat-57-13-3c6f5a.webp"
+   ]
+  }
  }
 }
