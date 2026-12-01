@@ -232,3 +232,5 @@ Ids: `s1`, `s2`, … in order. `kind` is "sugya" for every section. `hideable`: 
 Write sugya by sugya into the output file (re-write the file after each sugya, so a stop loses nothing).
 Then ONE re-read against pack.md: every segment covered, every move its own step, `p` and `type` right,
 every step has `seg`. Fix and stop. Reply with: sections, steps, and one line per segment you were unsure of.
+
+- Never write source markers such as "(S)" or "(R)" in step text — they are pack labels, not page content (Shabbat 123–125 had them; reviewer must grep for them).
