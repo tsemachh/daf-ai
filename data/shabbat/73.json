@@ -781,5 +781,43 @@
     "וְהַדָּשׁ. תָּנָא: הַדָּשׁ, וְהַמְנַפֵּץ, וְהַמְנַפֵּט — כּוּלָּן מְלָאכָה אַחַת הֵן."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1376,
+  "h": 768,
+  "g": {
+   "intro": [
+    "sl-shabbat-73-01-1276fa.webp"
+   ],
+   "s1": [
+    "sl-shabbat-73-02-539a1a.webp"
+   ],
+   "s2": [
+    "sl-shabbat-73-03-212850.webp"
+   ],
+   "s3": [
+    "sl-shabbat-73-04-e2ec19.webp",
+    "sl-shabbat-73-05-420c05.webp"
+   ],
+   "s4": [
+    "sl-shabbat-73-06-065b9a.webp"
+   ],
+   "s5": [
+    "sl-shabbat-73-07-6a233d.webp"
+   ],
+   "s6": [
+    "sl-shabbat-73-08-c61b6f.webp"
+   ],
+   "s7": [
+    "sl-shabbat-73-09-56c32d.webp"
+   ],
+   "s8": [
+    "sl-shabbat-73-10-b3829a.webp"
+   ],
+   "end": [
+    "sl-shabbat-73-11-225776.webp"
+   ]
+  }
  }
 }

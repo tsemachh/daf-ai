@@ -1060,5 +1060,45 @@
     "וְהַתּוֹפֵר שְׁתֵּי תְּפִירוֹת. וְהָא לָא קָיְימָא! אָמַר רַבָּה בַּר בַּר חָנָה אָמַר רַבִּי יוֹחָנָן: וְהוּא שֶׁקְּשָׁרָן."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1376,
+  "h": 768,
+  "g": {
+   "intro": [
+    "sl-shabbat-74-01-9ffd18.webp"
+   ],
+   "s1": [
+    "sl-shabbat-74-02-937e70.webp"
+   ],
+   "s2": [
+    "sl-shabbat-74-03-0e1f67.webp"
+   ],
+   "s3": [
+    "sl-shabbat-74-04-b18866.webp"
+   ],
+   "s4": [
+    "sl-shabbat-74-05-b8eefa.webp"
+   ],
+   "s5": [
+    "sl-shabbat-74-06-df37d3.webp"
+   ],
+   "s6": [
+    "sl-shabbat-74-07-393ed6.webp"
+   ],
+   "s7": [
+    "sl-shabbat-74-08-58a146.webp"
+   ],
+   "s8": [
+    "sl-shabbat-74-09-b32118.webp"
+   ],
+   "s9": [
+    "sl-shabbat-74-10-a1c809.webp"
+   ],
+   "end": [
+    "sl-shabbat-74-11-6e1079.webp"
+   ]
+  }
  }
 }
