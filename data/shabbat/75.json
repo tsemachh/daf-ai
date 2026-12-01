@@ -958,5 +958,48 @@
     "אָמַר רַבִּי יוֹסֵי בַּר חֲנִינָא הַאי דְּלָא כְּרַבִּי שִׁמְעוֹן, דְּאִי כְּרַבִּי שִׁמְעוֹן, הָאָמַר: לֹא אָמְרוּ כׇּל הַשִּׁיעוּרִין הַלָּלוּ אֶלָּא לְמַצְנִיעֵיהֶן."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1376,
+  "h": 768,
+  "g": {
+   "intro": [
+    "sl-shabbat-75-01-73c074.webp"
+   ],
+   "s1": [
+    "sl-shabbat-75-02-0b90d9.webp"
+   ],
+   "s2": [
+    "sl-shabbat-75-03-6ad156.webp"
+   ],
+   "s3": [
+    "sl-shabbat-75-04-cbb734.webp"
+   ],
+   "s4": [
+    "sl-shabbat-75-05-595e6b.webp"
+   ],
+   "s5": [
+    "sl-shabbat-75-06-b79a11.webp"
+   ],
+   "s6": [
+    "sl-shabbat-75-07-1e691a.webp"
+   ],
+   "s7": [
+    "sl-shabbat-75-08-5e1413.webp"
+   ],
+   "s8": [
+    "sl-shabbat-75-09-308cdb.webp"
+   ],
+   "s9": [
+    "sl-shabbat-75-10-2a3264.webp"
+   ],
+   "s10": [
+    "sl-shabbat-75-11-dcf10d.webp"
+   ],
+   "end": [
+    "sl-shabbat-75-12-25fb32.webp"
+   ]
+  }
  }
 }
