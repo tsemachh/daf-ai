@@ -476,6 +476,10 @@
         var se=stepEls[id], enough=!se||!se.length||(function(){var v=stOf(E,id),c=0; se.forEach(function(li){ if(bHas(v,+li.dataset.k)) c++; }); return c>=Math.ceil(se.length*0.7);})();   /* auto ✓✓ needs most steps read */
         if(st!=='learned'&&sawEnd[id]&&acc[id]>=need(h,vh)&&enough){E.s[id]='learned'; markDay(P); ch=true}
       });
+      /* reading order: a sugya that was opened (seen ≥3s) and is followed by a learned one counts as learned too —
+         skimming a short sugya or scrolling fast past its steps must not leave a hole in the middle of a learned daf */
+      (function(){ var last=-1; P.n.forEach(function(id,i){ if(E.s[id]==='learned') last=i; });
+        for(var i=0;i<last;i++){ var id=P.n[i]; if(E.s[id]==='opened'){ E.s[id]='learned'; markDay(P); ch=true; } } })();
       /* steps: reading time goes to the first unread step fully on screen (or filling half of it); ~5 words a second, 1.5–8s */
       var pick=null;
       for(var qi=0; qi<P.n.length&&!pick; qi++){ var sid=P.n[qi], se=stepEls[sid]; if(!se||!se.length||E.s[sid]==='learned') continue;
