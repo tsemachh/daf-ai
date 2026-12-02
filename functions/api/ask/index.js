@@ -135,7 +135,7 @@ export async function onRequestPost({ request, env }) {
   const r = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
     headers: { "x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-    body: JSON.stringify({ model: env.ASK_MODEL || MODEL, max_tokens: 600, system, messages }),
+    body: JSON.stringify({ model: env.ASK_MODEL || MODEL, max_tokens: 1500, system, messages }),
   }).catch(() => null);
   if (!r || !r.ok) return json({ ok: false, error: "upstream", status: r ? r.status : 0 }, 502);
   const j = await r.json();
@@ -144,6 +144,8 @@ export async function onRequestPost({ request, env }) {
   const tag = (a.match(/^\s*\[(OK|OFF)\]/i) || [])[1];
   a = a.replace(/^\s*\[(OK|OFF)\]\s*/i, "").trim();
   if (!a) return json({ ok: false, error: "empty" }, 502);
+  // never show an answer cut mid-sentence: if the model hit the token limit, trim back to the last full sentence
+  if (j.stop_reason === "max_tokens") { const m = a.match(/^[\s\S]*[.!?:״"”)]/); if (m && m[0].length > a.length * 0.5) a = m[0].trim(); }
   const hide = tag && tag.toUpperCase() === "OK" ? 0 : 1;
   await env.DB.prepare("INSERT INTO asks (day, ip_hash, page, section, q, a, in_tok, out_tok, hidden) VALUES (?,?,?,?,?,?,?,?,?)")
     .bind(d0, ipHash, page, section, q, a, (j.usage?.input_tokens || 0) + (j.usage?.cache_creation_input_tokens || 0) + (j.usage?.cache_read_input_tokens || 0), j.usage?.output_tokens || 0, hide).run();
