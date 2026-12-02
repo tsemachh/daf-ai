@@ -395,7 +395,7 @@ def mishna_segs(d):
             ids = [f"{d1}{a1}.{i}" for i in range(s1, int(m[6] or s1) + 1)]
         for sid, t in zip(ids, p):
             t = re.sub(r"[\u0591-\u05c7]|<[^>]+>", "", str(t)).strip()
-            if t.startswith("מתני") or sid == "2a.1": inm = True   # a masechet opens with a Mishnah (Berakhot 2a.1 has no ״מתני׳״ mark)
+            if re.match(r"מתני[׳']", t) or sid == "2a.1": inm = True   # only the ״מתני׳״ mark, not Gemara opening ״מתניתין דלא כ…״ (reader note #108); a masechet opens with a Mishnah (Berakhot 2a.1 has no ״מתני׳״ mark)
             elif t.startswith("גמ׳") or t.startswith("גמרא"): inm = False
             if inm: out.add(sid)
     return out

@@ -23,6 +23,7 @@ or any imagery above → fix in NotebookLM's per-slide edit, or drop.
 - Arrow direction in generated images is not critical; RTL arrows can be added in the HTML viewer if needed.
 - (Tsemach, 2026-11-01) Arrow direction DOES matter when it shows an order in time or logic: e.g. ערב יום טוב → לילה → בוקר יום טוב must flow right→left with heads toward the later step. Wrong-way arrows are errors: fix or flag.
 - (Tsemach, 2026-11-01) Draw a rabbi only when that sage is a party in the sugya (named beside the drawing). No generic/decorative rabbis (title slides, 'the learner', 'a person').
+- (reader note #109, Arachin 23) Title-slide subtitles that name no real thing (״פנקס ההלכה המאויר — דף חזרה ולימוד״): erase the line with the flat background colour.
 
 ## Verification (Tsemach, 2026-11-01)
 Invest in verification before publishing. Every slide: zoom each text block and read word by word (typos, repeated words at line wraps, garbled/gibberish labels), check arrows/timelines, imagery rules, and content vs our page.
