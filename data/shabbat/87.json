@@ -888,5 +888,32 @@
     "לָא, מִשּׁוּם טוֹרַח שַׁבָּת. דְּרַשׁ הַהוּא גָּלִילָאָה עֲלֵיהּ דְּרַב חִסְדָּא: בְּרִיךְ רַחֲמָנָא דִּיהַב אוֹרְיָאן תְּלִיתַאי, לְעַם תְּלִיתַאי, עַל יְדֵי תְּלִיתַאי, בְּיוֹם תְּלִיתַאי, בְּיַרְחָא תְּלִיתַאי. כְּמַאן — כְּרַבָּנַן."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1376,
+  "h": 768,
+  "g": {
+   "s1": [
+    "sl-shabbat-87-01-889ebf.webp",
+    "sl-shabbat-87-02-805ba6.webp",
+    "sl-shabbat-87-03-654aa9.webp",
+    "sl-shabbat-87-04-7d44e3.webp",
+    "sl-shabbat-87-05-50e1cd.webp",
+    "sl-shabbat-87-06-5ddbfd.webp",
+    "sl-shabbat-87-07-f69106.webp",
+    "sl-shabbat-87-08-24318f.webp",
+    "sl-shabbat-87-09-9a648b.webp",
+    "sl-shabbat-87-10-9fb4fc.webp",
+    "sl-shabbat-87-11-dbbafa.webp",
+    "sl-shabbat-87-12-5f60cc.webp",
+    "sl-shabbat-87-13-811221.webp",
+    "sl-shabbat-87-14-b59ff4.webp",
+    "sl-shabbat-87-15-6006c5.webp"
+   ],
+   "end": [
+    "sl-shabbat-87-16-cd5ee3.webp"
+   ]
+  }
  }
 }
