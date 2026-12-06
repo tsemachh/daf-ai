@@ -478,7 +478,8 @@ details>summary:active,.map a:active,.btn:active,.opt:active{opacity:.7}
 .map a{min-height:2.75rem;align-items:center}
 
 /* long pages: skip layout/paint of sections far off screen (big win on slower phones) */
-/* content-visibility:auto removed (2026-12-06): on Android Chrome it shifted layout mid-scroll so taps landed ~3 lines off */
+/* was content-visibility:auto — on Android Chrome it shifted layout mid-scroll so taps landed ~3 lines off (2026-12-06). Keep its side effect of clipping horizontal overflow, or the page widens and the fixed progress rail slides off-screen */
+article.daf section.sugya{overflow-x:clip}
 
 /* opinions × cases table */
 .mtx{margin:0.875rem 0;border:1px solid var(--line);border-radius:0.75rem;background:var(--card);overflow:hidden}
