@@ -1629,3 +1629,21 @@ document.addEventListener('click',function(e){
     b.addEventListener('click',function(){ share(kind); }); host.appendChild(b); };
   document.querySelectorAll('.perek-end').forEach(function(c){ var n=c.querySelector('.pe-next')||c; window.dafShareAsk(n,'perek'); });
 })();
+
+/* tap debug (?tapdbg): draws a dot where the page registered each press and shows viewport metrics,
+   to diagnose phones where a tap lands below the finger (reported Dec 2026 on Android Chrome) */
+(function(){
+  if(!/[?&]tapdbg/.test(location.search)) return;
+  var info=document.createElement('div');
+  info.style.cssText='position:fixed;left:4px;bottom:4px;z-index:99999;background:#000c;color:#0f0;font:12px monospace;padding:4px 6px;border-radius:4px;direction:ltr;pointer-events:none';
+  document.body.appendChild(info);
+  function vv(){ var v=window.visualViewport; return 'ih='+innerHeight+' vvh='+(v?Math.round(v.height):'-')+' vvTop='+(v?Math.round(v.offsetTop):'-')+' sy='+Math.round(scrollY); }
+  document.addEventListener('pointerdown',function(e){
+    var d=document.createElement('div');
+    d.style.cssText='position:fixed;z-index:99999;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:red;pointer-events:none;left:'+e.clientX+'px;top:'+e.clientY+'px';
+    document.body.appendChild(d); setTimeout(function(){d.remove()},2500);
+    var t=e.target, s=(t.textContent||'').trim().slice(0,24);
+    info.textContent='y='+Math.round(e.clientY)+' '+vv()+' → '+t.tagName+' "'+s+'"';
+  },true);
+  addEventListener('scroll',function(){ info.textContent=vv(); },{passive:true});
+})();
