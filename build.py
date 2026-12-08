@@ -370,6 +370,139 @@ def page(title, body, desc="", depth=0, og="site.png", canonical="", ld=""):
 """
 
 
+# ---------------------------------------------------------------- iyun page (Tunisian iyun scaffold)
+IYUN_CSS = """
+.iy h1{font-family:var(--serif);font-size:1.75rem;margin:.25rem 0}.iy .iy-ref{color:var(--muted);font-size:.9375rem}
+.iy .iy-intro{background:var(--gold-soft);border-inline-start:4px solid var(--gold);padding:.75rem 1rem;border-radius:.5rem;margin:1rem 0}
+.iy-st{background:var(--card);border:1px solid var(--line);border-radius:.875rem;padding:1rem 1.125rem;margin:1.125rem 0}
+.iy-st>h2{font-family:var(--serif);font-size:1.3125rem;margin:0 0 .125rem;display:flex;gap:.5rem;align-items:baseline}
+.iy-st>h2 b{background:var(--accent);color:var(--paper);border-radius:50%;min-width:1.75rem;height:1.75rem;display:inline-flex;align-items:center;justify-content:center;font-family:var(--sans);font-size:1rem}
+.iy-sub{color:var(--muted);margin:0 0 .75rem;font-size:.9375rem}
+.iy-gm{font-family:var(--serif);font-size:1.1875rem;line-height:1.9;background:var(--paper);border-radius:.5rem;padding:.75rem 1rem}
+.iy-gm p{margin:.25rem 0}.iy-tools{display:flex;gap:.5rem;margin:.5rem 0}
+.iy-blk{margin:1rem 0 0;padding-top:.875rem;border-top:1px dashed var(--line)}
+.iy-q{font-weight:700;margin:0 0 .5rem}
+.iy-opt{display:block;width:100%;text-align:start;background:var(--opt);color:var(--ink);border:1px solid var(--line);border-radius:.5rem;padding:.5rem .75rem;margin:.375rem 0;font:inherit;font-family:var(--serif);font-size:1.0625rem}
+.iy-opt.ok{background:var(--ok-soft);border-color:var(--ok)}.iy-opt.no{background:var(--no-soft);border-color:var(--no)}
+.iy-why{background:var(--accent-soft);border-radius:.5rem;padding:.5rem .75rem;margin-top:.5rem}
+.iy textarea{width:100%;min-height:4.5rem;font:inherit;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:.5rem;padding:.5rem .625rem;resize:vertical}
+.iy-rs{font-family:var(--serif);font-size:1.125rem;line-height:1.8;background:var(--paper);border-radius:.5rem;padding:.625rem .875rem;margin-bottom:.625rem}
+.iy-rs mark{background:var(--gold-soft);color:inherit;border-bottom:2px solid var(--gold);padding:0 .125rem}
+.iy-dir{background:var(--ok-soft);border-inline-start:4px solid var(--ok);border-radius:.5rem;padding:.5rem .75rem;margin-top:.5rem}
+.iy-lock{font-size:.875rem;color:var(--muted);margin-inline-start:.5rem}
+.iy-row{display:grid;grid-template-columns:4.25rem 1fr;gap:.625rem;padding:.5rem 0;border-bottom:1px solid var(--line);font-family:var(--serif);font-size:1.0625rem;line-height:1.75}
+.iy-row b{font-family:var(--sans);font-size:.8125rem;background:var(--accent-soft);color:var(--accent);border-radius:.375rem;padding:.125rem .375rem;height:fit-content;text-align:center}
+.iy-row b.t-q{background:var(--no-soft);color:var(--no)}.iy-row b.t-a{background:var(--ok-soft);color:var(--ok)}
+.iy-chk{display:flex;gap:.5rem;align-items:flex-start;margin:.5rem 0}.iy-chk input{margin-top:.3rem;width:1.125rem;height:1.125rem}
+.iy-score{font-weight:700;color:var(--accent);margin-top:.5rem}
+.iy-banner{display:block;background:var(--gold-soft);border:1px solid var(--gold);border-radius:.75rem;padding:.625rem .875rem;margin:.75rem 0;color:var(--ink);text-decoration:none}
+.iy-banner b{color:var(--gold)}
+"""
+
+IYUN_JS = r"""
+(function(){var R=document.querySelector('.iy');if(!R)return;var K='iyun:'+R.dataset.key+':';
+function g(k){try{return localStorage.getItem(K+k)||''}catch(e){return ''}}function s(k,v){try{localStorage.setItem(K+k,v)}catch(e){}}
+var strip=function(t){return t.replace(/[,.:;?!״"—–‖]/g,'').replace(/\s+/g,' ')};
+R.querySelectorAll('.iy-gm').forEach(function(b){var ps=b.querySelectorAll('p');ps.forEach(function(p){p.dataset.full=p.textContent;p.textContent=strip(p.dataset.full)});
+ var btn=b.parentNode.querySelector('[data-act=punct]'),on=false;btn.onclick=function(){on=!on;ps.forEach(function(p){p.textContent=on?p.dataset.full:strip(p.dataset.full)});btn.textContent=on?'הסתר פיסוק':'הצג פיסוק'}});
+R.querySelectorAll('.iy-choose').forEach(function(c){var a=+c.dataset.a,why=c.querySelector('.iy-why');c.querySelectorAll('.iy-opt').forEach(function(o,i){o.onclick=function(){c.querySelectorAll('.iy-opt').forEach(function(x){x.classList.remove('ok','no')});o.classList.add(i===a?'ok':'no');if(i===a){why.hidden=false;s(c.dataset.id,'1')}}})});
+function gate(){R.querySelectorAll('[data-need]').forEach(function(b){var ok=b.dataset.need.split(',').every(function(id){var t=R.querySelector('textarea[data-id="'+id+'"]');return t&&t.value.trim().length>=8});b.disabled=!ok;var l=b.parentNode.querySelector('.iy-lock');if(l)l.hidden=ok})}
+R.querySelectorAll('textarea[data-id]').forEach(function(t){t.value=g(t.dataset.id);t.oninput=function(){s(t.dataset.id,t.value);gate()}});
+R.querySelectorAll('[data-need]').forEach(function(b){b.onclick=function(){var d=document.getElementById(b.dataset.open);d.hidden=false;b.hidden=true}});gate();
+var sc=R.querySelector('.iy-score');function score(){var c=R.querySelectorAll('.iy-chk input'),n=0;c.forEach(function(x){if(x.checked)n++});if(sc)sc.textContent='כיוונתם ב־'+n+' מתוך '+c.length}
+R.querySelectorAll('.iy-chk input').forEach(function(x){x.checked=g(x.dataset.id)==='1';x.onchange=function(){s(x.dataset.id,x.checked?'1':'');score()}});score();
+var cp=R.querySelector('[data-act=copy]');if(cp)cp.onclick=function(){var out=[R.dataset.title,''];R.querySelectorAll('textarea[data-id]').forEach(function(t){if(t.value.trim())out.push('• '+t.dataset.q,t.value.trim(),'')});var txt=out.join('\n');
+ if(navigator.share){navigator.share({text:txt}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(txt).then(function(){cp.textContent='הועתק ✓'})}};
+})();
+"""
+
+
+def load_iyun():
+    out = {}
+    base = os.path.join(ROOT, "data_iyun")
+    if not os.path.isdir(base):
+        return out
+    for slug in sorted(os.listdir(base)):
+        for f in sorted(os.listdir(os.path.join(base, slug))):
+            if f.endswith(".json"):
+                j = json.load(open(os.path.join(base, slug, f), encoding="utf8"))
+                out[(j["slug"], j["daf"])] = j
+    return out
+
+
+IYUN = {}
+
+
+def iyun_banner(d):
+    iy = IYUN.get((d["slug"], d["daf"]))
+    if not iy:
+        return ""
+    return (f'<a class="iy-banner" href="iyun/"><b>🔍 דף עיון</b> · {esc(iy["sugya"])}<br>'
+            f'<small>סוגיה אחת מן הדף בדרך העיון התוניסאי: פיסוק, ״מה הוקשה לרש״י״, פירוק תוספות ופנקס חידושים.</small></a>'
+            f'<style>.iy-banner{{display:block;background:var(--gold-soft);border:1px solid var(--gold);border-radius:.75rem;padding:.625rem .875rem;margin:.75rem 0;color:var(--ink);text-decoration:none}}.iy-banner b{{color:var(--gold)}}</style>')
+
+
+def render_iyun(iy, d):
+    def write(b):
+        return (f'<div class="iy-blk"><p class="iy-q">{esc(b["q"])}</p>'
+                f'<textarea data-id="{b["id"]}" data-q="{esc(b["q"])}" placeholder="כתבו כאן…"></textarea></div>')
+
+    def gated(need, did, label, html):
+        return (f'<p><button class="btn" type="button" data-need="{",".join(need)}" data-open="{did}" disabled>{label}</button>'
+                f'<span class="iy-lock">🔒 נפתח אחרי שתכתבו</span></p><div class="iy-dir" id="{did}" hidden>{html}</div>')
+
+    def blk(b):
+        k = b["k"]
+        if k == "gemara":
+            return ('<div><div class="iy-gm">' + "".join(f"<p>{esc(s)}</p>" for s in b["segs"]) +
+                    '</div><div class="iy-tools"><button class="btn" type="button" data-act="punct">הצג פיסוק</button></div></div>')
+        if k == "choose":
+            return (f'<div class="iy-blk iy-choose" data-id="{b["id"]}" data-a="{b["a"]}"><p class="iy-q">{esc(b["q"])}</p>' +
+                    "".join(f'<button class="iy-opt" type="button">{esc(o)}</button>' for o in b["opts"]) +
+                    f'<div class="iy-why" hidden>{esc(b["why"])}</div></div>')
+        if k == "write":
+            return write(b)
+        if k == "rashi":
+            ids = [f'{b["id"]}q{i}' for i in range(len(b["qs"]))]
+            return (f'<div class="iy-blk"><div class="iy-rs"><b>{esc(b["dh"])}</b> — {b["text"]}</div>' +
+                    "".join(write({"id": i, "q": q}).replace('class="iy-blk"', "") for i, q in zip(ids, b["qs"])) +
+                    gated(ids, b["id"] + "d", "כיוון מוצע", esc(b["dir"])) + "</div>")
+        if k == "tos":
+            cls = {"קושיה": "t-q", "תירוץ": "t-a"}
+            rows = "".join(f'<div class="iy-row"><b class="{cls.get(r["tag"], "")}">{esc(r["tag"])}</b><span>{esc(r["txt"])}</span></div>'
+                           for r in b["rows"])
+            head = f'<p class="iy-q">תוספות ד״ה {esc(b["dh"])}</p>'
+            if b.get("pre"):
+                body = write(b["pre"]).replace('class="iy-blk"', "") + gated([b["pre"]["id"]], b["id"] + "d", "פתח את התוספות", rows)
+            else:
+                body = rows
+            return (f'<div class="iy-blk">{head}{body}' +
+                    "".join(write(x).replace('class="iy-blk"', "") for x in b.get("bridge", [])) + "</div>")
+        if k == "checks":
+            return ("<div>" + "".join(f'<label class="iy-chk"><input type="checkbox" data-id="{b["id"]}{i}"><span>{esc(t)}</span></label>'
+                                      for i, t in enumerate(b["items"])) + '<p class="iy-score"></p></div>')
+        if k == "pinkas":
+            return write(b).replace('class="iy-blk"', "") + '<p><button class="btn" type="button" data-act="copy">שתף / העתק את כל מה שכתבתי</button></p>'
+        return ""
+
+    stages = "".join(f'<section class="iy-st"><h2><b>{esc(s["n"])}</b>{esc(s["t"])}</h2><p class="iy-sub">{esc(s["sub"])}</p>' +
+                     "".join(blk(b) for b in s["blocks"]) + "</section>" for s in iy["stages"])
+    body = f"""<div class="wrap"><article class="iy" data-key="{iy['slug']}{iy['daf']}" data-title="{esc(iy['title'])} · {esc(iy['sugya'])}">
+<p><a href="../{iy.get('back', '')}">→ חזרה לדף החזרה של {esc(d['title'])}</a></p>
+<div class="amud">דף עיון · בדרך העיון התוניסאי</div>
+<h1>{esc(iy['sugya'])}</h1>
+<p class="iy-ref">{esc(iy['ref'])}</p>
+<p class="iy-intro">{esc(iy['intro'])}</p>
+{stages}
+<p><a href="../{iy.get('back', '')}">→ חזרה לדף החזרה</a></p>
+{credits('../../../')}
+</article></div>
+<style>{IYUN_CSS}</style>
+<script>{IYUN_JS}</script>"""
+    return page(f"{iy['title']} · {BRAND}", body, f"דף עיון: {iy['sugya']}", depth=3,
+                canonical=f"{SITE_URL}/{iy['slug']}/{iy['daf']}/iyun/")
+
+
 # ---------------------------------------------------------------- daf page
 MISH_REF = re.compile(r"^[A-Z][A-Za-z_]+\.(\d+)([ab])\.(\d+)(?:-(?:(\d+)([ab])\.)?(\d+))?$")
 
@@ -993,6 +1126,7 @@ def render_daf(d, prev, nxt, glossary, sources):
 </nav>
 {sw_top}
 {story}
+{iyun_banner(d)}
 
 {sections}
 {jscript(d["tzurat"], cls="tz-data") if d.get("tzurat") else ""}
@@ -1408,6 +1542,7 @@ def main():
     for slug, ds in by_slug.items():
         for d in ds:
             DAFS[(slug, d["daf"])] = d
+    IYUN.clear(); IYUN.update(load_iyun())
     LAB.clear()
     for e in lab_registry():
         LAB[(e["slug"], e["daf"])] = e
@@ -1423,6 +1558,9 @@ def main():
             html = render_daf(d, prev, nxt, glossary, sources)
             open(os.path.join(out, "index.html"), "w", encoding="utf8").write(html)
             alld.append(d)
+            if (slug, d["daf"]) in IYUN:
+                os.makedirs(os.path.join(out, "iyun"), exist_ok=True)
+                open(os.path.join(out, "iyun", "index.html"), "w", encoding="utf8").write(render_iyun(IYUN[(slug, d["daf"])], d))
         open(os.path.join(DIST, slug, "index.html"), "w", encoding="utf8").write(render_masechet(slug, ds))
     render_lab(glossary, sources)
     import rambam
