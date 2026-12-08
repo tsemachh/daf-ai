@@ -46,7 +46,7 @@ function remK(){ return (parseFloat(getComputedStyle(document.documentElement).f
     if(/(?:^|[^א-ת])(?:מסכת|למסכת|במסכת)\s*$/.test(before)) return true;                         /* a tractate name */
     if(/^\s+[א-ת]{1,3}[׳״']?\s*(?:ע״[אב]|,\s*[א-ת])/.test(after)&&!PERSON[G[k].t]) return true;   /* a citation: ״(נדה ג, ד)״, ״תמורה יא ע״ב״ */
     if(PERSON[G[k].t]){
-      if(/(?:בן|בר|ב״ר|בריה\s+ד|בנו\s+של|אבי)\s*$/.test(before)) return true;                  /* a father's name inside a longer name */
+      if(/(?:בן|בר|ב״ר|בריה\s+ד|בנו\s+של|אבי)\s*$/.test(before+m[2])) return true;                  /* a father's name inside a longer name */
       if(m[2].indexOf('ב')>=0&&/^רבי?\s/.test(k)) return true;                                     /* ״ברבי X״ = son of */
       if(/^\s+(?:בן|בר|ב״ר|ברבי|בריה|בנו\s+של|אבי)\s/.test(after)) return true;                   /* only the first part of a longer name */
     }
