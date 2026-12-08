@@ -227,6 +227,9 @@ Ids: `s1`, `s2`, … in order. `kind` is "sugya" for every section. `hideable`: 
 24. **Two readings that cancel out get shown side by side** (reader note, Arachin 18): when the Gemara sets two
     derivations against each other (״שקולי משקלי קראי״, ״אישתקלו להו״), put a `seq` on that step: each derivation with the
     result it gives for the case in question, then what decides it.
+25. **A ruling that sounds self-contradictory gets each part spelled out** (reader note, Arachin 29, ״מכורה ויוצאה״): when a
+    ruling joins two terms that seem to cancel (sold yet goes out, קנה ואינו קונה), give each part its own line — what it
+    does in law — then the practical result (who holds the field, whose money is lost).
 
 ## Work order (keeps tokens low)
 Write sugya by sugya into the output file (re-write the file after each sugya, so a stop loses nothing).
