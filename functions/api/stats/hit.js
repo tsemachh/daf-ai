@@ -18,6 +18,10 @@ export async function onRequestPost({ request, env }) {
     `INSERT INTO visits (day, vid, country, first_path) VALUES (?, ?, ?, ?)
      ON CONFLICT(day, vid) DO UPDATE SET views = views + 1`
   ).bind(today(), vid, country, path).run();
+  if (path) await env.DB.prepare(
+    `INSERT INTO page_hits (day, path, vid) VALUES (?, ?, ?)
+     ON CONFLICT(day, path, vid) DO UPDATE SET views = views + 1`
+  ).bind(today(), path, vid).run();
   return ok;
 }
 
