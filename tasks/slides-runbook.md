@@ -52,3 +52,16 @@ A slide fixed by hand — e.g. a decorative rabbi erased with `cv2.inpaint` on t
 several fixes go comma-separated in ONE flag: `--replace 5=a.png,9=b.png`. Erasing text: fill with the flat background colour
 (inpaint leaves grey smudges next to letters); a word doubled at a line wrap: move the original pixels rather than redraw.)
 then `python3 build.py`, commit (data + site/static/sl-*.webp) and push. Remove nothing else.
+
+## 5. Daily scheduled run (one chunk per day)
+Kit: `tools/slides_kit/` — `prep.sh <staged pdf> <slug><daf>` renders a deck into `$SL/<slug><daf>/` (default /home/claude/sl;
+`s-NN.png` previews, `i-*.png` full-size slides, `deck.pdf`); `REVIEW.md` is the per-deck reviewer brief (one Fable subagent per deck,
+in parallel; it returns map / drop / replace); `patch.py` re-renders text on a slide; `era.py` erases on parchment without ghosts.
+Order: Berachot from the first daf without a deck, then Shabbat 6–36, then Shabbat 95–157 (`tools/slides_queue.py` if it knows them).
+Before generating, make sure the daf's 3 sources are in the notebook (Berachot/Shabbat notebook c272fa3a… is near its 300-source cap:
+open a new notebook "ברכות ב׳" for Berachot 49+ when it fills). Notebook source titles may differ from `slides_prompt.py`'s
+(e.g. "ברכות לג׳" vs "ל״ג") — read the real labels first and pass those to `makeDeck`.
+Generate up to the quota; decks queued with "יצירה בהמשך" are picked up by the next day's run. Download each ready deck
+(real click on ⋮ at (55, row-y), then the PDF item), copy it to `~/Downloads/deck<slug-letter><daf>.pdf`, stage, `prep.sh`,
+review, publish, `build.py`, one commit for the chunk, push. If Chrome or the Mac is unreachable, say so in one line and stop.
+End with a 2–3 line Hebrew report: decks published, decks queued for tomorrow, anything dropped.
