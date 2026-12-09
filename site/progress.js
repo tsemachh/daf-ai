@@ -877,16 +877,21 @@
     list.slice().reverse().filter(function(d){return d.users}).forEach(function(d){var tr=el('tr'); [d.day.slice(8,10)+'/'+d.day.slice(5,7),d.users,d.users_il||0,d.views||0].forEach(function(x){tr.append(el('td',null,String(x)))}); tb.append(tr)});
     det.append(tb); app.append(det);
     // per-page visits per day
-    fetch('/api/stats/pages?days=14').then(function(r){return r.json()}).then(function(pj){
+    fetch('/api/stats/pages?days=30').then(function(r){return r.json()}).then(function(pj){
       if(!pj.ok) return;
-      var by={}; (pj.rows||[]).forEach(function(r){(by[r.day]=by[r.day]||[]).push(r)});
+      var by={};
+      function slot(d,p){var D=by[d]=by[d]||{}; return D[p]=D[p]||{path:p,users:0,views:0,entry:0}}
+      (pj.rows||[]).forEach(function(r){var o=slot(r.day,r.path); o.users=r.users; o.views=r.views});
+      (pj.entries||[]).forEach(function(r){slot(r.day,r.path).entry=r.users});
       var dl=Object.keys(by).sort().reverse(); if(!dl.length) return;
       var sec=el('section','st-pages'); sec.append(el('h2',null,'כניסות לפי דף'));
+      sec.append(el('p','pg-hint','"לומדים" ו"צפיות" נספרים מ־9/12/2026. "נכנסו דרכו" — הדף הראשון שלומד פתח באותו יום, קיים גם לימים קודמים.'));
       var sel=el('select'); dl.forEach(function(d){var o=el('option',null,d.slice(8,10)+'/'+d.slice(5,7)+(d===pj.today?' (היום)':'')); o.value=d; sel.append(o)});
       var t2=el('table');
       function name(p){p=p.replace(/^\/|\/$/g,''); return p||'דף הבית'}
-      function draw(){ t2.innerHTML=''; var h=el('tr'); ['דף','לומדים','צפיות'].forEach(function(x){h.append(el('th',null,x))}); t2.append(h);
-        by[sel.value].forEach(function(r){var tr=el('tr'), a=el('a',null,name(r.path)); a.href=r.path; var td=el('td'); td.append(a); tr.append(td,el('td',null,String(r.users)),el('td',null,String(r.views))); t2.append(tr)}) }
+      function draw(){ t2.innerHTML=''; var h=el('tr'); ['דף','לומדים','צפיות','נכנסו דרכו'].forEach(function(x){h.append(el('th',null,x))}); t2.append(h);
+        var rows=Object.keys(by[sel.value]).map(function(k){return by[sel.value][k]}).sort(function(a,b){return (b.users-a.users)||(b.entry-a.entry)});
+        rows.forEach(function(r){var tr=el('tr'), a=el('a',null,name(r.path)); a.href=r.path; var td=el('td'); td.append(a); tr.append(td,el('td',null,r.users?String(r.users):'–'),el('td',null,r.views?String(r.views):'–'),el('td',null,String(r.entry))); t2.append(tr)}) }
       sel.addEventListener('change',draw); draw();
       sec.append(sel,t2); app.append(sec);
     }).catch(function(){});
