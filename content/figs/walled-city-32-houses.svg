@@ -1,0 +1,78 @@
+<svg viewBox="0 0 360 394" role="img" aria-label="למעלה: עיר מוקפת חומה במבט מלמעלה — בית, בתי בדים, מרחצאות, מגדלות, שובכין ובורות; שדות (חוץ מן השדות), חולסית ומצולה (במחלוקת). למטה: בית הבנוי בחומה, שכותלו החיצון הוא החומה, וחלון בחומה">
+  <!-- two panels: top = inside a walled city (top view); bottom = a stretch of the wall with a house built in it (top view) -->
+  <g style="fill:none;stroke:#b9ad95;stroke-width:1">
+    <rect x="6" y="4" width="348" height="226" rx="8"/>
+    <rect x="6" y="238" width="348" height="150" rx="8"/>
+  </g>
+
+  <!-- TOP: the city wall -->
+  <rect x="20" y="34" width="320" height="184" style="fill:none;stroke:#b9a27e;stroke-width:10"/>
+  <path d="M15,29 H345 V223 H15 Z M25,39 H335 V213 H25 Z" style="fill:none;stroke:#6e5a3c;stroke-width:1"/>
+
+  <!-- row 1: a house, then what "asher ba'ir" adds: olive press, bath house, tower, dovecote, pit -->
+  <rect x="292" y="48" width="32" height="26" style="fill:#d9c3a0;stroke:#7a5f40;stroke-width:1"/>
+  <path d="M292,61 H324" style="stroke:#7a5f40;stroke-width:1"/>
+  <rect x="236" y="49" width="30" height="24" style="fill:#d9c3a0;stroke:#7a5f40;stroke-width:1"/>
+  <circle cx="251" cy="61" r="8" style="fill:#a9a49a;stroke:#6f6a60;stroke-width:1"/>
+  <rect x="194" y="49" width="32" height="24" style="fill:#d9c3a0;stroke:#7a5f40;stroke-width:1"/>
+  <rect x="199" y="54" width="22" height="14" style="fill:#9cc3d8;stroke:#5f8fa8;stroke-width:.8"/>
+  <circle cx="170" cy="61" r="12" style="fill:#c9b28a;stroke:#7a5f40;stroke-width:1.2"/>
+  <circle cx="170" cy="61" r="6" style="fill:none;stroke:#7a5f40;stroke-width:1"/>
+  <rect x="120" y="49" width="28" height="24" style="fill:#d9c3a0;stroke:#7a5f40;stroke-width:1"/>
+  <g style="fill:#5b4a35">
+    <circle cx="127" cy="56" r="1.8"/><circle cx="134" cy="56" r="1.8"/><circle cx="141" cy="56" r="1.8"/>
+    <circle cx="127" cy="66" r="1.8"/><circle cx="134" cy="66" r="1.8"/><circle cx="141" cy="66" r="1.8"/>
+  </g>
+  <circle cx="94" cy="61" r="11" style="fill:#2b2620;stroke:#7a5f40;stroke-width:2"/>
+
+  <!-- row 2: a sown field, rocky ground (cholsit), a sand pit (metzula) -->
+  <rect x="250" y="116" width="76" height="40" style="fill:#d8cf9e;stroke:#8f8650;stroke-width:1"/>
+  <path d="M250,124 H326 M250,132 H326 M250,140 H326 M250,148 H326" style="stroke:#8f8650;stroke-width:.8"/>
+  <defs><pattern id="wc32-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 V7" style="stroke:#7d7a74;stroke-width:2"/></pattern></defs>
+  <rect x="250" y="116" width="76" height="40" style="fill:url(#wc32-hatch);fill-opacity:.5;stroke:#7d7a74;stroke-width:1;stroke-dasharray:3 2"/>
+  <path d="M150,120 L186,116 L200,130 L194,152 L160,154 L146,138 Z" style="fill:#a9a49a;stroke:#6f6a60;stroke-width:1.2"/>
+  <g style="fill:#d2cdc2;stroke:#6f6a60;stroke-width:.8">
+    <circle cx="160" cy="130" r="4.5"/><circle cx="176" cy="126" r="4"/><circle cx="170" cy="143" r="5"/><circle cx="186" cy="138" r="3.5"/>
+  </g>
+  <ellipse cx="68" cy="136" rx="30" ry="18" style="fill:#e8d3a2;stroke:#a88a4e;stroke-width:1.2"/>
+  <g style="fill:#a88a4e">
+    <circle cx="54" cy="130" r="1"/><circle cx="64" cy="124" r="1"/><circle cx="76" cy="130" r="1"/><circle cx="58" cy="142" r="1"/>
+    <circle cx="72" cy="144" r="1"/><circle cx="84" cy="138" r="1"/><circle cx="48" cy="137" r="1"/><circle cx="68" cy="135" r="1"/>
+  </g>
+
+  <!-- BOTTOM: a stretch of the city wall (outside above, the town below) -->
+  <rect x="16" y="292" width="328" height="18" style="fill:#b9a27e;stroke:#6e5a3c;stroke-width:1"/>
+  <!-- the house built in the wall: its outer wall is the city wall -->
+  <rect x="150" y="292" width="84" height="48" style="fill:#e8c48e;stroke:var(--accent);stroke-width:2"/>
+  <rect x="150" y="292" width="84" height="18" style="fill:#b9a27e;stroke:#6e5a3c;stroke-width:1"/>
+  <rect x="150" y="292" width="84" height="48" style="fill:none;stroke:var(--accent);stroke-width:2"/>
+  <!-- the window in the wall and the rope let down outside -->
+  <rect x="186" y="292" width="12" height="18" style="fill:#f6f1e6;stroke:#6e5a3c;stroke-width:1"/>
+  <path d="M192,302 V272 q-4,4 0,8" style="fill:none;stroke:#7a5f40;stroke-width:1.6"/>
+  <!-- other houses inside the town -->
+  <g style="fill:#d9c3a0;stroke:#7a5f40;stroke-width:1">
+    <rect x="40" y="320" width="24" height="16"/><rect x="290" y="322" width="26" height="16"/>
+  </g>
+
+  <g class="lb">
+    <text x="344" y="22" style="font-weight:700" data-seg="32a.5">כל שהוא לפנים מן החומה</text>
+    <text x="324" y="92" data-seg="32a.6">בית</text>
+    <text x="268" y="92" data-seg="32a.6">בתי בדים, מרחצאות, מגדלות,</text>
+    <text x="268" y="107" data-seg="32a.6">שובכין, בורות, שיחין ומערות</text>
+    <text x="304" y="174" data-seg="32a.5">שדות</text>
+    <text x="324" y="188" class="sm" data-seg="32a.5">חוץ מן השדות</text>
+    <text x="204" y="174" data-seg="32a.8">חולסית</text>
+    <text x="204" y="188" class="sm" data-seg="32a.8">אבנים לבנין</text>
+    <text x="98" y="174" data-seg="32a.8">מצולה</text>
+    <text x="98" y="188" class="sm" data-seg="32a.8">חול לבנין</text>
+    <text x="214" y="205" class="sm" data-seg="32a.8">ר׳ מאיר: כבתים · ר׳ יהודה: כשדות</text>
+
+    <text x="344" y="256" style="font-weight:700" data-seg="32a.5">בית הבנוי בחומה</text>
+    <text x="344" y="286" class="sm" data-seg="32a.9">קיר החומה</text>
+    <text x="200" y="278" class="l" data-seg="32a.9">בעד החלון</text>
+    <text x="120" y="282" class="sm" data-seg="32a.5">חוץ לחומה</text>
+    <text x="344" y="360" class="sm" data-seg="32a.5">ר׳ שמעון: כותל החיצון היא חומתו</text>
+    <text x="344" y="376" class="sm" data-seg="32a.5">ר׳ יהודה: אינו כבתי ערי חומה</text>
+    <text x="134" y="360" class="sm" data-seg="32a.5">לפנים מן החומה</text>
+  </g>
+</svg>
