@@ -86,7 +86,8 @@ Ids: `s1`, `s2`, … in order. `kind` is "sugya" for every section. `hideable`: 
    ואיבעית אימא. Never merge two moves; never summarise a chain with "ונדחה". M: lines are hints, not a full list.
 2. **Explain, don't transcribe.** Each step says in clear modern Hebrew what is argued and WHY: the
    assumption, the logic, what the questioner thinks and why it fails. Use S and R; credit (רש״י) when
-   you use him. Anchor with a SHORT Gemara key-phrase ״<b>…</b>״ (2–8 words, unvocalised). Quotes ≤ 30%
+   you use him — also in `flow`, `unlock` and quiz answers: a reading that is Rashi's own (who acts, who pays) is
+   never stated there as the plain meaning (arachin/23, note #128). Anchor with a SHORT Gemara key-phrase ״<b>…</b>״ (2–8 words, unvocalised). Quotes ≤ 30%
    of step text. Specific tags ("מאי טעמא?", "תא שמע", "תיובתא"), not generic "קושיה/תירוץ" everywhere.
    Never leave a step as a bare quote or "…".
    Every ״…״ on the page opens Steinsaltz for those words, so ״…״ is ONLY for Gemara words: a term from Rashi
