@@ -22,7 +22,7 @@ for p in spec:
         reg[:] = bg
 Image.fromarray(a.astype('uint8')).save(_T+'/p.png')
 b64 = base64.b64encode(open(_T+'/p.png', 'rb').read()).decode()
-font = 'file://' + os.path.dirname(os.path.abspath(__file__)) + '/assistant-hebrew.woff2'
+font = 'file://' + os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'site', 'fonts', 'assistant-hebrew.woff2')
 divs = ''
 for p in spec:
     if not p.get('text'): continue
