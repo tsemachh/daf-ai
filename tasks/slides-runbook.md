@@ -60,7 +60,8 @@ in parallel; it returns map / drop / replace); `patch.py` re-renders text on a s
 Order: Berachot from the first daf without a deck, then Shabbat 6–36, then Shabbat 95–157 (`tools/slides_queue.py` if it knows them).
 Before generating, make sure the daf's 3 sources are in the notebook (Berachot/Shabbat notebook c272fa3a… is near its 300-source cap:
 open a new notebook "ברכות ב׳" for Berachot 49+ when it fills).
-Berachot 49+ notebook "ברכות ב׳": https://notebook.google.com/notebook/8859f9af-6503-4494-a295-1c581d153902 (sources 49–52 added 12/12; add 3 per daf as you go).
+Eruvin notebook "עירובין": https://notebook.google.com/notebook/e6d0dfdb-ab61-4db6-93d1-05e5d777f2cd (sources 2–50 added 13/12; Eruvin 2a may be missing). 13/12: Eruvin 2–6 generated, 7–8 queued (יצירה בהמשך).
+Berachot 49+ notebook "ברכות ב׳": https://notebook.google.com/notebook/8859f9af-6503-4494-a295-1c581d153902 (sources 49–64 added 12–13/12).
 IN PROGRESS 13/12 15:05 by a chat session: Berachot 49, 50 (review), 51, 52 (generating) — a scheduled run should skip these and start at 53; delete this line when they are published. Notebook source titles may differ from `slides_prompt.py`'s
 (e.g. "ברכות לג׳" vs "ל״ג") — read the real labels first and pass those to `makeDeck`.
 Generate up to the quota; decks queued with "יצירה בהמשך" are picked up by the next day's run. Download each ready deck
