@@ -62,7 +62,7 @@ Before generating, make sure the daf's 3 sources are in the notebook (Berachot/S
 open a new notebook "ברכות ב׳" for Berachot 49+ when it fills).
 Eruvin notebook "עירובין": https://notebook.google.com/notebook/e6d0dfdb-ab61-4db6-93d1-05e5d777f2cd (sources 2–50 added 13/12; Eruvin 2a may be missing). 13/12: Eruvin 2–6 generated, 7–8 queued (יצירה בהמשך).
 Berachot 49+ notebook "ברכות ב׳": https://notebook.google.com/notebook/8859f9af-6503-4494-a295-1c581d153902 (sources 49–64 added 12–13/12).
-14/12: Berachot 44, 53–56, 58–60 published; quota ran out — 57, 61–64 queued (יצירה בהמשך) in "ברכות ב׳" (check studio() before re-creating; 64 has no b-side, 2 sources). Next after Berachot: Shabbat 6.
+14/12: Berachot 44, 53–56, 58–60 and Eruvin 2–8 published (Eruvin 7 s1 slide 1 dropped: lechi drawn like a cross); Eruvin 9–10 also queued, then the מצגת tile stopped opening; quota ran out — 57, 61–64 queued (יצירה בהמשך) in "ברכות ב׳" (check studio() before re-creating; 64 has no b-side, 2 sources). Next after Berachot: Shabbat 6.
 (e.g. "ברכות לג׳" vs "ל״ג") — read the real labels first and pass those to `makeDeck`.
 Generate up to the quota; decks queued with "יצירה בהמשך" are picked up by the next day's run. Download each ready deck
 (real click on ⋮ at (55, row-y), then the PDF item), copy it to `~/Downloads/deck<slug-letter><daf>.pdf`, stage, `prep.sh`,

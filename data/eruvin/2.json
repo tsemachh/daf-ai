@@ -931,5 +931,28 @@
     "אֶלָּא: כֵּיוָן דְּקָא חֲשִׁיב אִית לֵיהּ קָלָא."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1376,
+  "h": 768,
+  "g": {
+   "intro": [
+    "sl-eruvin-2-01-93fc67.webp"
+   ],
+   "s1": [
+    "sl-eruvin-2-02-955cf8.webp"
+   ],
+   "s2": [
+    "sl-eruvin-2-03-182946.webp"
+   ],
+   "s3": [
+    "sl-eruvin-2-04-770828.webp",
+    "sl-eruvin-2-05-94e082.webp"
+   ],
+   "end": [
+    "sl-eruvin-2-06-95cc70.webp"
+   ]
+  }
  }
 }
