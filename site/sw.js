@@ -48,9 +48,13 @@ self.addEventListener('fetch', function (e) {
   if (url.pathname.indexOf('/api/') === 0 || url.pathname.indexOf('/admin') === 0) return;
 
   if (req.mode === 'navigate' || (req.headers.get('accept') || '').indexOf('text/html') >= 0) {
-    var key = pageKey(req.url);
-    e.respondWith(timeout(4000, fetch(req)).then(function (r) { return put(PAGES, key, r); }).catch(function () {
-      return caches.match(key, { cacheName: PAGES }).then(function (hit) { return hit || caches.match(key, { cacheName: STATIC }); }).then(function (hit) {
+    var key = pageKey(req.url), net = fetch(req);
+    e.respondWith(timeout(4000, net).then(function (r) { return put(PAGES, key, r); }).catch(function () {
+      return caches.match(key, { cacheName: PAGES }).then(function (hit) {
+        /* slow network: show the saved copy now, keep loading, and tell the page when a newer one is in */
+        if (hit) e.waitUntil(net.then(function (r) { if (!r || !r.ok) return; return changed(hit, r).then(function (c) { if (c) { put(PAGES, key, r); fresh(key); } }); }).catch(function () {}));
+        return hit || caches.match(key, { cacheName: STATIC });
+      }).then(function (hit) {
         return hit || caches.match('/offline/', { cacheName: STATIC }).then(function (o) { return o || Response.error(); });
       });
     }));
@@ -62,6 +66,20 @@ self.addEventListener('fetch', function (e) {
       return h2 ? net.catch(function () { return h2; }) : net;
     });
   }));
+});
+
+/* the server sends no ETag for pages, so compare the bodies (a page is ~100KB) */
+function changed(a, b) { return Promise.all([a.clone().text(), b.clone().text()]).then(function (t) { return t[0] !== t[1]; }); }
+function fresh(key) { self.clients.matchAll({ type: 'window' }).then(function (cs) { cs.forEach(function (c) { c.postMessage({ type: 'fresh', page: key }); }); }); }
+/* an installed app resumes the page it left (no reload): when it comes back to the front, the page asks us to check it */
+self.addEventListener('message', function (e) {
+  var d = e.data || {}; if (d.type !== 'revalidate' || !d.page) return;
+  var key = pageKey(d.page);
+  e.waitUntil(Promise.all([caches.match(key, { cacheName: PAGES }), fetch(key, { cache: 'no-store' })]).then(function (rs) {
+    var hit = rs[0], r = rs[1]; if (!r || !r.ok) return;
+    if (!hit) { put(PAGES, key, r); return; }
+    return changed(hit, r).then(function (c) { if (c) { put(PAGES, key, r); fresh(key); } });
+  }).catch(function () {}));
 });
 
 /* the page asks us to save pages and Sefaria texts ahead of time (latest dapim, the daf being read) */

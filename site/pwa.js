@@ -18,6 +18,21 @@
       latest.slice(0,2).forEach(function(p){ var t=p.tr||(C.mas&&C.mas[p.s]&&C.mas[p.s].tr); if(t) msg.sefaria=msg.sefaria.concat(sefUrls(t,p.d)); }); }
     setTimeout(function(){ reg.active.postMessage(msg); }, 3000);   /* after the page itself has loaded */
   }).catch(function(){});
+  /* a newer copy of this page exists (slow-network fallback, or the installed app resumed an old page) */
+  var here=location.origin+location.pathname, hiddenAt=0;
+  navigator.serviceWorker.addEventListener('message',function(e){
+    var d=e.data||{}; if(d.type!=='fresh'||d.page!==here||document.getElementById('fresh-note')) return;
+    var n=document.createElement('button'); n.id='fresh-note'; n.type='button';
+    n.textContent='🔄 הדף עודכן — לחצו לטעינת הגרסה החדשה';
+    n.addEventListener('click',function(){ location.reload(); });
+    document.body.appendChild(n);
+  });
+  function ask(){ var c=navigator.serviceWorker.controller; if(c&&navigator.onLine) c.postMessage({type:'revalidate',page:here}); }
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden){ hiddenAt=Date.now(); return; }
+    if(hiddenAt&&Date.now()-hiddenAt>3*60e3) ask();
+  });
+  if(window.matchMedia&&matchMedia('(display-mode: standalone)').matches) setTimeout(ask,5000);   /* installed app: check once after opening */
   function note(){
     var n=document.getElementById('offline-note');
     if(navigator.onLine){ if(n) n.remove(); return; }
