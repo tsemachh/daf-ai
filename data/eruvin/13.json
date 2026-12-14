@@ -822,5 +822,40 @@
     "עֲקוּמָּה — רוֹאִין אוֹתָהּ כְּאִילּוּ הִיא פְּשׁוּטָה, עֲגוּלָּה — רוֹאִין אוֹתָהּ כְּאִילּוּ הִיא מְרוּבַּעַת. כֹּל שֶׁיֵּשׁ בְּהֶיקֵּיפוֹ שְׁלֹשָׁה טְפָחִים יֵשׁ בּוֹ רוֹחַב טֶפַח."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1376,
+  "h": 768,
+  "g": {
+   "intro": [
+    "sl-eruvin-13-01-a461e6.webp"
+   ],
+   "s1": [
+    "sl-eruvin-13-02-7bb21c.webp",
+    "sl-eruvin-13-03-a97a5e.webp"
+   ],
+   "s2": [
+    "sl-eruvin-13-04-a387e6.webp",
+    "sl-eruvin-13-05-01e318.webp"
+   ],
+   "s3": [
+    "sl-eruvin-13-06-6eab39.webp",
+    "sl-eruvin-13-07-0bd80b.webp"
+   ],
+   "s4": [
+    "sl-eruvin-13-08-6aaadc.webp"
+   ],
+   "s5": [
+    "sl-eruvin-13-09-9415ef.webp"
+   ],
+   "s6": [
+    "sl-eruvin-13-10-a02415.webp",
+    "sl-eruvin-13-11-e2f97d.webp"
+   ],
+   "end": [
+    "sl-eruvin-13-12-f59fd0.webp"
+   ]
+  }
  }
 }

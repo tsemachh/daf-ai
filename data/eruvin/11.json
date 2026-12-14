@@ -1062,5 +1062,34 @@
     "לָא, לִזְרוֹק — מִשְּׁתַּיִם הוּא דְּמִיחַיַּיב, לְטַלְטֵל — עַד דְּאִיכָּא שָׁלֹשׁ."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1376,
+  "h": 768,
+  "g": {
+   "s1": [
+    "sl-eruvin-11-01-4f6c08.webp",
+    "sl-eruvin-11-02-3cc686.webp"
+   ],
+   "s2": [
+    "sl-eruvin-11-03-4f8fb6.webp",
+    "sl-eruvin-11-04-c5fe6f.webp"
+   ],
+   "s3": [
+    "sl-eruvin-11-05-935cbf.webp"
+   ],
+   "s4": [
+    "sl-eruvin-11-06-2c7191.webp",
+    "sl-eruvin-11-07-a68e34.webp"
+   ],
+   "s5": [
+    "sl-eruvin-11-08-82e0a6.webp",
+    "sl-eruvin-11-09-23ac8a.webp"
+   ],
+   "end": [
+    "sl-eruvin-11-10-1312fb.webp"
+   ]
+  }
  }
 }
