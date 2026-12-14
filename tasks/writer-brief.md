@@ -18,6 +18,9 @@ summary is only a cross-check of the flow — paraphrase, never copy any comment
    "steps":[{"seg":"2a.2","tag":"קושיה","type":"q","hideable":true,"p":0,"body":"<html>","short":"<the move in ≤12 words>",
              "aid"?:{"table"|"calc"|"scale"|"seq"|"chain"|"decide":{…},"fig"?:[…]}}],   // inline aid, shown right after this step (rule 3a)
    "unlock"?:"<optional, 1–2 sentences: the case or concept the sugya assumes the learner already knows>",
+   "cards"?:[{"h":"<concept>","p":["<html line>",…]}],   // 2–3 concept cards before the steps (rule 0a)
+   "statemap"?:{"title":"…","cols":["","<row label>","<axis 1>","<axis 2>"],"w"?:["17%",…],"rows":[["<when>","<case>"],…],
+                "states":[{"at":<step index>,"cells":[["<axis1>","<axis2>"],…],"hl"?:["r,c"],"bad"?:["r,c"],"z"?:"<what is claimed now>","note"?:"<≤10 words>","dim"?:[<data col>]}]},   // rule 0a
    "post":"<optional think box, EXACTLY this HTML — question visible, answer collapsed: <div class=\"think\"><div class=\"lbl\">חשבו לפני שממשיכים</div><p>QUESTION</p><button class=\"reveal\" type=\"button\">הצג תשובה</button><div class=\"ans\" hidden=\"\">ANSWER from the Gemara</div></div>>",
    "table"?:{…},"decide"?:{…},"chain"?:{…},"calc"?:{…},"seq"?:{…},
    "skip"?:["2a.5"], "ends_next"?:true, "cont"?:"prev"|"next"}],
@@ -80,6 +83,14 @@ Ids: `s1`, `s2`, … in order. `kind` is "sugya" for every section. `hideable`: 
    `unlock` saying what it is and why it matters in this sugya — reader notes, Bechorot 56, Arachin 3.
    Every claim in `unlock` must be stated in S or R — background that "everyone knows" but the sources don't say is
    where errors creep in.
+0a. **Concept cards + state map — only for a sugya that holds several axes at once** (owner, 2026-12-14, Temurah 3 s5:
+   מלקות/קרבן × לשעבר/להבא × ר׳ ישמעאל/ר׳ עקיבא, with ״זוהי״ excluding something different at each step). Signs: the
+   same word or ruling is re-read 3+ times with a different meaning; a dispute from elsewhere enters mid-sugya; the
+   learner must remember which cell is under attack. Then add `cards` (2–3 short cards: the terms and the outside dispute
+   the sugya leans on, each line from S or R) and a `statemap`: 2–4 rows (the cases) × 1–3 data columns (the axes); one
+   state per step that changes something, `hl` the cell just set, `bad` the cell a question attacks, `z` the running
+   claim (e.g. what ״זוהי״ excludes now), `dim` columns not yet in play. Keep cell texts short (≤5 words) — the map is
+   sticky on a phone. Most sugyot do NOT need this; a plain `table` is enough when the axes do not shift.
 1. **Complete shakla vetarya.** Every move is its OWN step: every question (מיתיבי, ורמינהו, מאי טעמא,
    מנא הני מילי, בשלמא…אלא, והא, ולא?, פשיטא), answer (אלא, הכא במאי עסקינן, לא קשיא, שאני, מהו דתימא…קא משמע לן),
    rejection (דלמא, ממאי), איכא דאמרי / לישנא אחרינא, ראיה (תא שמע, תניא נמי הכי), תיובתא / קשיא / שמע מינה,

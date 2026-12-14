@@ -1307,3 +1307,22 @@ details.aids>summary::after,details.flowd>summary::after{content:"";position:abs
 /* the "3/4 steps read" counter sits under the learned ✓ button, out of the flow — it must not narrow the title */
 h3.has-lrn{position:relative}
 h3.has-lrn>.pg-stc{position:absolute;inset-inline-end:0;top:2.625rem;width:2.125rem;margin:0;text-align:center;font-size:0.75rem;line-height:1}
+/* concept cards before a hard sugya (render_cards) */
+.cc{margin:0.375rem 0 0.625rem}
+.cc-s{font-weight:700;color:var(--gold);cursor:pointer;min-height:2rem;display:flex;align-items:center}
+.cc-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:0.5rem;margin-top:0.25rem}
+.cc-c{background:var(--card);border:1px solid var(--line);border-radius:0.625rem;padding:0.5rem 0.75rem;font-size:0.9375rem;line-height:1.6}
+.cc-h{font-weight:700;margin-bottom:0.125rem}.cc-c p{margin:0.125rem 0}
+/* sticky state map (render_statemap + app.js): fixed height, only colours and text change */
+.sm{position:sticky;top:0;z-index:30;background:var(--paper);padding:0.375rem 0 0.5rem;margin:0.25rem 0 0.5rem;border-bottom:2px solid var(--line);font-family:var(--sans);box-sizing:border-box}
+.sm-t{font-size:0.8125rem;font-weight:700;color:var(--gold);margin-bottom:0.25rem}
+.sm table{width:100%;min-width:0;max-width:100%;border-collapse:collapse;table-layout:fixed;font-size:0.8125rem;line-height:1.35;background:var(--card)}
+.sm th,.sm td{border:1px solid var(--line);padding:0.25rem 0.375rem;text-align:start;vertical-align:top;transition:background-color .25s,color .25s,opacity .25s;overflow-wrap:anywhere}
+.sm th{background:var(--opt);font-weight:600}
+.sm td.sm-l{color:var(--muted);overflow-wrap:normal}
+.sm td.sm-hl{background:var(--gold-soft);font-weight:700}
+.sm td.sm-bad{background:var(--no-soft);color:var(--no);font-weight:700}
+.sm .sm-dim{opacity:.3}
+.sm-z{font-size:0.8125rem;margin-top:0.3125rem}.sm-z b{color:var(--gold)}
+.sm-n{font-size:0.75rem;color:var(--muted)}
+ol.steps>li.sm-on{box-shadow:inset -3px 0 0 var(--gold)}

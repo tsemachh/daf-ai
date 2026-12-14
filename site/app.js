@@ -1647,3 +1647,47 @@ document.addEventListener('click',function(e){
   },true);
   addEventListener('scroll',function(){ info.textContent=vv(); },{passive:true});
 })();
+
+/* state map of a sugya (div.sm, data-sm=[{at,cells,hl,bad,z,note,dim}]): sticky above the steps, it shows the cells as they
+   stand at the step being read. Its height is fixed to the tallest state (measured once per width), so nothing below it
+   moves when it changes; the current step is the last visible one whose top has passed the map's bottom edge. */
+(function(){
+  function init(){
+    document.querySelectorAll('.sm[data-sm]').forEach(function(sm){
+      if(sm.dataset.smDone) return; sm.dataset.smDone='1';
+      var S; try{S=JSON.parse(sm.dataset.sm)}catch(e){return} if(!S||!S.length) return;
+      S.sort(function(a,b){return a.at-b.at});
+      var sec=sm.closest('section.sugya'), ol=sec&&sec.querySelector('ol.steps'); if(!ol) return;
+      var lis=[].slice.call(ol.querySelectorAll(':scope>li[data-k]'));
+      var tds=[].slice.call(sm.querySelectorAll('td[data-rc]')), heads=[].slice.call(sm.querySelectorAll('thead th'));
+      var lead=heads.length-(tds.length?(+tds[tds.length-1].dataset.rc.split(',')[1]+1):0);
+      var z=sm.querySelector('.sm-z'), n=sm.querySelector('.sm-n'), cur=null, curLi=null;
+      function paint(st){
+        tds.forEach(function(td){
+          var rc=td.dataset.rc.split(','), r=+rc[0], c=+rc[1], v=(st.cells&&st.cells[r]&&st.cells[r][c])||'';
+          td.innerHTML=v; td.className=(st.bad||[]).indexOf(td.dataset.rc)>=0?'sm-bad':(st.hl||[]).indexOf(td.dataset.rc)>=0?'sm-hl':'';
+          if((st.dim||[]).indexOf(c)>=0) td.classList.add('sm-dim');
+        });
+        heads.forEach(function(th,i){ th.classList.toggle('sm-dim',i>=lead&&(st.dim||[]).indexOf(i-lead)>=0); });
+        z.innerHTML=st.z?'<b>כרגע:</b> '+st.z:''; n.innerHTML=st.note||'';
+      }
+      function stateAt(k){ var s=S[0]; for(var i=0;i<S.length;i++){ if(S[i].at<=k) s=S[i]; } return s; }
+      var w=0;
+      function measure(){
+        if(sm.offsetWidth===w) return; w=sm.offsetWidth; sm.style.minHeight='';
+        var h=0; S.forEach(function(st){ paint(st); h=Math.max(h,sm.offsetHeight); }); sm.style.minHeight=h+'px';
+        cur=null; pick(true);
+      }
+      function pick(force){
+        var r=sm.getBoundingClientRect(), y=r.bottom+24, k=0, li=null;
+        for(var i=0;i<lis.length;i++){ var e=lis[i]; if(!e.offsetParent) continue; if(e.getBoundingClientRect().top<y){k=+e.dataset.k; li=e;} else break; }
+        var st=stateAt(k); if(st!==cur||force){ cur=st; paint(st); }
+        if(li!==curLi){ if(curLi) curLi.classList.remove('sm-on'); if(li) li.classList.add('sm-on'); curLi=li; }
+      }
+      var raf=0; function onScroll(){ if(raf) return; raf=requestAnimationFrame(function(){ raf=0; pick(); }); }
+      addEventListener('scroll',onScroll,{passive:true}); addEventListener('resize',function(){ requestAnimationFrame(measure); });
+      measure();
+    });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){setTimeout(init,30)}); else setTimeout(init,30);
+})();

@@ -578,6 +578,30 @@ def render_steps(steps, ref=None, mish=(), sid=""):
     return "\n".join(out)
 
 
+def render_cards(cards):
+    """Concept cards before a hard sugya — the terms and the dispute the learner must hold while reading."""
+    cs = "".join(f'<div class="cc-c"><div class="cc-h">{c["h"]}</div>' + "".join(f"<p>{x}</p>" for x in c["p"]) + "</div>" for c in cards)
+    return f'  <details class="cc" open><summary class="cc-s">🧩 לפני שמתחילים — מושגים לסוגיה</summary><div class="cc-g">{cs}</div></details>'
+
+
+def render_statemap(m):
+    """Sticky state map for a sugya that holds several axes at once.
+    {"title", "cols": [corner…, data col…], "lead": n columns that are row labels (default 2),
+     "rows": [[label…], …],
+     "states": [{"at": step index, "cells": [[text per data col], …], "hl": ["r,c"], "bad": ["r,c"],
+                 "z": the running line (what is being claimed now), "note": one-line gloss}]}
+    A step with no state keeps the last one. Rendered client-side (app.js) with a fixed height so the page never jumps."""
+    lead = m.get("lead", 2)
+    head = "".join(f"<th>{c}</th>" for c in m["cols"])
+    rows = "".join("<tr>" + "".join(f'<td class="sm-l">{x}</td>' for x in r[:lead])
+                   + "".join(f'<td data-rc="{i},{j}"></td>' for j in range(len(m["cols"]) - lead)) + "</tr>" for i, r in enumerate(m["rows"]))
+    data = json.dumps(m["states"], ensure_ascii=False).replace("&", "&amp;").replace("'", "&#39;")
+    title = f'<div class="sm-t">{m["title"]}</div>' if m.get("title") else ""
+    cg = "<colgroup>" + "".join(f'<col style="width:{x}">' for x in m["w"]) + "</colgroup>" if m.get("w") else ""
+    return (f"  <div class=\"sm\" data-sm='{data}'>{title}<table>{cg}<thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table>"
+            '<div class="sm-z"></div><div class="sm-n"></div></div>')
+
+
 def render_table(t):
     """Opinions × cases matrix: {"title", "cols": [corner, opinion…], "rows": [[case, cell…], …]}."""
     head = "".join(f"<th>{c}</th>" for c in t["cols"])
@@ -948,8 +972,12 @@ def render_section(d, s):
             parts.append(f'  <div class="flow-row">{fd}<span class="row-end">{tz}</span></div>' if tz else "  " + fd)
         elif tz:
             parts.append(f'  <div class="flow-row"><span class="row-end">{tz}</span></div>')
+        if s.get("cards"):   # concepts to hold before the steps: [{"h": title, "p": [html, …]}, …]
+            parts.append(render_cards(s["cards"]))
         if s.get("pre"):
             parts.append("  " + s["pre"])
+        if s.get("statemap"):   # sticky map that follows the steps (see render_statemap)
+            parts.append(render_statemap(s["statemap"]))
         if s.get("map"):   # say up front that a map exists — it helps most before learning the sugya
             parts.append('  <button class="aid-hint" type="button" data-open-aid="map">🗺️ יש מפת שיטות לסוגיה — מי אמר מה ואיך זה מתכנס. הצג ←</button>')
         if s.get("kt"):
