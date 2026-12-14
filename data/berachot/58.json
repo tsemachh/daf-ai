@@ -1284,5 +1284,45 @@
    }
   }
  },
- "to_next": "Berakhot.58b.12-15"
+ "to_next": "Berakhot.58b.12-15",
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1376,
+  "h": 768,
+  "g": {
+   "s1": [
+    "sl-berachot-58-01-a2ea13.webp"
+   ],
+   "s2": [
+    "sl-berachot-58-02-65e8fe.webp",
+    "sl-berachot-58-03-81e65c.webp"
+   ],
+   "s3": [
+    "sl-berachot-58-04-3b6e46.webp"
+   ],
+   "s4": [
+    "sl-berachot-58-05-35cd69.webp",
+    "sl-berachot-58-06-231c6d.webp"
+   ],
+   "s5": [
+    "sl-berachot-58-07-7490d0.webp",
+    "sl-berachot-58-08-45ded7.webp"
+   ],
+   "s6": [
+    "sl-berachot-58-09-5b826c.webp"
+   ],
+   "s7": [
+    "sl-berachot-58-10-7935c7.webp"
+   ],
+   "s8": [
+    "sl-berachot-58-11-5a8a97.webp"
+   ],
+   "s9": [
+    "sl-berachot-58-12-e068f1.webp"
+   ],
+   "end": [
+    "sl-berachot-58-13-ec3fd1.webp"
+   ]
+  }
+ }
 }
