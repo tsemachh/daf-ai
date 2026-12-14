@@ -1115,5 +1115,29 @@
     "אֶלָּא אִי אִיכָּא לְמֵימַר דִּפְלִגִינַן — בִּפָרוּץ כְּעוֹמֵד פְּלִגִינַן."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1376,
+  "h": 768,
+  "g": {
+   "s1": [
+    "sl-eruvin-10-01-46cf6e.webp",
+    "sl-eruvin-10-02-3b5e92.webp"
+   ],
+   "s2": [
+    "sl-eruvin-10-03-8e5994.webp"
+   ],
+   "s3": [
+    "sl-eruvin-10-04-9f81d7.webp",
+    "sl-eruvin-10-05-2de0d6.webp"
+   ],
+   "s4": [
+    "sl-eruvin-10-06-70b212.webp"
+   ],
+   "end": [
+    "sl-eruvin-10-07-51e802.webp"
+   ]
+  }
  }
 }
