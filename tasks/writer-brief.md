@@ -83,6 +83,9 @@ Ids: `s1`, `s2`, … in order. `kind` is "sugya" for every section. `hideable`: 
    `unlock` saying what it is and why it matters in this sugya — reader notes, Bechorot 56, Arachin 3.
    Every claim in `unlock` must be stated in S or R — background that "everyone knows" but the sources don't say is
    where errors creep in.
+0b. **Do not merge sugyot** (owner, 2026-12-14, Temurah 4: one 27-step section held two). A new statement by an Amora
+   (״רב דימי… / אמר רבי…״) that opens its own line of challenges, or a shift to a new general rule (כל לאו שניתק לעשה),
+   starts a new section even when it grows out of the previous one. A section over ~18 steps must be checked for a split.
 0a. **Concept cards + state map — only for a sugya that holds several axes at once** (owner, 2026-12-14, Temurah 3 s5:
    מלקות/קרבן × לשעבר/להבא × ר׳ ישמעאל/ר׳ עקיבא, with ״זוהי״ excluding something different at each step). Signs: the
    same word or ruling is re-read 3+ times with a different meaning; a dispute from elsewhere enters mid-sugya; the
