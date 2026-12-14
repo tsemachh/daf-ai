@@ -19,7 +19,7 @@ import argparse, glob, json, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.environ.get('DAF_CACHE', os.path.join(os.path.dirname(ROOT), 'daf-ai-sources'))
 SL = {'Arakhin': 'arachin', 'Bekhorot': 'bechorot', 'Beitzah': 'beitzah', 'Berakhot': 'berachot', 'Keritot': 'keritot',
-      'Meilah': 'meilah', 'Niddah': 'niddah', 'Sukkah': 'sukkah', 'Tamid': 'tamid', 'Temurah': 'temurah', 'Shabbat': 'shabbat'}
+      'Meilah': 'meilah', 'Niddah': 'niddah', 'Sukkah': 'sukkah', 'Tamid': 'tamid', 'Temurah': 'temurah', 'Shabbat': 'shabbat', 'Eruvin': 'eruvin'}
 ONES = 'אבגדהוזחט'; TENS = 'יכלמנסעפצ'
 
 
