@@ -1648,9 +1648,10 @@ document.addEventListener('click',function(e){
   addEventListener('scroll',function(){ info.textContent=vv(); },{passive:true});
 })();
 
-/* state map of a sugya (div.sm, data-sm=[{at,cells,hl,bad,z,note,dim}]): sticky above the steps, it shows the cells as they
-   stand at the step being read. Its height is fixed to the tallest state (measured once per width), so nothing below it
-   moves when it changes; the current step is the last visible one whose top has passed the map's bottom edge. */
+/* state map of a sugya (div.sm, data-sm=[{at,cells,hl,bad,z,note,dim}]): floats sticky above the steps and shows the cells
+   as they stand at the step being read. It takes no room in the page (a zero-height sticky wrapper; one fixed spacer the
+   height of the first state), so it grows and shrinks with its content and nothing below it ever moves. The current step
+   is the last visible one whose top has passed the map's bottom edge. */
 (function(){
   function init(){
     document.querySelectorAll('.sm[data-sm]').forEach(function(sm){
@@ -1658,11 +1659,14 @@ document.addEventListener('click',function(e){
       var S; try{S=JSON.parse(sm.dataset.sm)}catch(e){return} if(!S||!S.length) return;
       S.sort(function(a,b){return a.at-b.at});
       var sec=sm.closest('section.sugya'), ol=sec&&sec.querySelector('ol.steps'); if(!ol) return;
+      var wrap=document.createElement('div'); wrap.className='sm-w'; sm.before(wrap); wrap.appendChild(sm);
+      var sp=document.createElement('div'); sp.className='sm-sp'; wrap.after(sp);
       var lis=[].slice.call(ol.querySelectorAll(':scope>li[data-k]'));
       var tds=[].slice.call(sm.querySelectorAll('td[data-rc]')), heads=[].slice.call(sm.querySelectorAll('thead th'));
       var lead=heads.length-(tds.length?(+tds[tds.length-1].dataset.rc.split(',')[1]+1):0);
       var z=sm.querySelector('.sm-z'), n=sm.querySelector('.sm-n'), cur=null, curLi=null;
-      function paint(st){
+      function natural(){ var h0=sm.style.height; sm.style.height='auto'; var h=sm.scrollHeight; sm.style.height=h0; return h; }
+      function paint(st,instant){
         tds.forEach(function(td){
           var rc=td.dataset.rc.split(','), r=+rc[0], c=+rc[1], v=(st.cells&&st.cells[r]&&st.cells[r][c])||'';
           td.innerHTML=v; td.className=(st.bad||[]).indexOf(td.dataset.rc)>=0?'sm-bad':(st.hl||[]).indexOf(td.dataset.rc)>=0?'sm-hl':'';
@@ -1670,16 +1674,17 @@ document.addEventListener('click',function(e){
         });
         heads.forEach(function(th,i){ th.classList.toggle('sm-dim',i>=lead&&(st.dim||[]).indexOf(i-lead)>=0); });
         z.innerHTML=st.z?'<b>כרגע:</b> '+st.z:''; n.innerHTML=st.note||'';
+        var h=natural(); if(instant) sm.classList.add('sm-now'); sm.style.height=h+'px'; if(instant){ void sm.offsetHeight; sm.classList.remove('sm-now'); }
       }
       function stateAt(k){ var s=S[0]; for(var i=0;i<S.length;i++){ if(S[i].at<=k) s=S[i]; } return s; }
       var w=0;
       function measure(){
-        if(sm.offsetWidth===w) return; w=sm.offsetWidth; sm.style.minHeight='';
-        var h=0; S.forEach(function(st){ paint(st); h=Math.max(h,sm.offsetHeight); }); sm.style.minHeight=h+'px';
+        if(sm.offsetWidth===w) return; w=sm.offsetWidth;
+        paint(S[0],true); sp.style.height=sm.offsetHeight+'px';   /* room for the map before it starts to float */
         cur=null; pick(true);
       }
       function pick(force){
-        var r=sm.getBoundingClientRect(), y=r.bottom+24, k=0, li=null;
+        var y=sm.getBoundingClientRect().bottom+24, k=0, li=null;
         for(var i=0;i<lis.length;i++){ var e=lis[i]; if(!e.offsetParent) continue; if(e.getBoundingClientRect().top<y){k=+e.dataset.k; li=e;} else break; }
         var st=stateAt(k); if(st!==cur||force){ cur=st; paint(st); }
         if(li!==curLi){ if(curLi) curLi.classList.remove('sm-on'); if(li) li.classList.add('sm-on'); curLi=li; }
