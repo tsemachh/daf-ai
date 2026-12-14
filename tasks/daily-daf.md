@@ -287,3 +287,8 @@ Pages added with links (https://daf.tsemach.dev/<slug>/<daf>/), one line on sour
 ספריא, שטיינזלץ, רש״י; daf-yomi.com — 3 שימושיים, 1 לא קריא"), notes handled (fixed / feature /
 rejected / needs-info), fixes applied by the verification, anything that failed. If a daf could not be
 verified, do not publish it; the 12:47 run retries.
+
+**State maps for the owner's review (owner, 2026-12-14):** every time a published page gains a `statemap`
+(writer rule 0a), append one line to `tasks/statemap-log.txt`: `<date> <slug>/<daf> <section id> — <sugya title>`.
+While that file has 5 lines or fewer, add a report line «מפת מצב חדשה לבדיקה (N/5): <link to #<key>-<sid>>» so the
+owner reviews it. From the 6th on, add state maps silently — no report line.
