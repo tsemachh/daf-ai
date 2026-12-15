@@ -35,7 +35,7 @@ for part in mp.split():
 dp = (os.path.join(ROOT, "data_rambam", slug.split("-", 1)[1], f"{daf}.json") if slug.startswith("rambam-")
       else os.path.join(ROOT, "data", slug, f"{daf}.json"))   # rambam-<work> pages live in data_rambam/<work>/
 d = json.load(open(dp, encoding="utf8"))
-d["slides"] = {"src": "NotebookLM", "w": 1376, "h": 768, "g": groups}
+d["slides"] = {"src": "NotebookLM", "w": Image.open(imgs[0]).width, "h": Image.open(imgs[0]).height, "g": groups}
 txt = json.dumps(d, ensure_ascii=False, indent=1)
 txt = re.sub(r"\[\s+(-?[\d.]+),\s+(-?[\d.]+),\s+(-?[\d.]+),\s+(-?[\d.]+)\s+\]", r"[\1,\2,\3,\4]", txt)
 open(dp, "w", encoding="utf8").write(txt + "\n")

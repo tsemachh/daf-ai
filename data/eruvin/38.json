@@ -803,5 +803,34 @@
     "אִי צוּרְבָּא מֵרַבָּנַן הוּא, אָמְרִינַן: שְׁמַעְתָּא מְשַׁכְתֵּיהּ. וְאִי עַם הָאָרֶץ הוּא, אָמְרִינַן: חַמְרָא אִירְכַס לֵיהּ."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "intro": [
+    "sl-eruvin-38-01-3038ee.webp"
+   ],
+   "s1": [
+    "sl-eruvin-38-02-f8e011.webp",
+    "sl-eruvin-38-03-8db45c.webp"
+   ],
+   "s2": [
+    "sl-eruvin-38-04-2e0a8e.webp",
+    "sl-eruvin-38-05-f2bb3a.webp"
+   ],
+   "s3": [
+    "sl-eruvin-38-06-962a30.webp",
+    "sl-eruvin-38-07-7fb835.webp"
+   ],
+   "s4": [
+    "sl-eruvin-38-08-e48a0c.webp",
+    "sl-eruvin-38-09-3daea7.webp"
+   ],
+   "end": [
+    "sl-eruvin-38-10-0dbfe2.webp"
+   ]
+  }
  }
 }

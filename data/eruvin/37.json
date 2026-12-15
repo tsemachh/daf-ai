@@ -784,5 +784,39 @@
     "אִי אַתָּה מוֹדֶה שֶׁמָּא יִבָּקַע הַנּוֹד, וְנִמְצָא שׁוֹתֶה טְבָלִים לְמַפְרֵעַ? אָמַר לָהֶן: לִכְשֶׁיִּבָּקַע."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "s1": [
+    "sl-eruvin-37-01-da0dd9.webp",
+    "sl-eruvin-37-02-ae1aa9.webp"
+   ],
+   "s2": [
+    "sl-eruvin-37-03-f05238.webp",
+    "sl-eruvin-37-04-ad0952.webp"
+   ],
+   "s3": [
+    "sl-eruvin-37-05-88fd46.webp",
+    "sl-eruvin-37-06-f203ae.webp"
+   ],
+   "s4": [
+    "sl-eruvin-37-07-7b0464.webp",
+    "sl-eruvin-37-08-deb293.webp"
+   ],
+   "s5": [
+    "sl-eruvin-37-09-5c1705.webp",
+    "sl-eruvin-37-10-901055.webp"
+   ],
+   "s6": [
+    "sl-eruvin-37-11-fe1dbd.webp",
+    "sl-eruvin-37-12-6870e5.webp"
+   ],
+   "end": [
+    "sl-eruvin-37-13-b13851.webp"
+   ]
+  }
  }
 }
