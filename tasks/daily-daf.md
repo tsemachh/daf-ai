@@ -237,6 +237,8 @@ question; supply the body re-ordered (asked → why → answer → what follows)
 numbers are compared but get no `scale` (or no to-scale drawing request for a shape or area), and move (patch
 `sN.steps[i].aid`, null the section field) an aid the learner needs at a specific step — never one that would show an
 answer on a question step. Say "teaching order / aids in place: OK" in the source log when nothing is found.
+**(8) think boxes in place** (reader note, Temurah 4 #132) — every ״חשבו לפני שממשיכים״ box in `sN.post` asks only about
+sN's own steps; one about another sugya's move is an ERROR — patch it into that section's `post` (also after a split or a move).
 
 **c. Apply** every ERROR, OMISSION and THIN patch with `python tools/apply_review.py data/<slug>/<daf>.json <cache>/<slug>/<daf>/review.json` (the reviewer writes its patches and glossary entries there) (insert new steps without renumbering
 section ids; recheck `p` indexes after inserts); flag DOUBTFUL in the report. Re-run `fill_srctext.py`
