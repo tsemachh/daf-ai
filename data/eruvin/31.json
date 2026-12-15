@@ -812,5 +812,30 @@
     "אוֹ בְּיַד מִי שֶׁאֵינוֹ מוֹדֶה בְּעֵירוּב. מַאן? אָמַר רַב חִסְדָּא: כּוּתָאֵי."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "s1": [
+    "sl-eruvin-31-01-3b6f37.webp",
+    "sl-eruvin-31-02-5bcd51.webp"
+   ],
+   "s2": [
+    "sl-eruvin-31-03-99c388.webp"
+   ],
+   "s3": [
+    "sl-eruvin-31-04-a1576b.webp",
+    "sl-eruvin-31-05-3771e9.webp"
+   ],
+   "s8": [
+    "sl-eruvin-31-06-14eec3.webp",
+    "sl-eruvin-31-07-e1ee36.webp"
+   ],
+   "end": [
+    "sl-eruvin-31-08-41d42e.webp"
+   ]
+  }
  }
 }
