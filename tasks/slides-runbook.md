@@ -38,6 +38,7 @@ deck dialog shows "שימוש ב-AI": stop when the used part + the estimate wou
 
 ## 3. Review (every slide — see the brief)
 Spelling (reader note #72, Arachin 5): read every Hebrew word letter by letter — NotebookLM swaps look-alike letters (ז/ח/ד: ״אחוחה״, ״לבזק״) and doubles letters (״ההייקש״, ״הגוי׳יים״); fix by copying the right glyph from the same slide.
+Niqqud (reader note #130, Temurah 3): NotebookLM vocalizes quotes badly (״כַל לא תְעַשֶׂה״) — check every vowel of a vocalized quote against the source; if any is wrong, re-render the line without niqqud.
 Typical misses seen on the first Arachin run: a ריבוי attached to the wrong word of the Mishnah (check every
 arrow/row against our page), duplicated labels, and Roman coins with emperor portraits or idol figures in the
 background — the prompt now forbids coins; if they still appear, regenerate or drop those slides.
