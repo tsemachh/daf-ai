@@ -11,5 +11,13 @@ export async function onRequest({ request, next }) {
       && !url.pathname.startsWith("/admin") && !url.pathname.startsWith("/api/")) {
     return Response.redirect(NEW + url.pathname + url.search, 301);
   }
-  return next();
+  const res = await next();
+  // Pages change every night. "public" let filtering ISPs (Rimon, NetFree…) keep a shared copy and serve it
+  // after we published a fix; pages are private to the browser and always revalidated.
+  if ((res.headers.get("content-type") || "").startsWith("text/html")) {
+    const r = new Response(res.body, res);
+    r.headers.set("Cache-Control", "private, no-cache, must-revalidate");
+    return r;
+  }
+  return res;
 }
