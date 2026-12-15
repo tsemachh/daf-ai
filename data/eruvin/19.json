@@ -1261,5 +1261,45 @@
     "תְּרֵי גַוְונֵי אִילָן? הָכָא נָמֵי, תְּרֵי גַוְונֵי גָּדֵר."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1376,
+  "h": 768,
+  "g": {
+   "intro": [
+    "sl-eruvin-19-01-452bfd.webp"
+   ],
+   "s2": [
+    "sl-eruvin-19-03-91312c.webp"
+   ],
+   "s3": [
+    "sl-eruvin-19-04-fac78e.webp"
+   ],
+   "s4": [
+    "sl-eruvin-19-05-e4b86c.webp"
+   ],
+   "s5": [
+    "sl-eruvin-19-06-c0e043.webp"
+   ],
+   "s6": [
+    "sl-eruvin-19-07-12c01c.webp"
+   ],
+   "s7": [
+    "sl-eruvin-19-08-decc37.webp"
+   ],
+   "s8": [
+    "sl-eruvin-19-09-587a6c.webp"
+   ],
+   "s9": [
+    "sl-eruvin-19-10-23301a.webp"
+   ],
+   "s10": [
+    "sl-eruvin-19-11-3bb0ca.webp"
+   ],
+   "end": [
+    "sl-eruvin-19-12-456de0.webp"
+   ]
+  }
  }
 }
