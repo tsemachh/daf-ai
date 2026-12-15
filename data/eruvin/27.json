@@ -823,5 +823,34 @@
     "וְתַנְיָא אִידַּךְ: מָה הַפְּרָט מְפוֹרָשׁ: וְלַד וַלְדוֹת הָאָרֶץ, אַף כֹּל וְלַד וַלְדוֹת הָאָרֶץ."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1376,
+  "h": 768,
+  "g": {
+   "intro": [
+    "sl-eruvin-27-01-343d78.webp"
+   ],
+   "s1": [
+    "sl-eruvin-27-02-9d3d14.webp",
+    "sl-eruvin-27-03-740100.webp"
+   ],
+   "s2": [
+    "sl-eruvin-27-04-080a82.webp",
+    "sl-eruvin-27-05-8f9a53.webp"
+   ],
+   "s3": [
+    "sl-eruvin-27-06-1582d8.webp",
+    "sl-eruvin-27-07-7b6e7c.webp"
+   ],
+   "s4": [
+    "sl-eruvin-27-08-e19499.webp",
+    "sl-eruvin-27-09-f7c940.webp"
+   ],
+   "end": [
+    "sl-eruvin-27-10-cc4cf3.webp"
+   ]
+  }
  }
 }

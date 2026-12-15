@@ -829,5 +829,40 @@
     "מִפְּנֵי שֶׁיָּכוֹל לָחוֹץ, וְלֵילֵךְ וְלֶאֱכוֹל."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1376,
+  "h": 768,
+  "g": {
+   "intro": [
+    "sl-eruvin-26-01-ee17ec.webp"
+   ],
+   "s1": [
+    "sl-eruvin-26-02-354d06.webp",
+    "sl-eruvin-26-03-7d8a6b.webp"
+   ],
+   "s2": [
+    "sl-eruvin-26-04-dbf5c0.webp",
+    "sl-eruvin-26-05-9ca7e4.webp"
+   ],
+   "s3": [
+    "sl-eruvin-26-06-30d2b2.webp",
+    "sl-eruvin-26-07-0004ea.webp"
+   ],
+   "s4": [
+    "sl-eruvin-26-08-b3f46c.webp"
+   ],
+   "s5": [
+    "sl-eruvin-26-09-79c37e.webp"
+   ],
+   "s6": [
+    "sl-eruvin-26-10-16ea21.webp",
+    "sl-eruvin-26-11-0c9e9d.webp"
+   ],
+   "end": [
+    "sl-eruvin-26-12-ea1420.webp"
+   ]
+  }
  }
 }
