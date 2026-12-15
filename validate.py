@@ -61,6 +61,10 @@ def check(path, glossary):
     for n in d["nav"]:
         if n["id"] not in ids:
             E(f'nav -> missing section {n["id"]}')
+    navids = {n["id"] for n in d["nav"]}
+    for s_ in d["sections"]:
+        if s_.get("kind", "sugya") == "sugya" and s_["id"] not in navids:
+            E(f'section {s_["id"]} missing from nav (the page outline would hide it)')
     src = d.get("srctext", {})
     sugyot = 0
     for s in d["sections"]:
