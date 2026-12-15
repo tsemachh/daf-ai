@@ -747,5 +747,36 @@
     "הֲדַרַן עֲלָךְ מָבוֹי"
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1376,
+  "h": 768,
+  "g": {
+   "s1": [
+    "sl-eruvin-17-01-84e780.webp",
+    "sl-eruvin-17-02-597c36.webp"
+   ],
+   "s2": [
+    "sl-eruvin-17-03-3ce0c4.webp"
+   ],
+   "s3": [
+    "sl-eruvin-17-04-313f02.webp",
+    "sl-eruvin-17-05-bd82ac.webp"
+   ],
+   "s4": [
+    "sl-eruvin-17-06-cff4a4.webp"
+   ],
+   "s5": [
+    "sl-eruvin-17-07-387849.webp"
+   ],
+   "s6": [
+    "sl-eruvin-17-08-78e59e.webp",
+    "sl-eruvin-17-09-ca3cbc.webp"
+   ],
+   "end": [
+    "sl-eruvin-17-10-efb673.webp"
+   ]
+  }
  }
 }
