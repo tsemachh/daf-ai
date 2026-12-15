@@ -896,5 +896,34 @@
     "לָא תֵּימָא: סָפֵק מִבְּעוֹד יוֹם נִתַּקְּנוּ, אֶלָּא אֵימָא: סָפֵק מִבְּעוֹד יוֹם נִדְמְעוּ, סָפֵק מִשֶּׁחָשֵׁיכָה נִדְמְעוּ."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1376,
+  "h": 768,
+  "g": {
+   "intro": [
+    "sl-eruvin-35-01-317f33.webp"
+   ],
+   "s1": [
+    "sl-eruvin-35-02-5f23db.webp",
+    "sl-eruvin-35-03-21e3c0.webp"
+   ],
+   "s2": [
+    "sl-eruvin-35-04-9a52e3.webp",
+    "sl-eruvin-35-05-aee6c6.webp"
+   ],
+   "s3": [
+    "sl-eruvin-35-06-829f82.webp",
+    "sl-eruvin-35-07-cf3ce8.webp"
+   ],
+   "s4": [
+    "sl-eruvin-35-08-50fe0b.webp",
+    "sl-eruvin-35-09-a9195f.webp"
+   ],
+   "end": [
+    "sl-eruvin-35-10-822432.webp"
+   ]
+  }
  }
 }
