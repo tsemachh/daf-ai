@@ -20,6 +20,8 @@ Rules file: `/home/claude/daf-ai/tasks/slides-brief.md` — read it first, it wi
    - Intimate / modesty sugyot (עריות, ביאה, נידה, זב/זבה, יולדת/מפלת, body organs): normal review — the slide's text and
      opinion diagrams stay, exactly as for any other sugya (Tsemach approved this, 2026-12-01; see tasks/slides-brief.md).
      Never any nudity or anatomy drawing; a sensitive image goes to Tsemach for approval instead of being cut.
+   - NO MODESTY CUTS WITHOUT APPROVAL (Tsemach, 2026-12-15): do not drop or erase anything for modesty. Put it under
+     `ask:` instead; it is published as generated. Only real nudity is held out (also under `ask:`).
 3. Fix what is certain, with `python3 ../patch.py i-XXX.png fN.png '<json>'` (run inside `<W>`): a list of
    `{"rect":[x0,y0,x1,y1],"mask":true|false,"text":"…","size":30,"weight":700,"align":"center|right|left","x":…,"y":…,"color":"#141414"}`
    in 1376x768 coordinates. `rect` is cleared (mask:true clears only dark text pixels and keeps the background texture —
@@ -39,7 +41,8 @@ Rules file: `/home/claude/daf-ai/tasks/slides-brief.md` — read it first, it wi
 - `map:` the slide → section map for slides_publish, e.g. `intro:1 s1:2-3 s2:4 s3:5-6 end:9` — keys are the page's real
   section ids in order ("סוגיה N" on a slide = the N-th section); title slide = intro, summary = end; every slide in exactly one group.
   The first sugya is always s1 (never s0), even if the deck has a separate overview slide — that slide goes to intro.
-- `drop:` slide numbers to drop (or none).
+- `drop:` slide numbers to drop (or none). Never for modesty.
+- `ask:` modesty concerns for Tsemach: `n: what, why` (or none); `hold:` slide numbers with real nudity (or none).
 - `replace:` `n=<absolute path of fN.png>` for each patched slide (or none).
 - One line per fix or drop: slide, what was wrong, what you did.
 - Anything you were unsure of and left as is.

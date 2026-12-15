@@ -66,10 +66,10 @@ Berachot 49+ notebook "ברכות ב׳": https://notebook.google.com/notebook/88
 14/12: Berachot 44, 53–56, 58–60 and Eruvin 2–8 published (Eruvin 7 s1 slide 1 dropped: lechi drawn like a cross); Eruvin 9–10 also queued, then the מצגת tile stopped opening; quota ran out — 57, 61–64 queued (יצירה בהמשך) in "ברכות ב׳" (check studio() before re-creating; 64 has no b-side, 2 sources). Next after Berachot: Shabbat 6.
 15/12 (late 14/12 run): Berachot 61–64 and Eruvin 9–13 published. Berachot 57 failed three times (no Studio row ever appeared) — try it again in a fresh notebook or check its sources. Eruvin continues at 14.
 15/12: Eruvin 14–23 published (Eruvin 18 slide 8 and Eruvin 19 slide 2 dropped for modesty). Eruvin continues at 24. Tip: send makeDeck calls ~3s apart; decks appear in Studio one by one over ~4–5 min.
-15/12 later: Eruvin 24–28, 34–35 published (Eruvin 28 slide 3 dropped for modesty). 29–33 and 36 queued (יצירה בהמשך) when Chrome disconnected — check studio() and download, do not re-create.
+15/12 later: Eruvin 24–28, 34–35 published (Eruvin 28 slide 3 dropped for modesty — restored 15/12 at Tsemach's word: only food). 29–33 and 36 queued (יצירה בהמשך) when Chrome disconnected — check studio() and download, do not re-create.
 15/12 morning: Berachot 57 retry blocked — NotebookLM AI usage limit until 13:14 (dialog greyed, even יצירה בהמשך). Likely cause of earlier failures: row "…ערום…" — retry with that word dropped (rows 4 and 9 renamed).
 (e.g. "ברכות לג׳" vs "ל״ג") — read the real labels first and pass those to `makeDeck`.
 Generate up to the quota; decks queued with "יצירה בהמשך" are picked up by the next day's run. Download each ready deck
 (real click on ⋮ at (55, row-y), then the PDF item), copy it to `~/Downloads/deck<slug-letter><daf>.pdf`, stage, `prep.sh`,
-review, publish, `build.py`, one commit for the chunk, push. If Chrome or the Mac is unreachable, say so in one line and stop.
+review (modesty: ask, don't cut — slides-brief.md), publish, `build.py`, one commit for the chunk, push. If Chrome or the Mac is unreachable, say so in one line and stop.
 End with a 2–3 line Hebrew report: decks published, decks queued for tomorrow, anything dropped.
