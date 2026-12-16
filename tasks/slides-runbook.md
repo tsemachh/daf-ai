@@ -58,6 +58,7 @@ then `python3 build.py`, commit (data + site/static/sl-*.webp) and push. Remove 
 Kit: `tools/slides_kit/` — `prep.sh <staged pdf> <slug><daf>` renders a deck into `$SL/<slug><daf>/` (default /home/claude/sl;
 `s-NN.png` previews, `i-*.png` full-size slides, `deck.pdf`); `REVIEW.md` is the per-deck reviewer brief (one Fable subagent per deck,
 in parallel; it returns map / drop / replace); `patch.py` re-renders text on a slide; `era.py` erases on parchment without ghosts.
+To redo first (note #133, 16/12): Temurah 4 has no slides for its second sugya s3 (לאו שניתק לעשה — ממיר, אונס, נותר הפסח, 4b.4–4b.13); the deck's other sugya slides (4–5, Abaye and Rava) belong to Temurah 5. Generate a short deck for s3 only and publish it into `g.s3` (keep intro, s2, end).
 Order: Berachot from the first daf without a deck, then Shabbat 6–36, then Shabbat 95–157 (`tools/slides_queue.py` if it knows them).
 Before generating, make sure the daf's 3 sources are in the notebook (Berachot/Shabbat notebook c272fa3a… is near its 300-source cap:
 open a new notebook "ברכות ב׳" for Berachot 49+ when it fills).
