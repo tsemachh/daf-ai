@@ -729,5 +729,35 @@
     "וּלְרַב שֵׁשֶׁת לָא קַשְׁיָא: אִם אָמְרוּ דָּיוֹרִין לְהָקֵל, יֹאמְרוּ דָּיוֹרִין לְהַחְמִיר?!"
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "intro": [
+    "sl-eruvin-48-01-aa7e55.webp"
+   ],
+   "s1": [
+    "sl-eruvin-48-02-f8762b.webp"
+   ],
+   "s2": [
+    "sl-eruvin-48-03-fb402c.webp",
+    "sl-eruvin-48-04-ee912d.webp"
+   ],
+   "s3": [
+    "sl-eruvin-48-05-9834ed.webp"
+   ],
+   "s4": [
+    "sl-eruvin-48-06-9704e0.webp"
+   ],
+   "s5": [
+    "sl-eruvin-48-07-e5dacb.webp",
+    "sl-eruvin-48-08-33f089.webp"
+   ],
+   "end": [
+    "sl-eruvin-48-09-aebced.webp"
+   ]
+  }
  }
 }
