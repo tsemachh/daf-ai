@@ -196,6 +196,8 @@ Ids: `s1`, `s2`, … in order. `kind` is "sugya" for every section. `hideable`: 
 10. **Aids stay readable on a phone** (reader notes, Bechorot 19, 32): a `table`'s row labels are ≤6 words and column
    heads ≤3 (the first column must not crowd the others); a `seq` has ≤8 cards. A stage `q` asks the stage's real
    question in the Gemara's terms (״מה המקור שאין פודים על מום עובר?״), not a generic topic name.
+   A summary table that lists cases (each a קושיה from one case) names in its own column the act and its ruling
+   (״הקדים תרומה לביכורים — מה שעשה עשוי״), not only who asks and which verse answers (reader note, Temurah 5).
 
 11. **״לימא כתנאי״ gets a `kt` box** (reader note, Bechorot 39): whenever the Gemara asks whether an amoraic dispute
    or an open question is a tannaitic dispute (״לימא כתנאי״, ״כתנאי״, ״מאי לאו בהא קמיפלגי״ on a baraita), the section gets
