@@ -1,5 +1,6 @@
 # NotebookLM slide decks — brief
 - MODESTY CUTS NEED TSEMACH'S APPROVAL (Tsemach, 2026-12-15 — wins over every rule below): never drop a slide, erase a figure or blank a slide for modesty on your own judgment (food, objects, clothed people and plain diagrams are not modesty issues). List each concern under `ask:` (slide, what, why); the slide is published as generated and the run's report asks him. Only exception: real nudity is held out of the publish until he answers.
+- Plain outline figures (pictogram / mannequin silhouette, no clothes drawn, no anatomy) are fine: leave them and do not list them under `ask:` (Tsemach, 2026-12-16, Eruvin 43 slide 4). Anything beyond a plain outline still goes under `ask:`.
 
 Sources per deck: Sefaria <daf>a, <daf>b + daf.tsemach.dev/<slug>/<daf>/ (only these three).
 Prompt: follow our page's sugya list exactly ("סוגיה N: שם" + עמוד א/ב), 1–2 slides per sugya,

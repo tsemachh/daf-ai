@@ -22,6 +22,7 @@ Rules file: `/home/claude/daf-ai/tasks/slides-brief.md` — read it first, it wi
      Never any nudity or anatomy drawing; a sensitive image goes to Tsemach for approval instead of being cut.
    - NO MODESTY CUTS WITHOUT APPROVAL (Tsemach, 2026-12-15): do not drop or erase anything for modesty. Put it under
      `ask:` instead; it is published as generated. Only real nudity is held out (also under `ask:`).
+     Plain outline figures (pictogram silhouette, no clothes drawn, no anatomy) are fine — do not list them (Tsemach, 2026-12-16).
 3. Fix what is certain, with `python3 ../patch.py i-XXX.png fN.png '<json>'` (run inside `<W>`): a list of
    `{"rect":[x0,y0,x1,y1],"mask":true|false,"text":"…","size":30,"weight":700,"align":"center|right|left","x":…,"y":…,"color":"#141414"}`
    in 1376x768 coordinates. `rect` is cleared (mask:true clears only dark text pixels and keeps the background texture —
