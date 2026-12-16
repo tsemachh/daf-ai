@@ -86,6 +86,23 @@ Ids: `s1`, `s2`, … in order. `kind` is "sugya" for every section. `hideable`: 
 0b. **Do not merge sugyot** (owner, 2026-12-14, Temurah 4: one 27-step section held two). A new statement by an Amora
    (״רב דימי… / אמר רבי…״) that opens its own line of challenges, or a shift to a new general rule (כל לאו שניתק לעשה),
    starts a new section even when it grows out of the previous one. A section over ~18 steps must be checked for a split.
+0a. **Concept cards + state map** (owner, 2026-12-14; widened 2026-12-16 after Temurah 5 — "it really helped hold the
+   thread"). Add a `statemap` (and `cards` when outside terms or disputes are needed) whenever the learner must keep a
+   picture in mind across steps. Any ONE of these is enough:
+   - a dispute between two sides (Amoraim / Tannaim / בית שמאי–בית הלל) tested against several cases or challenges —
+     e.g. אביי ורבא, a מחלוקת checked against a series of ברייתות;
+   - two versions (לישנא קמא / לישנא בתרא, איכא דאמרי) that flip who holds what;
+   - a word, ruling or derivation re-read 2+ times with a different meaning (״זוהי״ in Temurah 3);
+   - 3+ cases whose rulings are set, attacked and revised as the sugya goes;
+   - a dispute from elsewhere that enters mid-sugya.
+   Build it as: rows = the cases or the sides, 1–3 data columns = the axes (rulings, versions, sources); one state per
+   step that changes something; `hl` = the cell just set, `bad` = the cell a question attacks, `z` = the running claim,
+   `dim` = columns not yet in play. Cell texts ≤5 words — the map floats over the page on a phone. Skip it only for a
+   sugya that runs in one straight line (one statement, one proof, no shifting positions); there a plain `table` or
+   nothing is right.
+0b. **Do not merge sugyot** (owner, 2026-12-14, Temurah 4: one 27-step section held two). A new statement by an Amora
+   (״רב דימי… / אמר רבי…״) that opens its own line of challenges, or a shift to a new general rule (כל לאו שניתק לעשה),
+   starts a new section even when it grows out of the previous one. A section over ~18 steps must be checked for a split.
 0a. **Concept cards + state map — only for a sugya that holds several axes at once** (owner, 2026-12-14, Temurah 3 s5:
    מלקות/קרבן × לשעבר/להבא × ר׳ ישמעאל/ר׳ עקיבא, with ״זוהי״ excluding something different at each step). Signs: the
    same word or ruling is re-read 3+ times with a different meaning; a dispute from elsewhere enters mid-sugya; the
