@@ -112,7 +112,7 @@ missing or the API fails, note it in the report and continue with §2.
   (lines `tz-<slug>-<daf><a|b>.pdf <bytes>` + the PDF bytes): if the Mac is reachable, stage the bundle, unpack, and run
   align_pdf + publish for the receiving amud and the giving amud; if it is not, append `<slug>/<daf><amud>` to
   `tasks/tzurat-todo.txt` and move on.
-- **Ahead queue:** then take up to 1 line from `tasks/ahead.txt` (one ahead daf per run — with the 04:47 and 12:47 runs that is 2 a day; owner, 2026-11-14) (`<slug>/<daf>` of the next masechtot,
+- **Ahead queue:** then take up to 5 lines from `tasks/ahead.txt` in the night run (the 04:47 run; the 12:47 run takes none — owner, 2026-12-16: 5 new dapim a night), one daf at a time, committing and pushing each daf as soon as it is verified (`<slug>/<daf>` of the next masechtot,
   prepared early, top first; skip lines whose JSON exists). Find each daf's Daf Yomi date with
   `python -c "import build; print(build.yomi_date('<slug>', <daf>))"` (the cycle nearest today — may be years ahead, e.g. a masechet
   learned out of order), or `python tools/dafyomi.py <date>` to confirm; fetch its
