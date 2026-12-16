@@ -709,5 +709,29 @@
     "אָמַר רַבָּה אָמַר רַב חָמָא בַּר גּוּרְיָא אָמַר רַב: הֲלָכָה כְּרַבִּי שִׁמְעוֹן."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "intro": [
+    "sl-eruvin-49-01-c65b5d.webp"
+   ],
+   "s1": [
+    "sl-eruvin-49-02-8ac6c9.webp",
+    "sl-eruvin-49-03-d3e082.webp"
+   ],
+   "s3": [
+    "sl-eruvin-49-04-905120.webp"
+   ],
+   "s4": [
+    "sl-eruvin-49-05-0b80f4.webp",
+    "sl-eruvin-49-06-85fb78.webp"
+   ],
+   "end": [
+    "sl-eruvin-49-07-64c6b3.webp"
+   ]
+  }
  }
 }

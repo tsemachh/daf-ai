@@ -820,5 +820,26 @@
     "אֲבָל הֵיכָא דְּלֹא שָׁבַת בַּאֲוִיר מְחִיצּוֹת מִבְּעוֹד יוֹם — לָא."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "s1": [
+    "sl-eruvin-42-01-a47465.webp",
+    "sl-eruvin-42-02-0b4bf6.webp"
+   ],
+   "s2": [
+    "sl-eruvin-42-03-aec33d.webp",
+    "sl-eruvin-42-04-01caa1.webp"
+   ],
+   "s3": [
+    "sl-eruvin-42-05-c45d1b.webp"
+   ],
+   "end": [
+    "sl-eruvin-42-06-415ae1.webp"
+   ]
+  }
  }
 }

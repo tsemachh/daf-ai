@@ -716,5 +716,32 @@
     "אִיבַּעְיָא לְהוּ: רַבִּי מֵאִיר וְרַבִּי שִׁמְעוֹן, מַאי? תֵּיקוּ."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "intro": [
+    "sl-eruvin-46-01-f92bf4.webp"
+   ],
+   "s1": [
+    "sl-eruvin-46-02-2c39e7.webp"
+   ],
+   "s2": [
+    "sl-eruvin-46-03-401cd9.webp",
+    "sl-eruvin-46-04-027db8.webp"
+   ],
+   "s3": [
+    "sl-eruvin-46-05-dc55b0.webp"
+   ],
+   "s4": [
+    "sl-eruvin-46-06-762dce.webp",
+    "sl-eruvin-46-07-c0c3d2.webp"
+   ],
+   "end": [
+    "sl-eruvin-46-08-65b7f5.webp"
+   ]
+  }
  }
 }

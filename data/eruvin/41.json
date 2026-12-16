@@ -852,5 +852,36 @@
     "אָמְרִי נְהַרְדָּעֵי: אִי פִּיקֵּחַ הוּא עָיֵיל לִתְחוּמָא, וְכֵיוָן דְּעָל — עָל."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "intro": [
+    "sl-eruvin-41-01-93d16c.webp"
+   ],
+   "s1": [
+    "sl-eruvin-41-02-0a0825.webp",
+    "sl-eruvin-41-03-63c62e.webp"
+   ],
+   "s2": [
+    "sl-eruvin-41-04-37480a.webp",
+    "sl-eruvin-41-05-e9ef4b.webp"
+   ],
+   "s3": [
+    "sl-eruvin-41-06-c2e1df.webp"
+   ],
+   "s4": [
+    "sl-eruvin-41-07-f08d4b.webp",
+    "sl-eruvin-41-08-ba5f66.webp"
+   ],
+   "s5": [
+    "sl-eruvin-41-09-f05fea.webp"
+   ],
+   "end": [
+    "sl-eruvin-41-10-b9aec5.webp"
+   ]
+  }
  }
 }

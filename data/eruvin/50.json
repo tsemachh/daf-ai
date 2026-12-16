@@ -850,5 +850,30 @@
     "לֵימָא תֶּיהְוֵי תְּיוּבְתֵּיהּ דְּרַב? רַב תַּנָּא הוּא וּפָלֵיג."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "s1": [
+    "sl-eruvin-50-01-47b4cf.webp",
+    "sl-eruvin-50-02-aee15b.webp"
+   ],
+   "s2": [
+    "sl-eruvin-50-03-2500ba.webp",
+    "sl-eruvin-50-04-5ee68d.webp"
+   ],
+   "s3": [
+    "sl-eruvin-50-05-3b7bf3.webp"
+   ],
+   "s4": [
+    "sl-eruvin-50-06-79202b.webp",
+    "sl-eruvin-50-07-01406d.webp"
+   ],
+   "end": [
+    "sl-eruvin-50-08-4552c9.webp"
+   ]
+  }
  }
 }
