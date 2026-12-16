@@ -978,5 +978,39 @@
     "מַאי בֵּינַיְיהוּ? אִיכָּא בֵּינַיְיהוּ נַהֲרָא דִּסְמִיךְ לְבֵיתָא."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "intro": [
+    "sl-eruvin-55-01-94ee98.webp"
+   ],
+   "s1": [
+    "sl-eruvin-55-02-647706.webp"
+   ],
+   "s2": [
+    "sl-eruvin-55-03-5fe7e7.webp"
+   ],
+   "s3": [
+    "sl-eruvin-55-04-26d30d.webp"
+   ],
+   "s4": [
+    "sl-eruvin-55-05-771355.webp"
+   ],
+   "s5": [
+    "sl-eruvin-55-06-9cee44.webp"
+   ],
+   "s6": [
+    "sl-eruvin-55-07-5b72e0.webp"
+   ],
+   "s7": [
+    "sl-eruvin-55-08-3098b2.webp"
+   ],
+   "end": [
+    "sl-eruvin-55-09-8b8b28.webp"
+   ]
+  }
  }
 }

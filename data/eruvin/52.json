@@ -799,5 +799,34 @@
     "הַדְרָן עֲלָךְ מִי שֶׁהוֹצִיאוּהוּ"
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "s1": [
+    "sl-eruvin-52-01-582a7a.webp"
+   ],
+   "s2": [
+    "sl-eruvin-52-02-84449c.webp"
+   ],
+   "s3": [
+    "sl-eruvin-52-03-0ccf1e.webp",
+    "sl-eruvin-52-04-b63df0.webp"
+   ],
+   "s4": [
+    "sl-eruvin-52-05-b74de0.webp"
+   ],
+   "s5": [
+    "sl-eruvin-52-06-6cc47b.webp"
+   ],
+   "s6": [
+    "sl-eruvin-52-07-424e3d.webp"
+   ],
+   "end": [
+    "sl-eruvin-52-08-2cd84d.webp"
+   ]
+  }
  }
 }

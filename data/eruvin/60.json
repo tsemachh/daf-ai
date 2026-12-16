@@ -1129,5 +1129,34 @@
    ]
   }
  },
- "to_next": "Eruvin.60b.6-60b.11"
+ "to_next": "Eruvin.60b.6-60b.11",
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "s1": [
+    "sl-eruvin-60-01-d7246d.webp",
+    "sl-eruvin-60-02-5356ba.webp"
+   ],
+   "s2": [
+    "sl-eruvin-60-03-3ba5cd.webp"
+   ],
+   "s3": [
+    "sl-eruvin-60-04-e55bb8.webp",
+    "sl-eruvin-60-05-2ac45e.webp"
+   ],
+   "s4": [
+    "sl-eruvin-60-06-c768ea.webp",
+    "sl-eruvin-60-07-689151.webp"
+   ],
+   "s5": [
+    "sl-eruvin-60-08-a61dba.webp",
+    "sl-eruvin-60-09-e74609.webp"
+   ],
+   "end": [
+    "sl-eruvin-60-10-822d74.webp"
+   ]
+  }
+ }
 }

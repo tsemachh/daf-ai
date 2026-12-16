@@ -970,5 +970,37 @@
   }
  ],
  "footer": "נוצר על ידי סוכן AI (Claude) ונבדק אוטומטית מול לשון הגמרא — מומלץ לעיין במקור. ההסבר נכתב כעזר ללימוד ואינו מחליף עיון בגמרא ובמפרשים. להלכה למעשה — יש לשאול רב.",
- "to_next": "Shabbat.7b.10-10"
+ "to_next": "Shabbat.7b.10-10",
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "intro": [
+    "sl-shabbat-7-01-a51c45.webp"
+   ],
+   "s1": [
+    "sl-shabbat-7-02-99c14d.webp",
+    "sl-shabbat-7-03-4d80d1.webp"
+   ],
+   "s2": [
+    "sl-shabbat-7-04-a3e59f.webp",
+    "sl-shabbat-7-05-f724b0.webp"
+   ],
+   "s3": [
+    "sl-shabbat-7-06-3c3361.webp"
+   ],
+   "s4": [
+    "sl-shabbat-7-07-26e665.webp",
+    "sl-shabbat-7-08-cc6c78.webp"
+   ],
+   "s5": [
+    "sl-shabbat-7-09-d24b74.webp",
+    "sl-shabbat-7-10-145fb0.webp"
+   ],
+   "end": [
+    "sl-shabbat-7-11-f243ff.webp"
+   ]
+  }
+ }
 }
