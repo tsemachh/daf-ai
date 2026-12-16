@@ -53,6 +53,7 @@ A slide fixed by hand — e.g. a decorative rabbi erased with `cv2.inpaint` on t
 several fixes go comma-separated in ONE flag: `--replace 5=a.png,9=b.png`. Erasing text: fill with the flat background colour
 (inpaint leaves grey smudges next to letters); a word doubled at a line wrap: move the original pixels rather than redraw.)
 then `python3 build.py`, commit (data + site/static/sl-*.webp) and push. Remove nothing else.
+After a page's section is split or merged (reader note #133, Temurah 4), regroup its deck to the new section ids and fix any slide title that still names the old merged sugya ("סוגיה 1: X ו-Y").
 
 ## 5. Daily scheduled run (one chunk per day)
 Kit: `tools/slides_kit/` — `prep.sh <staged pdf> <slug><daf>` renders a deck into `$SL/<slug><daf>/` (default /home/claude/sl;
