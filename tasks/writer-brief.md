@@ -245,6 +245,9 @@ Ids: `s1`, `s2`, … in order. `kind` is "sugya" for every section. `hideable`: 
 25. **A ruling that sounds self-contradictory gets each part spelled out** (reader note, Arachin 29, ״מכורה ויוצאה״): when a
     ruling joins two terms that seem to cancel (sold yet goes out, קנה ואינו קונה), give each part its own line — what it
     does in law — then the practical result (who holds the field, whose money is lost).
+26. **A test case names its forbidden act** (reader note, Temurah 5, חרמי כהנים): when a sugya tests a general rule on
+    cases (מהני / לא מהני, לאו שניתק לעשה), each case step says in plain words which act is the forbidden one there (the
+    redemption, the divorce, separating from the bad produce) before saying whether it takes effect.
 
 ## Work order (keeps tokens low)
 Write sugya by sugya into the output file (re-write the file after each sugya, so a stop loses nothing).
