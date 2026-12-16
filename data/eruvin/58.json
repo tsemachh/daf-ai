@@ -815,5 +815,37 @@
     "אָמַר רַב נַחְמָן אָמַר רַבָּה בַּר אֲבוּהּ: (נְקִיטִינַן) אֵין מְקַדְּרִין לֹא בְּעֶגְלָה עֲרוּפָה וְלֹא בְּעָרֵי מִקְלָט — מִפְּנֵי שֶׁהֵן שֶׁל תּוֹרָה."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "s1": [
+    "sl-eruvin-58-01-1f50ad.webp"
+   ],
+   "s2": [
+    "sl-eruvin-58-02-171dd0.webp",
+    "sl-eruvin-58-03-d5643c.webp"
+   ],
+   "s3": [
+    "sl-eruvin-58-04-93e7ec.webp",
+    "sl-eruvin-58-05-e6abac.webp"
+   ],
+   "s4": [
+    "sl-eruvin-58-06-06393c.webp",
+    "sl-eruvin-58-07-8ade6a.webp"
+   ],
+   "s5": [
+    "sl-eruvin-58-08-e643db.webp"
+   ],
+   "s6": [
+    "sl-eruvin-58-09-c65477.webp",
+    "sl-eruvin-58-10-d6b99a.webp"
+   ],
+   "end": [
+    "sl-eruvin-58-11-32aa9c.webp"
+   ]
+  }
  }
 }
