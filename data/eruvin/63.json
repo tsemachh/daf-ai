@@ -900,5 +900,44 @@
   }
  },
  "footer": null,
- "links": []
+ "links": [],
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "s1": [
+    "sl-eruvin-63-01-b25131.webp",
+    "sl-eruvin-63-02-4f53a7.webp"
+   ],
+   "s2": [
+    "sl-eruvin-63-03-a334cf.webp"
+   ],
+   "s3": [
+    "sl-eruvin-63-04-3b8f5b.webp"
+   ],
+   "s4": [
+    "sl-eruvin-63-05-f7daa3.webp"
+   ],
+   "s5": [
+    "sl-eruvin-63-06-e29568.webp"
+   ],
+   "s6": [
+    "sl-eruvin-63-07-f21bb9.webp"
+   ],
+   "s7": [
+    "sl-eruvin-63-08-ba9899.webp"
+   ],
+   "s8": [
+    "sl-eruvin-63-09-ebd112.webp",
+    "sl-eruvin-63-10-eaab92.webp"
+   ],
+   "s9": [
+    "sl-eruvin-63-11-ab63fa.webp"
+   ],
+   "end": [
+    "sl-eruvin-63-12-6154a9.webp"
+   ]
+  }
+ }
 }

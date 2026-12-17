@@ -1132,5 +1132,33 @@
   }
  },
  "footer": null,
- "links": []
+ "links": [],
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "intro": [
+    "sl-eruvin-62-01-25a163.webp"
+   ],
+   "s1": [
+    "sl-eruvin-62-02-29c1ce.webp",
+    "sl-eruvin-62-03-ad38b1.webp"
+   ],
+   "s2": [
+    "sl-eruvin-62-04-01da6f.webp",
+    "sl-eruvin-62-05-565480.webp"
+   ],
+   "s3": [
+    "sl-eruvin-62-06-0cb184.webp",
+    "sl-eruvin-62-07-9477c1.webp"
+   ],
+   "s4": [
+    "sl-eruvin-62-08-3de628.webp"
+   ],
+   "end": [
+    "sl-eruvin-62-09-8fb396.webp"
+   ]
+  }
+ }
 }
