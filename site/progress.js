@@ -420,12 +420,25 @@
       var ids=P.n.filter(function(id){return secs[id]}); if(!ids.length) return;
       var rail=el('div','pg-rail'), mark=el('i','pg-rail-at'), pill=el('div','pg-rail-pill'), seg={}, pillT=null;
       rail.setAttribute('aria-hidden','true'); pill.setAttribute('aria-hidden','true');
-      ids.forEach(function(id){ seg[id]=el('b'); rail.appendChild(seg[id]); });
+      /* a sugya with stages (data-stages=[{at}]) gets one sub-bar per stage, filled as its steps are read — so the
+         rail shows where you stopped inside a long sugya (owner, 2026-12-17) */
+      var parts={};
+      ids.forEach(function(id){ seg[id]=el('b'); rail.appendChild(seg[id]);
+        var st=null; try{ st=JSON.parse(secs[id].dataset.stages||'null'); }catch(x){}
+        var se=stepEls[id]||[]; if(!st||st.length<2||!se.length) return;
+        var ks=se.map(function(li){return +li.dataset.k}), at=st.map(function(g){return +g.at}).sort(function(a,b){return a-b});
+        seg[id].classList.add('stg'); parts[id]=at.map(function(a,i){
+          var lo=a, hi=i+1<at.length?at[i+1]:Infinity, mine=ks.filter(function(k){return k>=lo&&k<hi});
+          var u=el('u'); u.style.flexGrow=Math.max(1,mine.length); seg[id].appendChild(u); return {u:u,ks:mine}; }); });
       rail.appendChild(mark); document.body.append(rail,pill);
       /* equal segments (sections below the fold have estimated heights); the marker moves through the
          current sugya's segment in proportion to how far into it the reading line is */
       function layout(){}
-      function colour(){ ids.forEach(function(id){ seg[id].className=E.s[id]==='learned'?'l':E.s[id]==='opened'?'o':''; }); }
+      function colour(){ ids.forEach(function(id){
+        seg[id].className=(E.s[id]==='learned'?'l':E.s[id]==='opened'?'o':'')+(parts[id]?' stg':'');
+        if(!parts[id]) return; var lrn=E.s[id]==='learned', v=stOf(E,id);
+        parts[id].forEach(function(p){ var nr=lrn?p.ks.length:p.ks.filter(function(k){return bHas(v,k)}).length;
+          p.u.className=nr&&nr>=p.ks.length?'l':nr?'o':''; }); }); }
       var q=false, n=ids.length;
       function pos(show){
         var line=window.innerHeight*0.45, i=-1, f=0;
