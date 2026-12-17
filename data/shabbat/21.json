@@ -1129,5 +1129,47 @@
     "עַד שֶׁתִּכְלֶה רֶגֶל מִן הַשּׁוּק. וְעַד כַּמָּה? אָמַר רַבָּה בַּר בַּר חָנָה אָמַר רַבִּי יוֹחָנָן: עַד דְּכָלְיָא רִיגְלָא דְתַרְמוֹדָאֵי."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "intro": [
+    "sl-shabbat-21-01-63924c.webp"
+   ],
+   "s1": [
+    "sl-shabbat-21-02-c156ba.webp"
+   ],
+   "s2": [
+    "sl-shabbat-21-03-ba912c.webp"
+   ],
+   "s3": [
+    "sl-shabbat-21-04-cbe37d.webp",
+    "sl-shabbat-21-05-0d1bb9.webp"
+   ],
+   "s4": [
+    "sl-shabbat-21-06-95048d.webp"
+   ],
+   "s5": [
+    "sl-shabbat-21-07-25ff7d.webp",
+    "sl-shabbat-21-08-0decfb.webp"
+   ],
+   "s7": [
+    "sl-shabbat-21-09-873236.webp"
+   ],
+   "s8": [
+    "sl-shabbat-21-10-129a22.webp"
+   ],
+   "s9": [
+    "sl-shabbat-21-11-8d2afe.webp"
+   ],
+   "s10": [
+    "sl-shabbat-21-12-768b61.webp"
+   ],
+   "end": [
+    "sl-shabbat-21-13-e8c301.webp"
+   ]
+  }
  }
 }

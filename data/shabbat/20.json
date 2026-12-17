@@ -1231,5 +1231,51 @@
     "לְמַאי נָפְקָא מִינַּהּ? לְמִקָּח וּמִמְכָּר."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "s1": [
+    "sl-shabbat-20-01-140754.webp",
+    "sl-shabbat-20-02-7cc0c3.webp"
+   ],
+   "s2": [
+    "sl-shabbat-20-03-d6e03a.webp"
+   ],
+   "s3": [
+    "sl-shabbat-20-04-e91259.webp"
+   ],
+   "s4": [
+    "sl-shabbat-20-05-0f46b4.webp"
+   ],
+   "s5": [
+    "sl-shabbat-20-06-aed569.webp",
+    "sl-shabbat-20-07-4005ea.webp"
+   ],
+   "s7": [
+    "sl-shabbat-20-08-b2f292.webp"
+   ],
+   "s8": [
+    "sl-shabbat-20-09-bed5cc.webp"
+   ],
+   "s9": [
+    "sl-shabbat-20-10-8b867c.webp",
+    "sl-shabbat-20-11-782c8b.webp"
+   ],
+   "s10": [
+    "sl-shabbat-20-12-c496ae.webp"
+   ],
+   "s11": [
+    "sl-shabbat-20-13-ff762a.webp"
+   ],
+   "s12": [
+    "sl-shabbat-20-14-071665.webp"
+   ],
+   "end": [
+    "sl-shabbat-20-15-8c1fd5.webp"
+   ]
+  }
  }
 }

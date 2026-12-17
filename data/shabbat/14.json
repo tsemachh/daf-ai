@@ -803,5 +803,36 @@
     "שְׁלֹמֹה גְּזַר לְקׇדָשִׁים, וַאֲתוֹ אִינְהוּ וּגְזוּר אַף לִתְרוּמָה."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "intro": [
+    "sl-shabbat-14-01-966fcf.webp"
+   ],
+   "s1": [
+    "sl-shabbat-14-02-4e0919.webp"
+   ],
+   "s2": [
+    "sl-shabbat-14-03-221661.webp",
+    "sl-shabbat-14-04-c6f4b2.webp"
+   ],
+   "s3": [
+    "sl-shabbat-14-05-34fa27.webp",
+    "sl-shabbat-14-06-6c80e5.webp"
+   ],
+   "s4": [
+    "sl-shabbat-14-07-fc37ac.webp"
+   ],
+   "s5": [
+    "sl-shabbat-14-08-ba07ff.webp",
+    "sl-shabbat-14-09-468077.webp"
+   ],
+   "end": [
+    "sl-shabbat-14-10-4bd869.webp"
+   ]
+  }
  }
 }
