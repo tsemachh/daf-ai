@@ -518,6 +518,18 @@
       })},{rootMargin:'-45% 0px -50% 0px'});
       Object.keys(secs).forEach(function(id){io.observe(secs[id])});
     }
+    /* the sugya list at the top: a sugya you started (some steps read, not finished) opens at the first step you
+       have not read — inside a folded stage too (owner, 2026-12-17) */
+    Object.keys(navA).forEach(function(id){
+      navA[id].addEventListener('click',function(e){
+        var se=stepEls[id]; if(!se||!se.length||E.s[id]==='learned') return; var v=stOf(E,id); if(!v) return;
+        var li=null; for(var j=0;j<se.length;j++){ if(!bHas(v,+se[j].dataset.k)){ li=se[j]; break; } }
+        if(!li||li===se[0]) return; e.preventDefault();
+        if(li.classList.contains('stg-hid')){ var h=li.previousElementSibling; while(h&&!h.classList.contains('stg-h')) h=h.previousElementSibling; if(h) h.click(); }
+        try{ history.replaceState(null,'','#'+(secs[id].id||'')); }catch(x){}
+        setTimeout(function(){ li.scrollIntoView({block:'center',behavior:'smooth'}); li.classList.add('pg-here'); setTimeout(function(){li.classList.remove('pg-here')},2200); },60);
+      });
+    });
     (function(){ var m=location.hash.match(/^#(.+)@(\d+)$/); if(!m) return; var sec=document.getElementById(m[1]); if(!sec) return;
       var li=sec.querySelector('.steps > li[data-k="'+m[2]+'"]'); if(!li) return;
       function go(){ li.scrollIntoView({block:'center'}); li.classList.add('pg-here'); setTimeout(function(){li.classList.remove('pg-here')},2200); }
