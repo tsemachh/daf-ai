@@ -1598,6 +1598,18 @@ document.addEventListener('click',function(e){
   var hn=location.hash.match(/^#(.+)-slides-(\d+)$/); if(hn&&hn[1]===key){ setTimeout(function(){ open('*',null,+hn[2]); },300); }
   var hm=!hn&&location.hash.match(/^#(.+)-slides$/); if(hm){ var sid0=hm[1]===key?null:hm[1].slice(key.length+1); setTimeout(function(){ open('*',sid0); },300); }
   document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('.sl-btn'); if(!b||!art.contains(b)) return; open(b.dataset.sl); });
+  /* end of each sugya: its slides as a summary, next to "הערה" / "שאלה על הסוגיה" (owner, 2026-12-17) */
+  (function addEnd(tries){
+    var miss=0;
+    art.querySelectorAll('section.sugya[id]').forEach(function(sec){
+      var sid=sec.id.slice(key.length+1), n=(SL.g[sid]||[]).length; if(!n) return;
+      var row=sec.querySelector(':scope > .sug-end'); if(!row){ miss++; return; } if(row.querySelector('.sug-sl')) return;
+      var b=document.createElement('button'); b.type='button'; b.className='sug-t sug-sl sl-btn'; b.dataset.sl=sid;
+      b.setAttribute('aria-label','שקפי הסוגיה — סיכום'); b.title='שקפי הסוגיה — סיכום חזותי';
+      b.innerHTML='<span>📊</span><span>שקפי הסוגיה'+(n>1?' ('+n+')':'')+'</span>'; row.appendChild(b);
+    });
+    if(miss&&tries<20) setTimeout(function(){ addEnd(tries+1); },250);
+  })(0);
 })();
 
 /* chapter break: "ממשיכים לפרק החדש" scrolls to the first section of the new chapter */
