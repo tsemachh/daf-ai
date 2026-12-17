@@ -422,23 +422,30 @@
       rail.setAttribute('aria-hidden','true'); pill.setAttribute('aria-hidden','true');
       /* a sugya with stages (data-stages=[{at}]) gets one sub-bar per stage, filled as its steps are read — so the
          rail shows where you stopped inside a long sugya (owner, 2026-12-17) */
-      var parts={};
-      ids.forEach(function(id){ seg[id]=el('b'); rail.appendChild(seg[id]);
+      /* each sugya is ONE continuous bar (clear: one bar = one sugya), filled from the top as its steps are read;
+         a sugya with stages (data-stages=[{at}]) gets thin ticks at its stage borders (owner, 2026-12-17) */
+      var parts={}, ksOf={};
+      ids.forEach(function(id){ seg[id]=el('b'); var fill=el('s'); seg[id].appendChild(fill); rail.appendChild(seg[id]);
+        var se=stepEls[id]||[]; ksOf[id]=se.map(function(li){return +li.dataset.k});
         var st=null; try{ st=JSON.parse(secs[id].dataset.stages||'null'); }catch(x){}
-        var se=stepEls[id]||[]; if(!st||st.length<2||!se.length) return;
-        var ks=se.map(function(li){return +li.dataset.k}), at=st.map(function(g){return +g.at}).sort(function(a,b){return a-b});
-        seg[id].classList.add('stg'); parts[id]=at.map(function(a,i){
-          var lo=a, hi=i+1<at.length?at[i+1]:Infinity, mine=ks.filter(function(k){return k>=lo&&k<hi});
-          var u=el('u'); u.style.flexGrow=Math.max(1,mine.length); seg[id].appendChild(u); return {u:u,ks:mine}; }); });
+        if(!st||st.length<2||!se.length) return;
+        var at=st.map(function(g){return +g.at}).sort(function(a,b){return a-b}), ks=ksOf[id];
+        parts[id]=at.map(function(a,i){ var hi=i+1<at.length?at[i+1]:Infinity; return ks.filter(function(k){return k>=a&&k<hi}); });
+        var done=0; parts[id].forEach(function(m,i){ if(i){ var t=el('u'); t.style.top=(done/ks.length*100)+'%'; seg[id].appendChild(t); } done+=m.length; }); });
       rail.appendChild(mark); document.body.append(rail,pill);
-      /* equal segments (sections below the fold have estimated heights); the marker moves through the
-         current sugya's segment in proportion to how far into it the reading line is */
       function layout(){}
       function colour(){ ids.forEach(function(id){
-        seg[id].className=(E.s[id]==='learned'?'l':E.s[id]==='opened'?'o':'')+(parts[id]?' stg':'');
-        if(!parts[id]) return; var lrn=E.s[id]==='learned', v=stOf(E,id);
-        parts[id].forEach(function(p){ var nr=lrn?p.ks.length:p.ks.filter(function(k){return bHas(v,k)}).length;
-          p.u.className=nr&&nr>=p.ks.length?'l':nr?'o':''; }); }); }
+        var lrn=E.s[id]==='learned', ks=ksOf[id], fr=0;
+        if(lrn) fr=1; else if(ks.length){ var v=stOf(E,id); fr=ks.filter(function(k){return bHas(v,k)}).length/ks.length; }
+        seg[id].className=lrn?'l':E.s[id]==='opened'?'o':'';
+        seg[id].firstChild.style.height=(fr*100).toFixed(1)+'%'; }); }
+      /* where the reading line is inside a sugya: which step (1-based) and, for staged sugyot, which stage */
+      function where(id,line){ var se=stepEls[id]||[], j=-1;
+        for(var x=0;x<se.length;x++){ if(se[x].getBoundingClientRect().top<=line) j=x; else break; }
+        var r={step:Math.max(1,j+1), steps:se.length};
+        if(parts[id]&&se.length){ var k=+se[Math.max(0,j)].dataset.k, c=0; parts[id].forEach(function(m,i){ if(m.indexOf(k)>=0) c=i; });
+          r.stage=c+1; r.stages=parts[id].length; }
+        return r; }
       var q=false, n=ids.length;
       function pos(show){
         var line=window.innerHeight*0.45, i=-1, f=0;
@@ -446,10 +453,9 @@
         var lastR=secs[ids[n-1]].getBoundingClientRect(), inside=i>=0&&lastR.bottom>=line-40;
         rail.classList.toggle('on',inside); if(i<0) return;
         var p=(i+f)/n; mark.style.top=(p*100)+'%';
-        var nl=ids.filter(function(id){return E.s[id]==='learned'}).length;
-        pill.textContent='סוגיה '+(i+1)+' מתוך '+n+(nl?' · נלמדו '+nl:'');
-        pill.style.top='calc(12vh + '+(p*76).toFixed(2)+'vh)';
-        if(show&&inside){ pill.classList.add('on'); clearTimeout(pillT); pillT=setTimeout(function(){pill.classList.remove('on')},1100); }
+        var w=where(ids[i],line);
+        pill.innerHTML='<b>סוגיה '+(i+1)+' מתוך '+n+'</b>'+(w.stages?'<span>שלב '+w.stage+' מתוך '+w.stages+'</span>':w.steps>1?'<span>שלב '+w.step+' מתוך '+w.steps+'</span>':'');
+        if(show&&inside){ pill.classList.add('on'); clearTimeout(pillT); pillT=setTimeout(function(){pill.classList.remove('on')},1600); }
       }
       window.addEventListener('scroll',function(){ if(q) return; q=true; requestAnimationFrame(function(){q=false; pos(true)}); },{passive:true});
       var rt=null; window.addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(function(){layout(); pos(false)},150); });
@@ -458,12 +464,12 @@
       function idxAt(y){ var r=rail.getBoundingClientRect(); return Math.max(0,Math.min(n-1,Math.floor((y-r.top)/Math.max(1,r.height)*n))); }
       function ttl(id){ var h=secs[id].querySelector('h2,h3'); return h?h.textContent.trim():''; }
       var drag=-1;
-      function show(i){ var t=ttl(ids[i]); pill.textContent='סוגיה '+(i+1)+' מתוך '+n+(t?' · '+(t.length>34?t.slice(0,33)+'…':t):'');
-        pill.style.top='calc(12vh + '+(((i+0.5)/n)*76).toFixed(2)+'vh)'; pill.classList.add('on'); clearTimeout(pillT); }
-      rail.addEventListener('pointerdown',function(e){ if(!rail.classList.contains('on')) return; e.preventDefault(); drag=idxAt(e.clientY); show(drag);
+      function show(i){ var t=ttl(ids[i]); pill.innerHTML='<b>סוגיה '+(i+1)+' מתוך '+n+'</b>'+(t?'<span>'+(t.length>34?t.slice(0,33)+'…':t).replace(/</g,'&lt;')+'</span>':'');
+        pill.classList.add('on'); clearTimeout(pillT); }
+      rail.addEventListener('pointerdown',function(e){ if(!rail.classList.contains('on')) return; e.preventDefault(); drag=idxAt(e.clientY); rail.classList.add('drag'); show(drag);
         try{rail.setPointerCapture(e.pointerId)}catch(x){} });
       rail.addEventListener('pointermove',function(e){ if(drag<0) return; var i=idxAt(e.clientY); if(i!==drag){drag=i; show(i);} });
-      function end(){ if(drag<0) return; var id=ids[drag]; drag=-1;
+      function end(){ rail.classList.remove('drag'); if(drag<0) return; var id=ids[drag]; drag=-1;
         var y=secs[id].getBoundingClientRect().top+window.scrollY-70; window.scrollTo({top:Math.max(0,y),behavior:'smooth'});
         pillT=setTimeout(function(){pill.classList.remove('on')},1200); }
       rail.addEventListener('pointerup',end); rail.addEventListener('pointercancel',function(){drag=-1; pill.classList.remove('on');});

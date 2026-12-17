@@ -631,19 +631,18 @@ html.lab .fb-sec[aria-label],html.lab [data-role=fb],html.lab .lab-link{display:
   .acct.in .acct-t{max-width:9em;overflow:hidden;text-overflow:ellipsis}
 }
 /* in-page progress rail (one segment per sugya) */
-.pg-rail{position:fixed;inset-inline-end:0;top:12vh;height:76vh;width:1.375rem;padding-inline-end:0.1875rem;box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-end;gap:0.1875rem;z-index:40;pointer-events:none;opacity:0;transition:opacity .25s;touch-action:none;cursor:pointer}
+.pg-rail{position:fixed;inset-inline-end:0;top:12vh;height:76vh;width:1.375rem;padding-inline-end:0.1875rem;box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-end;gap:0.4375rem;z-index:40;pointer-events:none;opacity:0;transition:opacity .25s;touch-action:none;cursor:pointer}
 .pg-rail.on{opacity:1;pointer-events:auto}
-.pg-rail b{display:block;width:0.3125rem;min-height:0.375rem;flex:1 1 0;border-radius:0.1875rem;background:var(--line)}
-.pg-rail.on:hover b{width:0.5rem}
-.pg-rail b.o{background:color-mix(in srgb,var(--accent) 40%,var(--line))}
-.pg-rail b.l{background:var(--accent)}
-/* a staged sugya: its segment splits into one bar per stage, each filled by the steps read in it */
-.pg-rail b.stg{display:flex;flex-direction:column;gap:0.125rem;background:none}
-.pg-rail b.stg u{display:block;flex:1 1 0;min-height:0.1875rem;border-radius:0.1875rem;background:var(--line);text-decoration:none}
-.pg-rail b.stg u.o{background:color-mix(in srgb,var(--accent) 45%,var(--line))}
-.pg-rail b.stg u.l{background:var(--accent)}
+.pg-rail b{position:relative;display:block;width:0.375rem;min-height:0.5rem;flex:1 1 0;border-radius:0.25rem;background:var(--line);overflow:hidden;transition:width .15s}
+.pg-rail.on:hover b,.pg-rail.drag b{width:0.625rem}
+.pg-rail b.o{background:color-mix(in srgb,var(--accent) 22%,var(--line))}
+.pg-rail b s{position:absolute;inset-inline:0;top:0;height:0;background:var(--accent);text-decoration:none;transition:height .3s}
+.pg-rail b.l s{height:100%!important}
+.pg-rail b u{position:absolute;inset-inline:0;height:1px;background:var(--ink);opacity:.35;text-decoration:none}
 .pg-rail-at{position:absolute;inset-inline-end:0;width:0.6875rem;height:0.6875rem;margin-top:-0.3125rem;border-radius:50%;background:var(--card);border:0.125rem solid var(--accent);box-shadow:0 1px 0.1875rem rgba(0,0,0,.2);transition:top .12s linear}
-.pg-rail-pill{position:fixed;top:50vh;inset-inline-end:1.125rem;z-index:40;pointer-events:none;font-size:0.8125rem;font-weight:600;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:62.4375rem;padding:0.125rem 0.625rem;box-shadow:0 0.125rem 0.5rem rgba(0,0,0,.12);opacity:0;transform:translateY(-50%);transition:opacity .2s;white-space:nowrap}
+.pg-rail-pill{position:fixed;top:50vh;inset-inline-end:1.5rem;z-index:40;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:0.0625rem;font-size:0.875rem;line-height:1.3;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:0.75rem;padding:0.375rem 0.75rem;box-shadow:0 0.25rem 0.875rem rgba(0,0,0,.16);opacity:0;transform:translateY(-50%);transition:opacity .2s;white-space:nowrap}
+.pg-rail-pill b{font-weight:700}
+.pg-rail-pill span{font-size:0.8125rem;color:var(--muted)}
 .pg-rail-pill.on{opacity:1}
 @media print{.pg-rail,.pg-rail-pill{display:none}}
 .meta .ai-badge{font-size:0.75rem;padding:1px 0.5625rem}
