@@ -1051,5 +1051,34 @@
     "וְאֵין נוֹטְלִין רְשׁוּת. לְמָה לִי? לָא צְרִיכָא, אַף עַל גַּב דְּאָמְרִי לֵיהּ: קְנִי עַל מְנָת לְהַקְנוֹת."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "intro": [
+    "sl-eruvin-69-01-6cd71c.webp"
+   ],
+   "s1": [
+    "sl-eruvin-69-02-181046.webp",
+    "sl-eruvin-69-03-585174.webp"
+   ],
+   "s2": [
+    "sl-eruvin-69-04-6bcf7b.webp",
+    "sl-eruvin-69-05-06e909.webp"
+   ],
+   "s3": [
+    "sl-eruvin-69-06-f6be51.webp",
+    "sl-eruvin-69-07-82f45a.webp"
+   ],
+   "s4": [
+    "sl-eruvin-69-08-bd93bf.webp",
+    "sl-eruvin-69-09-464a3d.webp"
+   ],
+   "end": [
+    "sl-eruvin-69-10-c198a5.webp"
+   ]
+  }
  }
 }
