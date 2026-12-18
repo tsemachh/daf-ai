@@ -736,5 +736,30 @@
     "תְּרֵי תִילְתֵי מִיל. מַאי בֵּינַיְיהוּ? — אִיכָּא בֵּינַיְיהוּ פַּלְגָא דְּדַנְקָא."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "s1": [
+    "sl-shabbat-34-01-39afc3.webp",
+    "sl-shabbat-34-02-e6afc8.webp"
+   ],
+   "s2": [
+    "sl-shabbat-34-03-8c59e2.webp"
+   ],
+   "s3": [
+    "sl-shabbat-34-04-71e4a6.webp",
+    "sl-shabbat-34-05-62803d.webp"
+   ],
+   "s4": [
+    "sl-shabbat-34-06-7f90f5.webp",
+    "sl-shabbat-34-07-67bcbb.webp"
+   ],
+   "end": [
+    "sl-shabbat-34-08-32ac7c.webp"
+   ]
+  }
  }
 }

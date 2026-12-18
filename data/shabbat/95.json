@@ -588,5 +588,31 @@
     "אָמַר אַבָּיֵי: וְאִי אִיתְּמַר לְהָא דְּרַבִּי זֵירָא, הָכִי הוּא דְּאִיתְּמַר: וּמוֹדֶה רַבִּי שִׁמְעוֹן שֶׁאִם נִיקַּב לְמַטָּה מֵרְבִיעִית."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "s1": [
+    "sl-shabbat-95-01-a8f266.webp",
+    "sl-shabbat-95-02-c21990.webp"
+   ],
+   "s2": [
+    "sl-shabbat-95-03-9751ab.webp",
+    "sl-shabbat-95-04-c4c88e.webp"
+   ],
+   "s3": [
+    "sl-shabbat-95-05-773d6f.webp",
+    "sl-shabbat-95-06-fb4138.webp"
+   ],
+   "s4": [
+    "sl-shabbat-95-07-ffad2c.webp",
+    "sl-shabbat-95-08-da940e.webp"
+   ],
+   "end": [
+    "sl-shabbat-95-09-6ae06f.webp"
+   ]
+  }
  }
 }

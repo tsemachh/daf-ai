@@ -478,5 +478,19 @@
     "הדרן עלך במה מדליקין"
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "s1": [
+    "sl-shabbat-36-01-b4ffa1.webp",
+    "sl-shabbat-36-02-1f81ad.webp"
+   ],
+   "end": [
+    "sl-shabbat-36-03-fa6146.webp"
+   ]
+  }
  }
 }
