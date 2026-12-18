@@ -267,6 +267,9 @@ Ids: `s1`, `s2`, … in order. `kind` is "sugya" for every section. `hideable`: 
 26. **A test case names its forbidden act** (reader note, Temurah 5, חרמי כהנים): when a sugya tests a general rule on
     cases (מהני / לא מהני, לאו שניתק לעשה), each case step says in plain words which act is the forbidden one there (the
     redemption, the divorce, separating from the bad produce) before saying whether it takes effect.
+27. **A verse read word by word gets one list** (reader notes, Temurah 7 s1–s2): when a sugya draws a separate law from
+    several words of one verse (״נדבה… ולנדר… אתו… לאמר״), add a `seq` on the section — one card per word: ״<word>״: the law
+    learned (and who learns it) — and when sages differ on the same cases, also the `table` of who rules what.
 
 ## Work order (keeps tokens low)
 Write sugya by sugya into the output file (re-write the file after each sugya, so a stop loses nothing).
