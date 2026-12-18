@@ -794,5 +794,33 @@
    ]
   }
  },
- "to_next": "Shabbat.31b.9-10"
+ "to_next": "Shabbat.31b.9-10",
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "intro": [
+    "sl-shabbat-31-01-4375cc.webp"
+   ],
+   "s1": [
+    "sl-shabbat-31-02-f7af0b.webp",
+    "sl-shabbat-31-03-88924c.webp"
+   ],
+   "s2": [
+    "sl-shabbat-31-04-3a0fcf.webp",
+    "sl-shabbat-31-05-29aa4f.webp"
+   ],
+   "s3": [
+    "sl-shabbat-31-06-7f3a30.webp"
+   ],
+   "s4": [
+    "sl-shabbat-31-07-b12aa5.webp",
+    "sl-shabbat-31-08-bdfd5f.webp"
+   ],
+   "end": [
+    "sl-shabbat-31-09-737de6.webp"
+   ]
+  }
+ }
 }

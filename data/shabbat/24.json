@@ -690,5 +690,32 @@
     "עֲשֵׂה. וְהָוֵה לֵיהּ יוֹם טוֹב עֲשֵׂה וְלֹא תַעֲשֶׂה — וְאֵין עֲשֵׂה דּוֹחֶה אֶת לֹא תַעֲשֶׂה וַעֲשֵׂה."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "s1": [
+    "sl-shabbat-24-01-c6dcf2.webp"
+   ],
+   "s2": [
+    "sl-shabbat-24-02-d84ac6.webp"
+   ],
+   "s3": [
+    "sl-shabbat-24-03-48c904.webp",
+    "sl-shabbat-24-04-b8c121.webp"
+   ],
+   "s4": [
+    "sl-shabbat-24-05-506878.webp"
+   ],
+   "s5": [
+    "sl-shabbat-24-06-488d8f.webp",
+    "sl-shabbat-24-07-33ddd9.webp"
+   ],
+   "end": [
+    "sl-shabbat-24-08-998538.webp"
+   ]
+  }
  }
 }

@@ -643,5 +643,29 @@
  "card.stats_html": [
   "<span>4 סוגיות</span>",
   "<span>8 שאלות חזרה</span>"
- ]
+ ],
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "s1": [
+    "sl-shabbat-25-01-91b275.webp",
+    "sl-shabbat-25-02-e39a64.webp"
+   ],
+   "s2": [
+    "sl-shabbat-25-03-44f099.webp",
+    "sl-shabbat-25-04-130bf5.webp"
+   ],
+   "s3": [
+    "sl-shabbat-25-05-8be1ba.webp"
+   ],
+   "s4": [
+    "sl-shabbat-25-06-8d0b04.webp"
+   ],
+   "end": [
+    "sl-shabbat-25-07-848313.webp"
+   ]
+  }
+ }
 }

@@ -744,5 +744,35 @@
     "וְאִידַּךְ: נְגָעִים מִשְּׁרָצִים לָא אָתוּ, דְּאִיכָּא לְמִיפְרַךְ: מַה לִּשְׁרָצִים שֶׁכֵּן מְטַמְּאִין בְּכַעֲדָשָׁה."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "intro": [
+    "sl-shabbat-26-01-5439f8.webp"
+   ],
+   "s1": [
+    "sl-shabbat-26-02-1b9aff.webp"
+   ],
+   "s2": [
+    "sl-shabbat-26-03-a16a21.webp"
+   ],
+   "s3": [
+    "sl-shabbat-26-04-0c3ecc.webp"
+   ],
+   "s4": [
+    "sl-shabbat-26-05-1784b4.webp",
+    "sl-shabbat-26-06-c6ce62.webp"
+   ],
+   "s5": [
+    "sl-shabbat-26-07-392d99.webp",
+    "sl-shabbat-26-08-21bb60.webp"
+   ],
+   "end": [
+    "sl-shabbat-26-09-2b6543.webp"
+   ]
+  }
  }
 }
