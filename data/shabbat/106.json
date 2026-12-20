@@ -967,5 +967,48 @@
     "גְּמָ׳ אָמַר רַבִּי יִרְמְיָה בַּר אַבָּא אָמַר שְׁמוּאֵל: הַצָּד אֲרִי בְּשַׁבָּת — אֵינוֹ חַיָּיב עַד שֶׁיַּכְנִיסֶנּוּ לַגּוּרְזָקִי שֶׁלּוֹ."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "intro": [
+    "sl-shabbat-106-01-1aea40.webp"
+   ],
+   "s1": [
+    "sl-shabbat-106-02-f60c7f.webp"
+   ],
+   "s2": [
+    "sl-shabbat-106-03-45073c.webp",
+    "sl-shabbat-106-04-df3d97.webp"
+   ],
+   "s3": [
+    "sl-shabbat-106-05-7a2579.webp"
+   ],
+   "s4": [
+    "sl-shabbat-106-06-d25609.webp"
+   ],
+   "s5": [
+    "sl-shabbat-106-07-ff1bfc.webp",
+    "sl-shabbat-106-08-ce447d.webp"
+   ],
+   "s6": [
+    "sl-shabbat-106-09-9f3a7e.webp"
+   ],
+   "s7": [
+    "sl-shabbat-106-10-516e5c.webp"
+   ],
+   "s8": [
+    "sl-shabbat-106-11-d86ae3.webp"
+   ],
+   "s9": [
+    "sl-shabbat-106-12-778744.webp",
+    "sl-shabbat-106-13-ed8aa2.webp"
+   ],
+   "end": [
+    "sl-shabbat-106-14-9b22bf.webp"
+   ]
+  }
  }
 }
