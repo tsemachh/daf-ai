@@ -1605,8 +1605,9 @@ document.addEventListener('click',function(e){
       var sid=sec.id.slice(key.length+1), n=(SL.g[sid]||[]).length; if(!n) return;
       var row=sec.querySelector(':scope > .sug-end'); if(!row){ miss++; return; } if(row.querySelector('.sug-sl')) return;
       var b=document.createElement('button'); b.type='button'; b.className='sug-t sug-sl sl-btn'; b.dataset.sl=sid;
-      b.setAttribute('aria-label','שקפי הסוגיה — סיכום'); b.title='שקפי הסוגיה — סיכום חזותי';
-      b.innerHTML='<span>📊</span><span>שקפי הסוגיה'+(n>1?' ('+n+')':'')+'</span>'; row.appendChild(b);
+      var lb=n>1?'שקפי הסוגיה':'שקף הסוגיה';   /* singular for one slide (owner, 2026-12-21) */
+      b.setAttribute('aria-label',lb+' — סיכום'); b.title=lb+' — סיכום חזותי';
+      b.innerHTML='<span>📊</span><span>'+lb+(n>1?' ('+n+')':'')+'</span>'; row.appendChild(b);
     });
     if(miss&&tries<20) setTimeout(function(){ addEnd(tries+1); },250);
   })(0);
