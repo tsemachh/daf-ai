@@ -114,13 +114,13 @@ def fetch_daf(he, sef, slug, daf, cache, refresh):
         p = os.path.join(out, "dafspoiler.txt")
         if refresh or not os.path.exists(p):
             try:
-                raw, _ = get(f"https://dafspoiler.com/{ds['id']}/{daf}.pdf", binary=True)
+                raw, _ = get(f"https://dafspoiler.com/{ds.get('folder', ds['id'])}/{daf}.pdf", binary=True)
                 pdf = os.path.join(out, "dafspoiler.pdf")
                 save(pdf, raw, True)
                 import subprocess
                 txt = subprocess.run(["pdftotext", "-layout", pdf, "-"], capture_output=True, text=True).stdout
                 txt = re.sub(r"[\u200e\u200f\u202a-\u202e\u2066-\u2069]", "", txt)
-                log[p] = save(p, f"# https://dafspoiler.com/{ds['id']}/{daf}.pdf\n\n" + txt.strip(), True) if txt.strip() else "skip (no text)"
+                log[p] = save(p, f"# https://dafspoiler.com/{ds.get('folder', ds['id'])}/{daf}.pdf\n\n" + txt.strip(), True) if txt.strip() else "skip (no text)"
             except Exception as e:  # host blocked or daf not published yet
                 log[p] = f"skip ({e})"
     for amud in "ab":
