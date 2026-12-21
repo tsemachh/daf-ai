@@ -557,25 +557,31 @@ def render_step_aid(st, aid_id=""):
 KEHATI = None
 
 
-def kehati_link(book, seg, seen):
-    """Link (never text — copyrighted) to Kehati's commentary on Sefaria for a Mishnah step, once per mishnah in a
-    sugya (reader note #147, owner 2026-12-21). Map from tools/kehati_map.py."""
+def kehati_btns(d, sec):
+    """Kehati on Sefaria for the Mishnah of this sugya — on the בקצרה / צורת הדף row (owner, 2026-12-21; reader
+    note #147). A link that opens Sefaria (in a side window on desktop) — never the text: Kehati is copyrighted."""
     global KEHATI
     if KEHATI is None:
         p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "kehati.json")
         KEHATI = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
-    m = KEHATI.get(f"{book}.{seg}")
-    if not m or m in seen:
+    if "key" not in d or not sec.get("ref"):
         return ""
-    seen.add(m)
-    name, loc = m.rsplit(" ", 1)
-    url = f"https://www.sefaria.org/Kehati_on_{name.replace(' ', '_')}.{loc.replace(':', '.')}?lang=he"
-    return f' <a class="kh" href="{url}" target="_blank" rel="noopener" title="פירוש קהתי למשנה זו, באתר ספריא">קהתי ↗</a>'
+    book, mish, refs = sec["ref"].split(".")[0], MISH_CACHE.setdefault(d["key"], mishna_segs(d)), []
+    for st in sec.get("steps", []):
+        m = KEHATI.get(f'{book}.{st.get("seg")}') if str(st.get("seg")) in mish else None
+        if m and m not in refs:
+            refs.append(m)
+    out = []
+    for m in refs:
+        name, loc = m.rsplit(" ", 1)
+        url = f"https://www.sefaria.org/Kehati_on_{name.replace(' ', '_')}.{loc.replace(':', '.')}?lang=he"
+        lab = "קהתי" + (f" ({loc.replace('-', '–')})" if len(refs) > 1 else "")
+        out.append(f'<a class="tz-btn kh" href="{url}" target="_blank" rel="noopener" title="פירוש קהתי למשנה {loc}, באתר ספריא">📖 {lab}</a>')
+    return "".join(out)
 
 
 def render_steps(steps, ref=None, mish=(), sid=""):
     out = ['  <ol class="steps">']
-    book, seen = (ref or "").split(".")[0], set()
     for k, s in enumerate(steps):
         cls = ' class="mish"' if s.get("seg") and str(s["seg"]) in mish else ""   # a step on the Mishnah's own words: its own background  # חברותא hides answer steps (type a/c) client-side; the old per-step "hideable" flag is ignored
         p = f' data-p="{s["p"]}"' if "p" in s else ""
@@ -583,7 +589,6 @@ def render_steps(steps, ref=None, mish=(), sid=""):
             p += f' data-seg="{s["seg"]}"'
         t = f' {s["type"]}' if s.get("type") else ""
         tg = s["tag"]
-        kh = kehati_link(book, s["seg"], seen) if cls and book else ""   # in the Mishnah's heading (owner, 2026-12-21)
         if " · " in tg:  # "קושיה · רב אשי" → type, then the speaker on its own smaller line
             a_, b_ = tg.split(" · ", 1)
             tg = f'{a_}<span class="tsp">{b_}</span>'
@@ -594,7 +599,7 @@ def render_steps(steps, ref=None, mish=(), sid=""):
         if s.get("ctx"):   # the cases the move leans on (רישא / סיפא, the word being read closely), before the move itself
             body = f'<span class="st-ctx"><b>רקע:</b> {s["ctx"]}</span>' + body
         aid = render_step_aid(s, f"{sid}-k{k}-aid" if sid else "") if s.get("aid") else ""   # inline aid, right after this step
-        out.append(f'    <li{cls} data-k="{k}"{p}><span class="tag{t}">{tg}{kh}</span><span class="body">{body}</span>{short}{aid}</li>')
+        out.append(f'    <li{cls} data-k="{k}"{p}><span class="tag{t}">{tg}</span><span class="body">{body}</span>{short}{aid}</li>')
     out.append("  </ol>")
     return "\n".join(out)
 
@@ -988,6 +993,7 @@ def render_section(d, s):
         tz_am = [a for a, t in sorted((d.get("tzurat") or {}).items()) if s["id"] in t.get("r", {})]
         tz = (f'<button class="tz-btn" type="button" data-tz="{s["id"]}" data-am="{" ".join(tz_am)}" title="איפה הסוגיה בצורת הדף">📜 צורת הדף</button>'
               if tz_am else "")   # where this sugya sits on the printed (Vilna) page — on the בקצרה row
+        tz = kehati_btns(d, s) + tz   # Kehati sits next to צורת הדף
         if s.get("flow"):
             fd = f'<details class="flowd"><summary>בקצרה<span class="fl-more"> — על מה הסוגיה</span></summary>{flow_paras(s["flow"])}</details>'
             parts.append(f'  <div class="flow-row">{fd}<span class="row-end">{tz}</span></div>' if tz else "  " + fd)

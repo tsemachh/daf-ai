@@ -591,7 +591,7 @@ function remK(){ return (parseFloat(getComputedStyle(document.documentElement).f
           var tag=li.querySelector('.tag'); if(!tag) return;
           var tn=document.createElement('span'); tn.className='tn';
           tn.textContent=(idx+1)+(li.dataset.p!=null&&map[li.dataset.p]?' · על '+(+li.dataset.p+1):'');
-          tag.insertBefore(tn, tag.querySelector('a.kh'));   /* Kehati link stays last in the heading */
+          tag.appendChild(tn);
         });
       });
       var tb=art.querySelector('.controls [data-role="tree"]'), newTb=!tb;
@@ -1140,7 +1140,6 @@ function remK(){ return (parseFloat(getComputedStyle(document.documentElement).f
     if(fl) add(fl,clean(fl),'בקצרה. ');
     sec.querySelectorAll('ol.steps > li').forEach(function(li){
       var tg=li.querySelector('.tag'), bd=li.querySelector('.body'); if(!bd) return;
-      if(tg&&tg.querySelector('.kh')){ tg=tg.cloneNode(true); tg.querySelector('.kh').remove(); }   /* don't read the Kehati link aloud */
       add(li, clean(bd), tg?A+plain(clean(tg)).replace(/\d.*$/,'').trim()+Z+'. ':'');   /* the side tag is often a Gemara phrase (אמאי יחלוקו?) → rabbinic */
     });
   });
@@ -1519,7 +1518,7 @@ document.addEventListener('click',function(e){
   /* the בקצרה pill leaves room for whatever sits at the end of its row (צורת הדף, קפל את השלבים) */
   function fit(){ art.querySelectorAll('.flow-row').forEach(function(fr){ var re=fr.querySelector('.row-end'); if(re) fr.style.setProperty('--re',(re.offsetWidth+8)+'px'); }); }
   setTimeout(fit,60); setTimeout(fit,600); window.addEventListener('resize',fit);
-  document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('.tz-btn'); if(!b||!art.contains(b)) return; open(b.dataset.tz,(b.dataset.am||'a').split(' ')[0]); });
+  document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('.tz-btn[data-tz]'); if(!b||!art.contains(b)) return; open(b.dataset.tz,(b.dataset.am||'a').split(' ')[0]); });
 })();
 
 /* מצגת: a NotebookLM slide deck, split by sugya — opens at this sugya's slides; swipe / arrows to move, "כל המצגת" for the whole deck */
@@ -1710,3 +1709,12 @@ document.addEventListener('click',function(e){
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){setTimeout(init,30)}); else setTimeout(init,30);
 })();
+
+/* Kehati (copyrighted — we only link): on a wide screen open Sefaria in a side window beside the page, like a
+   reader opening the book next to the Gemara; on a phone a normal new tab (owner, 2026-12-21) */
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a.kh'); if(!a||window.innerWidth<900) return;
+  var w=Math.min(620,Math.round(screen.availWidth*0.4)), h=Math.round(screen.availHeight*0.9);
+  var win=window.open(a.href,'kehati','popup,width='+w+',height='+h+',left='+(screen.availWidth-w)+',top=0');
+  if(win){ e.preventDefault(); try{win.focus();}catch(x){} }
+});
