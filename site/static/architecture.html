@@ -103,13 +103,13 @@ footer{font-size:.9rem;color:var(--muted);display:grid;gap:8px;border-top:1px so
   <div class="eyebrow">Architecture notes · October 2026</div>
   <h1>Inside daf-ai</h1>
   <p class="eyebrow"><a href="/">← daf.tsemach.dev</a></p>
-  <p class="lede">How AI agents write interactive Talmud study pages every night, check them against the Gemara, and stay within a token budget — and how the page itself answers learners' questions and draws what is hard to picture. Written by Tsemach Hadad, seven weeks and 1030 commits in.</p>
+  <p class="lede">How AI agents write interactive Talmud study pages every night, check them against the Gemara, and stay within a token budget — and how the page itself answers learners' questions and draws what is hard to picture. Written by Tsemach Hadad, twelve weeks and 2118 commits in.</p>
   <div class="facts">
     <span><b data-n="pages">205</b> pages · <span data-n="mas">6</span> masechtot</span>
     <span><b data-n="steps">12,986</b> argument steps</span>
     <span><b data-n="gloss">1,157</b> glossary entries</span>
     <span><b data-n="figs">27</b> checked drawings</span>
-    <span><b>995 / 1030</b> commits by Claude</span>
+    <span><b>2072 / 2118</b> commits by Claude</span>
   </div>
   <p><a href="https://daf.tsemach.dev" target="_blank" rel="noopener">daf.tsemach.dev</a> · <a href="https://github.com/tsemachh/daf-ai" target="_blank" rel="noopener">github.com/tsemachh/daf-ai</a></p>
 </header>
@@ -134,7 +134,7 @@ footer{font-size:.9rem;color:var(--muted);display:grid;gap:8px;border-top:1px so
     <li><i class="node"></i><div class="step"><code>fill_srctext.py</code><p>Copies the vocalized Gemara from the cache. It reproduced 137 existing blocks exactly; the 45 that differed were model errors.</p></div></li>
     <li><i class="node"></i><div class="step"><code>check_page.py</code><p>Every segment covered, argument-tree links valid, quote share at most 30%, a summary on every step, milestones on every long sugya, quiz shape, glossary candidates.</p></div></li>
     <li class="m"><i class="node"></i><div class="step"><code>Opus / Fable · reviewer</code><p>Checks against the Gemara and returns patches only, tagged ERROR, OMISSION or THIN. Never a rewritten page.</p></div></li>
-    <li><i class="node"></i><div class="step"><code>apply_review.py</code><p>Applies the patches.</p></div></li>
+    <li><i class="node"></i><div class="step"><code>apply_review.py</code><p>Applies the patches — only those whose reason quotes at least three words of the Gemara, Steinsaltz or Rashi (or names the segment); the rest are held back as doubtful. When five or more errors were fixed, a small verifier that never saw the review checks each change against the Gemara alone, and any it cannot support is reverted.</p></div></li>
     <li><i class="node"></i><div class="step"><code>gloss_contexts.mjs</code><p>Prints every underlined term with the sentence it sits in and the definition the popup will show. A wrong sense (״קבלה״ as a contract, where the Gemara means receiving the blood) gets a new sense or a skip rule before the page ships.</p></div></li>
     <li><i class="node"></i><div class="step"><code>swdaf.py</code><p>Links Simon Wolf's charts for the daf (with permission, at the source), titled in Hebrew; explanatory sheets go into the sugya's aids, advanced ones stay in the daf-level list.</p></div></li>
     <li class="m"><i class="node"></i><div class="step"><code>drawings, when a sugya needs one</code><p>Only where no outside chart covers it. Three checks before it ships — see below. Measurements are drawn to scale (one fixed unit per drawing, labelled in the sugya's own units), and any aid can sit inside the sugya, right after the step that needs it.</p></div></li>
@@ -209,7 +209,7 @@ footer{font-size:.9rem;color:var(--muted);display:grid;gap:8px;border-top:1px so
   <div class="glitches">
     <div class="g"><h3>Transcribing instead of explaining</h3><p>Early pages were about 60% Gemara quotes. Readers said they didn't help.</p><p class="fix">An "explain, don't transcribe" rule plus a quote-share check. Bechorot 18 went from 60% to 24%.</p></div>
     <div class="g"><h3>A content rule applied too broadly</h3><p>The agent stretched a content rule over legitimate halachic discussion and silently dropped steps of the argument. Readers noticed the gaps.</p><p class="fix">The rule was narrowed, then emptied. A content policy is code: it needs scope, tests and an owner.</p></div>
-    <div class="g"><h3>Confident wrong cases</h3><p>Sonnet described a Mishnah case with the wrong mix of animals, fluently.</p><p class="fix">Every page gets one review pass by a stronger model.</p></div>
+    <div class="g"><h3>Confident wrong cases</h3><p>Sonnet described a Mishnah case with the wrong mix of animals, fluently.</p><p class="fix">Every page gets one review pass by a stronger model; each of its fixes must quote the source.</p></div>
     <div class="g"><h3>The bulk-run token burn</h3><p>Ten parallel agents, 2.4M tokens, the session limit hit, 14 unverified partial pages.</p><p class="fix">One daf per run, a budget, sugya-by-sugya saves, and no reading files a script can query.</p></div>
     <div class="g"><h3>Retyping what a script can copy</h3><p>A fifth of every page was vocalized Gemara, retyped as output tokens, the most expensive kind.</p><p class="fix"><code>fill_srctext.py</code> copies it from the cache.</p></div>
     <div class="g"><h3>Format drift</h3><p>New pages lost hidden answers and the quote marks the site uses to style and link the Gemara.</p><p class="fix">The exact HTML is in the brief, and <code>check_page.py</code> rejects pages that break it.</p></div>
