@@ -770,6 +770,7 @@
       var g=el('div','pg-chips'); for(var d5=r[1]; d5<=r[2]; d5++) g.appendChild(chip(pub[d5],d5,t,slug));
       box.append(hdr,b2,g);
       if(L.some(function(p){return p.s===slug&&p.d>=r[1]&&p.d<=r[2]&&S.pages[p.k]})){ var pr=el('a','btn','חזרה על הפרק · שאלות מעורבות'); pr.href='/review/?perek='+slug+':'+pi; box.appendChild(pr); }
+      var rg=el('a','btn','שאלות לטווח דפים'); rg.href='/review/?range='+slug+':'+r[1]+'-'+r[2]; rg.title='כל שאלות ההבנה של כמה דפים ברצף — לחזרה מרוכזת'; box.appendChild(rg);
       mas.appendChild(box);
       laterList().filter(function(x){return x.p.s===slug}).slice(0,5).forEach(function(x){mas.appendChild(laterRow(x))});
       var ob=el('button','btn','כל הפרקים'); ob.type='button'; ob.onclick=openMap; mas.appendChild(ob);
@@ -783,7 +784,28 @@
   /* ---------- review page ---------- */
   var RV=document.getElementById('review-app');
   if(RV){ bank().then(function(B){
-    var qs=[], m=(location.search.match(/perek=([a-z-]+):(\d+)/)||[]), mode=m[1]?'perek':/week/.test(location.search)?'week':'due';
+    var qs=[], m=(location.search.match(/perek=([a-z-]+):(\d+)/)||[]), mode=m[1]?'perek':/[?&]range/.test(location.search)?'range':/week/.test(location.search)?'week':'due';
+    /* range: every review question of a span of dapim, in order — for concentrated review (reader request, prog, 2026-12-21) */
+    if(mode==='range'){ var rm=location.search.match(/range=([a-z-]+):(\d+)-(\d+)/)||[], rs=rm[1], ra=+rm[2], rb=+rm[3];
+      document.getElementById('rv-title').textContent='שאלות לטווח דפים';
+      var have=L.filter(function(p){return (B[p.k]||[]).length}), mk={}; have.forEach(function(p){ (mk[p.s]=mk[p.s]||[]).push(p.d); });
+      var sk=Object.keys(mk).filter(function(k){return C.mas[k]}).sort(function(a,b){return C.mas[a].o-C.mas[b].o});
+      if(!rs||!mk[rs]){ var lp=S.last&&byKey(S.last); rs=lp&&mk[lp.s]?lp.s:sk[0]; ra=0; }
+      mk[rs].sort(function(a,b){return a-b});
+      if(!ra||!rb||ra>rb){ var ds=mk[rs], lp2=S.last&&byKey(S.last), c0=lp2&&lp2.s===rs?lp2.d:ds[0]; ra=Math.max(ds[0],c0-4); rb=c0; }
+      /* picker: masechet + from/to */
+      var fm=el('form','rv-range'); fm.style.cssText='display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px';
+      function sel(opts,val){ var s=el('select'); opts.forEach(function(o){ var op=el('option',null,o[1]); op.value=o[0]; if(String(o[0])===String(val)) op.selected=true; s.appendChild(op); }); return s; }
+      var sm=sel(sk.map(function(k){return [k,C.mas[k].he]}),rs), sa=el('select'), sb=el('select');
+      function fill(){ var ds=mk[sm.value].slice().sort(function(a,b){return a-b}); [sa,sb].forEach(function(s,ix){ var v=ix?rb:ra; s.innerHTML=''; ds.forEach(function(d){ var op=el('option',null,heb(d)); op.value=d; s.appendChild(op); }); s.value=ds.indexOf(v)>=0?v:(ix?ds[Math.min(ds.length-1,4)]:ds[0]); }); }
+      sm.onchange=function(){ ra=rb=0; fill(); }; fill();
+      var go=el('button','btn','הצג שאלות'); go.type='submit';
+      fm.append(el('span',null,'מסכת'),sm,el('span',null,'מדף'),sa,el('span',null,'עד דף'),sb,go);
+      fm.onsubmit=function(e){ e.preventDefault(); var a2=+sa.value,b2=+sb.value; if(a2>b2){var t2=a2;a2=b2;b2=t2;} location.search='?range='+sm.value+':'+a2+'-'+b2; };
+      RV.parentNode.insertBefore(fm,RV);
+      if(rm[1]){ document.getElementById('rv-sub').textContent='מסכת '+C.mas[rs].he+' '+heb(ra)+'–'+heb(rb)+' · כל שאלות ההבנה של הדפים ברצף. שאלה שתטעו בה תחזור בחזרה המרווחת.';
+        L.filter(function(p){return p.s===rs&&p.d>=ra&&p.d<=rb}).sort(function(a,b){return a.d-b.d}).forEach(function(p){ (B[p.k]||[]).forEach(function(_,i){qs.push({page:p.k,q:i})}); }); }
+      else { document.getElementById('rv-sub').textContent='בחרו מסכת וטווח דפים, ותקבלו את כל שאלות ההבנה שלהם ברצף, לחזרה מרוכזת.'; RV.innerHTML=''; return; } }
     if(mode==='week'){ document.getElementById('rv-title').textContent='חזרה שבועית';
       document.getElementById('rv-sub').textContent='שאלות מעורבות מהדפים שלמדתם בשבוע האחרון.';
       var wk=addDays(today(),-7), wpool=[];
@@ -799,7 +821,7 @@
     var i=0, right=0;
     function next(){
       RV.innerHTML='';
-      if(!qs.length){ RV.appendChild(el('p','pg-m',mode==='perek'?'עדיין אין דפים שלמדתם בפרק הזה.':mode==='week'?'לא נמצאו דפים שלמדתם בשבוע האחרון.':'✓ אין שאלות לחזרה היום. השאלות הבאות יחזרו לפי הלוח.'));
+      if(!qs.length){ RV.appendChild(el('p','pg-m',mode==='range'?'אין שאלות בטווח הזה.':mode==='perek'?'עדיין אין דפים שלמדתם בפרק הזה.':mode==='week'?'לא נמצאו דפים שלמדתם בשבוע האחרון.':'✓ אין שאלות לחזרה היום. השאלות הבאות יחזרו לפי הלוח.'));
         var h=el('a','btn','לדף הבית'); h.href='/'; RV.appendChild(h); return; }
       if(i>=qs.length){ RV.appendChild(el('div','qsum','סיימתם: '+right+' מתוך '+qs.length+(mode==='due'?' · השאלות שטעיתם בהן יחזרו מחר, והשאר בעוד כמה ימים.':'')));
         var h2=el('a','btn','לדף הבית'); h2.href='/'; RV.appendChild(h2); return; }
@@ -811,6 +833,7 @@
         var nb=el('button','btn',i+1<qs.length?'לשאלה הבאה ←':'לסיכום'); nb.type='button'; nb.style.marginTop='12px'; nb.onclick=function(){i++; next(); window.scrollTo(0,0);}; w.appendChild(nb); nb.focus(); });
     }
     next();
+    if(mode!=='range'){ var rl=el('p','pg-m'), ra2=el('a',null,'חזרה על שאלות לטווח דפים ←'); ra2.href='/review/?range'; rl.appendChild(ra2); RV.parentNode.insertBefore(rl,RV.nextSibling); }
   }); }
   (function(){ var t=today(), tm=addDays(t,1);
     document.querySelectorAll('.cards a.card').forEach(function(a){ var m=(a.getAttribute('href')||'').match(/([a-z-]+)\/(\d+)\/$/)||[], k=m[1]?m[1]+'/'+m[2]:null;
