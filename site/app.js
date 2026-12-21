@@ -591,7 +591,7 @@ function remK(){ return (parseFloat(getComputedStyle(document.documentElement).f
           var tag=li.querySelector('.tag'); if(!tag) return;
           var tn=document.createElement('span'); tn.className='tn';
           tn.textContent=(idx+1)+(li.dataset.p!=null&&map[li.dataset.p]?' · על '+(+li.dataset.p+1):'');
-          tag.appendChild(tn);
+          tag.insertBefore(tn, tag.querySelector('a.kh'));   /* Kehati link stays last in the heading */
         });
       });
       var tb=art.querySelector('.controls [data-role="tree"]'), newTb=!tb;
@@ -1140,6 +1140,7 @@ function remK(){ return (parseFloat(getComputedStyle(document.documentElement).f
     if(fl) add(fl,clean(fl),'בקצרה. ');
     sec.querySelectorAll('ol.steps > li').forEach(function(li){
       var tg=li.querySelector('.tag'), bd=li.querySelector('.body'); if(!bd) return;
+      if(tg&&tg.querySelector('.kh')){ tg=tg.cloneNode(true); tg.querySelector('.kh').remove(); }   /* don't read the Kehati link aloud */
       add(li, clean(bd), tg?A+plain(clean(tg)).replace(/\d.*$/,'').trim()+Z+'. ':'');   /* the side tag is often a Gemara phrase (אמאי יחלוקו?) → rabbinic */
     });
   });

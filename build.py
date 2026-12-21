@@ -570,7 +570,7 @@ def kehati_link(book, seg, seen):
     seen.add(m)
     name, loc = m.rsplit(" ", 1)
     url = f"https://www.sefaria.org/Kehati_on_{name.replace(' ', '_')}.{loc.replace(':', '.')}?lang=he"
-    return f' <a class="kh" href="{url}" target="_blank" rel="noopener" title="פירוש קהתי למשנה זו, באתר ספריא">קהתי על המשנה ↗</a>'
+    return f' <a class="kh" href="{url}" target="_blank" rel="noopener" title="פירוש קהתי למשנה זו, באתר ספריא">קהתי ↗</a>'
 
 
 def render_steps(steps, ref=None, mish=(), sid=""):
@@ -583,19 +583,18 @@ def render_steps(steps, ref=None, mish=(), sid=""):
             p += f' data-seg="{s["seg"]}"'
         t = f' {s["type"]}' if s.get("type") else ""
         tg = s["tag"]
+        kh = kehati_link(book, s["seg"], seen) if cls and book else ""   # in the Mishnah's heading (owner, 2026-12-21)
         if " · " in tg:  # "קושיה · רב אשי" → type, then the speaker on its own smaller line
             a_, b_ = tg.split(" · ", 1)
             tg = f'{a_}<span class="tsp">{b_}</span>'
         body = s["body"]
         if ref and "לא הורחב כאן" in body:  # the full Gemara wording is always one tap away
             body += f' <a class="src-full" href="https://www.sefaria.org/{ref}?lang=he" target="_blank" rel="noopener">לשון הגמרא המלאה בספריא ↗</a>'
-        if cls and book:
-            body += kehati_link(book, s["seg"], seen)
         short = f'<span class="sbody">{s["short"]}</span>' if s.get("short") else ""   # תמצית: the step in one line
         if s.get("ctx"):   # the cases the move leans on (רישא / סיפא, the word being read closely), before the move itself
             body = f'<span class="st-ctx"><b>רקע:</b> {s["ctx"]}</span>' + body
         aid = render_step_aid(s, f"{sid}-k{k}-aid" if sid else "") if s.get("aid") else ""   # inline aid, right after this step
-        out.append(f'    <li{cls} data-k="{k}"{p}><span class="tag{t}">{tg}</span><span class="body">{body}</span>{short}{aid}</li>')
+        out.append(f'    <li{cls} data-k="{k}"{p}><span class="tag{t}">{tg}{kh}</span><span class="body">{body}</span>{short}{aid}</li>')
     out.append("  </ol>")
     return "\n".join(out)
 
