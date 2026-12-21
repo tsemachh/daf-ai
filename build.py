@@ -554,8 +554,28 @@ def render_step_aid(st, aid_id=""):
     return f'<div class="st-aid"{idattr}>{html}</div>' if html else ""
 
 
+KEHATI = None
+
+
+def kehati_link(book, seg, seen):
+    """Link (never text — copyrighted) to Kehati's commentary on Sefaria for a Mishnah step, once per mishnah in a
+    sugya (reader note #147, owner 2026-12-21). Map from tools/kehati_map.py."""
+    global KEHATI
+    if KEHATI is None:
+        p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "kehati.json")
+        KEHATI = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+    m = KEHATI.get(f"{book}.{seg}")
+    if not m or m in seen:
+        return ""
+    seen.add(m)
+    name, loc = m.rsplit(" ", 1)
+    url = f"https://www.sefaria.org/Kehati_on_{name.replace(' ', '_')}.{loc.replace(':', '.')}?lang=he"
+    return f' <a class="kh" href="{url}" target="_blank" rel="noopener" title="פירוש קהתי למשנה זו, באתר ספריא">קהתי על המשנה ↗</a>'
+
+
 def render_steps(steps, ref=None, mish=(), sid=""):
     out = ['  <ol class="steps">']
+    book, seen = (ref or "").split(".")[0], set()
     for k, s in enumerate(steps):
         cls = ' class="mish"' if s.get("seg") and str(s["seg"]) in mish else ""   # a step on the Mishnah's own words: its own background  # חברותא hides answer steps (type a/c) client-side; the old per-step "hideable" flag is ignored
         p = f' data-p="{s["p"]}"' if "p" in s else ""
@@ -569,6 +589,8 @@ def render_steps(steps, ref=None, mish=(), sid=""):
         body = s["body"]
         if ref and "לא הורחב כאן" in body:  # the full Gemara wording is always one tap away
             body += f' <a class="src-full" href="https://www.sefaria.org/{ref}?lang=he" target="_blank" rel="noopener">לשון הגמרא המלאה בספריא ↗</a>'
+        if cls and book:
+            body += kehati_link(book, s["seg"], seen)
         short = f'<span class="sbody">{s["short"]}</span>' if s.get("short") else ""   # תמצית: the step in one line
         if s.get("ctx"):   # the cases the move leans on (רישא / סיפא, the word being read closely), before the move itself
             body = f'<span class="st-ctx"><b>רקע:</b> {s["ctx"]}</span>' + body

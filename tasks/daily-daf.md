@@ -283,6 +283,8 @@ term (the verb ״קורא״, ״רחבה״ = wide), or a partial/other person (״
 the missing sense to the entry's `d`, or a context to skip in its `x` (regex list), or a full-name key.
 The linker already skips names inside longer names, tractate names and citations, nav/headers, and prefixed short words.
 
+**d. Kehati links:** `python tools/kehati_map.py <slug>` (asks Sefaria which Mishnah each new Mishnah segment is; the build then puts a ״קהתי על המשנה ↗״ link on that step — link only, Kehati is copyrighted, reader note #147). Commit `data/kehati.json` with the page.
+
 **d. Checks:** `python tools/fill_verses.py` (stores the text of every verse the pages link to in `data/sources.json` — without it a verse quote waits for Sefaria on click; commit `data/sources.json` with the page); `python validate.py` exits 0 (no new compound-name warnings); `python build.py`;
 Playwright on `dist/<slug>/<daf>/index.html` (serve `dist` with `python -m http.server`) at 390 and
 1280 px: no page error, no horizontal overflow, `nav.map` right after the header, 8 quiz items, every
