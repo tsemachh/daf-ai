@@ -1151,5 +1151,38 @@
     "הדרן עלך מפנין"
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "s1": [
+    "sl-shabbat-129-01-5adc49.webp",
+    "sl-shabbat-129-02-ba8718.webp"
+   ],
+   "s2": [
+    "sl-shabbat-129-03-17c1ec.webp"
+   ],
+   "s3": [
+    "sl-shabbat-129-04-dfc5f7.webp"
+   ],
+   "s4": [
+    "sl-shabbat-129-05-dc6861.webp"
+   ],
+   "s5": [
+    "sl-shabbat-129-06-7bfe49.webp"
+   ],
+   "s6": [
+    "sl-shabbat-129-07-7fbed9.webp",
+    "sl-shabbat-129-08-1c889f.webp"
+   ],
+   "s7": [
+    "sl-shabbat-129-09-13e7f3.webp"
+   ],
+   "end": [
+    "sl-shabbat-129-10-32fd26.webp"
+   ]
+  }
  }
 }
