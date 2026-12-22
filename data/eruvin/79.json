@@ -947,5 +947,43 @@
     "אִם מִשֶּׁלּוֹ — צָרִיךְ לְזַכּוֹת. וְאִם מִשֶּׁלָּהֶן — צָרִיךְ לְהוֹדִיעַ. וּמַגְבִּיהַּ מִן הַקַּרְקַע מַשֶּׁהוּ! מַאי ״מַשֶּׁהוּ״ נָמֵי דְּקָאָמַר? טֶפַח."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "s1": [
+    "sl-eruvin-79-01-deb49e.webp",
+    "sl-eruvin-79-02-92f388.webp"
+   ],
+   "s2": [
+    "sl-eruvin-79-03-73aae6.webp"
+   ],
+   "s3": [
+    "sl-eruvin-79-04-f54fb4.webp",
+    "sl-eruvin-79-05-0e2925.webp"
+   ],
+   "s4": [
+    "sl-eruvin-79-06-2aedbd.webp"
+   ],
+   "s5": [
+    "sl-eruvin-79-07-84ba1a.webp"
+   ],
+   "s6": [
+    "sl-eruvin-79-08-9cd28b.webp",
+    "sl-eruvin-79-09-f9517c.webp"
+   ],
+   "s7": [
+    "sl-eruvin-79-10-1afa3c.webp"
+   ],
+   "s8": [
+    "sl-eruvin-79-11-22e073.webp",
+    "sl-eruvin-79-12-7fa2dc.webp"
+   ],
+   "end": [
+    "sl-eruvin-79-13-b8629b.webp"
+   ]
+  }
  }
 }

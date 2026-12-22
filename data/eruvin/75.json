@@ -1121,5 +1121,38 @@
     "בְּמַאי קָמִיפַּלְגִי? מָר סָבַר: בֵּית שַׁעַר דְּיָחִיד שְׁמֵיהּ בֵּית שַׁעַר. וּמָר סָבַר: לָא שְׁמֵיהּ בֵּית שַׁעַר."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "s1": [
+    "sl-eruvin-75-01-47e114.webp"
+   ],
+   "s2": [
+    "sl-eruvin-75-02-cd01f1.webp"
+   ],
+   "s3": [
+    "sl-eruvin-75-03-ca9980.webp"
+   ],
+   "s4": [
+    "sl-eruvin-75-04-c4b4e1.webp",
+    "sl-eruvin-75-05-a581fc.webp"
+   ],
+   "s5": [
+    "sl-eruvin-75-06-9d37ec.webp"
+   ],
+   "s6": [
+    "sl-eruvin-75-07-3149f7.webp",
+    "sl-eruvin-75-08-80e05e.webp"
+   ],
+   "s7": [
+    "sl-eruvin-75-09-97d3e7.webp"
+   ],
+   "end": [
+    "sl-eruvin-75-10-a08960.webp"
+   ]
+  }
  }
 }

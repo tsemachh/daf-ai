@@ -854,5 +854,30 @@
     "גַּבְרָא אַגַּבְרָא קָא רָמֵית?! מָר סָבַר פְּלִיגִי, וּמָר סָבַר לָא פְּלִיגִי."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "s1": [
+    "sl-eruvin-81-01-3b56ec.webp",
+    "sl-eruvin-81-02-d67f78.webp"
+   ],
+   "s2": [
+    "sl-eruvin-81-03-9fa3a2.webp"
+   ],
+   "s3": [
+    "sl-eruvin-81-04-56be09.webp",
+    "sl-eruvin-81-05-af1489.webp"
+   ],
+   "s4": [
+    "sl-eruvin-81-06-b7331c.webp",
+    "sl-eruvin-81-07-2419b3.webp"
+   ],
+   "end": [
+    "sl-eruvin-81-08-313a59.webp"
+   ]
+  }
  }
 }

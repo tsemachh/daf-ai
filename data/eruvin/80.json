@@ -861,5 +861,40 @@
     "וְאַגַּב אוֹרְחֵיהּ קָא מַשְׁמַע לַן דִּשְׁתֵּי סְעוּדוֹת הָוְיָין שְׁמוֹנֶה עֶשְׂרֵה גְּרוֹגְרוֹת."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "intro": [
+    "sl-eruvin-80-01-bc739c.webp"
+   ],
+   "s1": [
+    "sl-eruvin-80-02-dc3c86.webp"
+   ],
+   "s2": [
+    "sl-eruvin-80-03-20d9d4.webp"
+   ],
+   "s3": [
+    "sl-eruvin-80-04-f68aa4.webp",
+    "sl-eruvin-80-05-4614ce.webp"
+   ],
+   "s4": [
+    "sl-eruvin-80-06-3ca62c.webp"
+   ],
+   "s5": [
+    "sl-eruvin-80-07-d012aa.webp"
+   ],
+   "s6": [
+    "sl-eruvin-80-08-2ad5b6.webp"
+   ],
+   "s7": [
+    "sl-eruvin-80-09-681aca.webp"
+   ],
+   "end": [
+    "sl-eruvin-80-10-7e6ede.webp"
+   ]
+  }
  }
 }

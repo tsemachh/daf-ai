@@ -55,3 +55,5 @@ Rules file: `/home/claude/daf-ai/tasks/slides-brief.md` — read it first, it wi
 - English labels on a slide ("Rejected", "VS", "Funnel…") → replace with Hebrew or erase.
 - Check dot grids / icon counts against the number they illustrate.
 - "הלכה כ…" is fine only when the page itself says so.
+- Several reviewers run at once and share the scratchpad: write every working file only inside your own `<W>` folder.
+- The page JSON wins over the slide's own wording; slides are 1344x756 since 15/12 (patch.py takes the size from the image).

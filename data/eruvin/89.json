@@ -1114,5 +1114,35 @@
     "לְנַטּוֹרֵי תַּרְבִּיצָא הוּא דַּעֲבִידָא."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "intro": [
+    "sl-eruvin-89-01-b83fb6.webp"
+   ],
+   "s1": [
+    "sl-eruvin-89-02-b32ed0.webp"
+   ],
+   "s2": [
+    "sl-eruvin-89-03-fefe8d.webp"
+   ],
+   "s3": [
+    "sl-eruvin-89-04-5e95ee.webp",
+    "sl-eruvin-89-05-4fa4a9.webp"
+   ],
+   "s4": [
+    "sl-eruvin-89-06-204ae5.webp",
+    "sl-eruvin-89-07-42173e.webp"
+   ],
+   "s5": [
+    "sl-eruvin-89-08-327c36.webp"
+   ],
+   "end": [
+    "sl-eruvin-89-09-a1fde7.webp"
+   ]
+  }
  }
 }

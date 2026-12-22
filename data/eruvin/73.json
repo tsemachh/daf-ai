@@ -1345,5 +1345,39 @@
     "אֶלָּא טַעְמָא דְּרַב, דְּקָא סָבַר: אֵין מָבוֹי נִיתָּר בְּלֶחִי וְקוֹרָה עַד שֶׁיְּהוּ בָּתִּים וַחֲצֵירוֹת פְּתוּחִים לְתוֹכוֹ."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "s1": [
+    "sl-eruvin-73-01-879651.webp",
+    "sl-eruvin-73-02-a4764d.webp"
+   ],
+   "s2": [
+    "sl-eruvin-73-03-033a69.webp",
+    "sl-eruvin-73-04-6a7e85.webp"
+   ],
+   "s3": [
+    "sl-eruvin-73-05-3d0bb0.webp"
+   ],
+   "s4": [
+    "sl-eruvin-73-06-6f0a12.webp"
+   ],
+   "s5": [
+    "sl-eruvin-73-07-edd28d.webp"
+   ],
+   "s6": [
+    "sl-eruvin-73-08-0a4ca0.webp",
+    "sl-eruvin-73-09-710a50.webp"
+   ],
+   "s7": [
+    "sl-eruvin-73-10-20ead2.webp"
+   ],
+   "end": [
+    "sl-eruvin-73-11-e57fea.webp"
+   ]
+  }
  }
 }
