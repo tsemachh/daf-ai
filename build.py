@@ -981,9 +981,7 @@ def render_section(d, s):
         stg = " data-stages='" + json.dumps(s["stages"], ensure_ascii=False).replace("&", "&amp;").replace("'", "&#39;") + "'"
     parts = [f'<section class="sugya{" stgd" if stg else ""}" id="{sid}"{stg}>', f'  <div class="amud"{ref}>{s["amud"]}</div>']
     if s.get("title"):
-        i = next(k for k, x in enumerate(d["sections"]) if x is s)   # the number and colour this sugya has on צורת הדף (reader request, 2026-12-22)
-        clr = f' data-c="{i % 5}"' if d.get("tzurat") else ""
-        parts.append(f'  <h3 data-n="{i + 1}"{clr}>{s["title"]}</h3>')
+        parts.append(f'  <h3>{s["title"]}</h3>')
     if s["kind"] != "raw":
         parts.append(cont_link(d, s, "prev"))
     if s["kind"] == "raw":
@@ -994,7 +992,8 @@ def render_section(d, s):
         if s.get("unlock"):   # the case / concept the Gemara assumes the learner knows — shown at every reading level
             parts.append(f'  <details class="unlock"><summary class="unlock-h">🔑 מפתח לסוגיה</summary><p>{s["unlock"]}</p></details>')
         tz_am = [a for a, t in sorted((d.get("tzurat") or {}).items()) if s["id"] in t.get("r", {})]
-        tz = (f'<button class="tz-btn" type="button" data-tz="{s["id"]}" data-am="{" ".join(tz_am)}" title="איפה הסוגיה בצורת הדף">📜 צורת הדף</button>'
+        i = next(k for k, x in enumerate(d["sections"]) if x is s)   # the number and colour this sugya has on the printed page (reader request; on the button, not in the title row — owner, 2026-12-22)
+        tz = (f'<button class="tz-btn" type="button" data-n="{i + 1}" data-c="{i % 5}" data-tz="{s["id"]}" data-am="{" ".join(tz_am)}" title="איפה הסוגיה בצורת הדף">📜 צורת הדף</button>'
               if tz_am else "")   # where this sugya sits on the printed (Vilna) page — on the בקצרה row
         tz = kehati_btns(d, s) + tz   # Kehati sits next to צורת הדף
         if s.get("flow"):
@@ -1130,7 +1129,7 @@ def render_daf(d, prev, nxt, glossary, sources):
         rest.append(x)
     eyebrow = " · ".join(rest)
     mins = esc(mins[0].replace("דקות לימוד", "דק׳").replace("דקות", "דק׳")) if mins else ""
-    num = {s["id"]: f' data-n="{i + 1}"' + (f' data-c="{i % 5}"' if d.get("tzurat") else "") for i, s in enumerate(d["sections"])}
+    num = {s["id"]: f' data-n="{i + 1}" data-c="{i % 5}"' for i, s in enumerate(d["sections"])} if d.get("tzurat") else {}
     nav = "\n".join(f'    <li><a href="#{key}-{n["id"]}"{num.get(n["id"], "")}><span class="amud">{n["amud"]}</span>{n["title"]}</a></li>' for n in d["nav"])
     story = (f'<details class="storyline"><summary class="sl-h">הקדמה — הסיפור של הדף</summary>{"".join(f"<p>{x}</p>" for x in split_paras(d["storyline"], 160))}</details>'
              if d.get("storyline") else "")
