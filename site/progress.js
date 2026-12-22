@@ -705,9 +705,13 @@
         b.onclick=function(){showSd(i); try{localStorage.setItem('mas-seder',i)}catch(e){}}; tabs.appendChild(b); });
       mt.append(tabs,mlist); showSd(cur); g.appendChild(mt);
       if(hw&&seen) g.appendChild(howTile());
-      if(HD.pages) g.appendChild(tile('','/stats/','📊','באתר',HD.pages+' דפים',HD.mas+' מסכתות · '+HD.steps.toLocaleString('he-IL')+' שלבי סוגיה'));
+      if(HD.pages) g.appendChild(tile('','/dapim/','📊','באתר',HD.pages+' דפים',HD.mas+' מסכתות · כמה יש מכל מסכת וסדר ←'));
       if(HD.aids) g.appendChild(tile('','/aids/','🧩','עזרים',HD.aids.toLocaleString('he-IL'),'איורים, טבלאות, חשבונות ו־Simon Wolf — עם סינון'));
       if(HD.sl) g.appendChild(tile('','/aids/#sl','🎞','עזרים למלמד',HD.sl.toLocaleString('he-IL'),'מצגת לכל דף — תרשימים של כל הסוגיות, להקרנה בשיעור'));
+      /* abilities that had no door on the home page (range questions, reminder, experiments, the full list) */
+      var mo=tile('mas',false,'🧭','עוד באתר'), ml=el('span','tl-l');
+      [['✎ שאלות לטווח דפים','/review/?range'],['🔔 תזכורת יומית','/reminder/'],['🧪 ניסויים','/experiments/'],['כל היכולות','/features/']].forEach(function(q){ var a=el('a',null,q[0]); a.href=q[1]; ml.appendChild(a); });
+      mo.appendChild(ml); g.appendChild(mo);
       if(HD.wn) g.appendChild(tile('','/changes/','✨','מה חדש · '+HD.wn.d,null,HD.wn.x+'…'));
       /* tile summary: pace · text size · theme — refreshed when a setting changes */
       function prefSum(){ var f='1',m=''; try{f=localStorage.getItem('fs')||'1'; m=localStorage.getItem('theme')||''}catch(e){}
@@ -842,6 +846,31 @@
       if(w){ var h=a.querySelector('.top h3'); if(h) h.appendChild(el('span','card-when',w)); } });
   })();
   window.addEventListener('storage',function(e){ if(e.key===KEY){ try{S=norm(JSON.parse(e.newValue||'null'))}catch(x){} if(P) E=entry(P.k); refresh(); } });
+  /* ---------- /dapim/: the reader's own progress next to each masechet ---------- */
+  var dpm=document.querySelectorAll('[data-dp]');
+  if(dpm.length){ var paintDp=function(){ [].forEach.call(dpm,function(x){ var n=0; for(var d=+x.dataset.f; d<=+x.dataset.l; d++) if(dafState(x.dataset.dp,d,byKey(x.dataset.dp+'/'+d))==='learned') n++;
+      x.textContent=n?' · למדתם '+n:''; }); }; painters.push(paintDp); paintDp(); }
+
+  /* ---------- the daily tip: one ability of the site, once a day, on its own for a few seconds ----------
+     Never on the first day (the guide comes first), never over another message; off from /features/. */
+  (function(){
+    var T=document.getElementById('tips'); if(!T||!(home||art)) return;
+    var LS=function(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v); }catch(e){ return null; } };
+    var day=today(); if(LS('tip-off')==='1'||!S.first||S.first===day||LS('tip-day')===day) return;
+    try{ T=JSON.parse(T.textContent); }catch(e){ return; }
+    var i=(+LS('tip-i')||0)%T.length;
+    setTimeout(function(){
+      if(document.hidden||document.querySelector('.pg-toast:not([hidden]),dialog[open],.srcdlg-bg')) return;
+      LS('tip-day',day); LS('tip-i',String(i+1));
+      var t=T[i], n=el('div','tip'), a=el('a'), x=el('button',null,'×'), tm; if(LS('tip-day')!==day) return;
+      n.setAttribute('role','status'); a.href=t.h; a.append(el('b',null,t.i+' הידעתם? '+t.t),el('span',null,t.x)); x.type='button'; x.setAttribute('aria-label','סגור');
+      function off(){ n.classList.remove('on'); setTimeout(function(){ n.remove(); },400); }
+      function arm(ms){ clearTimeout(tm); tm=setTimeout(off,ms); }
+      x.onclick=off; n.addEventListener('pointerenter',function(){ clearTimeout(tm); }); n.addEventListener('pointerleave',function(){ arm(1500); });
+      n.addEventListener('focusin',function(){ clearTimeout(tm); }); n.addEventListener('focusout',function(){ arm(1500); });
+      n.append(a,x); document.body.appendChild(n); requestAnimationFrame(function(){ requestAnimationFrame(function(){ n.classList.add('on'); }); }); arm(5500);
+    },1800);
+  })();
 })();
 
 /* handled reader notes: a one-time toast for the reader's own notes, and recent fixes on Home */

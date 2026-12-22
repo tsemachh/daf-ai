@@ -1468,7 +1468,7 @@ document.addEventListener('click',function(e){
     var tabs=el('span','tz-tabs'); tabs.setAttribute('role','tablist');
     zb.type='button'; x.type='button'; x.setAttribute('aria-label','סגור'); tools.append(zb,x); h.append(h4,tabs,tools);
     var view=el('div','tz-view'), pg=el('div','tz-pg'), img=el('img'); img.alt='צורת הדף'; img.decoding='async'; pg.appendChild(img); view.appendChild(pg);
-    var f=el('footer'), sp=el('span'), hint=el('span','tz-hint',Object.keys(TZ).length>1&&'ontouchstart' in window?' · החלק להחלפת עמוד · הקש על סוגיה למעבר':' · הקש על סוגיה אחרת למעבר אליה'); f.append(sp,hint);
+    var f=el('footer'), sp=el('span'), hint=el('span','tz-hint',Object.keys(TZ).length>1&&'ontouchstart' in window?' · החלק להחלפת עמוד · הקש על סוגיה למעבר':' · הקש על סוגיה אחרת למעבר אליה · המספר זהה למספר שבכותרת הסוגיה'); f.append(sp,hint);
     d.append(h,view,f); bg.appendChild(d); document.body.appendChild(bg); document.documentElement.classList.add('tz-lock');
     var zoom=innerWidth<700, cur=am,   /* phones open zoomed on the sugya; computers show the whole amud */
       slug=location.pathname.split('/').filter(Boolean)[0], D={daf:+art.dataset.daf, tz:TZ, sids:SIDS, here:true};

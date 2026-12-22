@@ -9,6 +9,7 @@ No third-party dependencies (Cloudflare Pages: build command `python build.py`, 
 import datetime as dt, functools, glob, html, json, os, re, shutil, sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools"))
+import site_pages  # noqa: E402
 import dafyomi  # noqa: E402  (local Daf Yomi calendar)
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -980,7 +981,9 @@ def render_section(d, s):
         stg = " data-stages='" + json.dumps(s["stages"], ensure_ascii=False).replace("&", "&amp;").replace("'", "&#39;") + "'"
     parts = [f'<section class="sugya{" stgd" if stg else ""}" id="{sid}"{stg}>', f'  <div class="amud"{ref}>{s["amud"]}</div>']
     if s.get("title"):
-        parts.append(f'  <h3>{s["title"]}</h3>')
+        i = next(k for k, x in enumerate(d["sections"]) if x is s)   # the number and colour this sugya has on צורת הדף (reader request, 2026-12-22)
+        clr = f' data-c="{i % 5}"' if d.get("tzurat") else ""
+        parts.append(f'  <h3 data-n="{i + 1}"{clr}>{s["title"]}</h3>')
     if s["kind"] != "raw":
         parts.append(cont_link(d, s, "prev"))
     if s["kind"] == "raw":
@@ -1127,7 +1130,8 @@ def render_daf(d, prev, nxt, glossary, sources):
         rest.append(x)
     eyebrow = " · ".join(rest)
     mins = esc(mins[0].replace("דקות לימוד", "דק׳").replace("דקות", "דק׳")) if mins else ""
-    nav = "\n".join(f'    <li><a href="#{key}-{n["id"]}"><span class="amud">{n["amud"]}</span>{n["title"]}</a></li>' for n in d["nav"])
+    num = {s["id"]: f' data-n="{i + 1}"' + (f' data-c="{i % 5}"' if d.get("tzurat") else "") for i, s in enumerate(d["sections"])}
+    nav = "\n".join(f'    <li><a href="#{key}-{n["id"]}"{num.get(n["id"], "")}><span class="amud">{n["amud"]}</span>{n["title"]}</a></li>' for n in d["nav"])
     story = (f'<details class="storyline"><summary class="sl-h">הקדמה — הסיפור של הדף</summary>{"".join(f"<p>{x}</p>" for x in split_paras(d["storyline"], 160))}</details>'
              if d.get("storyline") else "")
     brk = perek_breaks(d)
@@ -1198,6 +1202,7 @@ def render_daf(d, prev, nxt, glossary, sources):
 <section class="sugya" id="{key}-more">
   <div class="amud">להעמקה</div>
   <h3>מקורות להעמקה</h3>
+  {site_pages.shiur_row(sys.modules[__name__], d["slug"], d["daf"])}
   <ul class="links">
 {links}
   </ul>
@@ -1217,6 +1222,7 @@ def render_daf(d, prev, nxt, glossary, sources):
 {jscript(src, id='srctext')}
 {jscript(gl, id='glossary')}
 {catalog_json()}
+{site_pages.tips_json(sys.modules[__name__])}
 <script src="../../app.js" defer></script>
 <script src="../../progress.js" defer></script>"""
     desc = re.sub("<[^>]+>", "", d["thesis"])
@@ -1400,12 +1406,13 @@ def render_home(by_slug, latest, about):
 <div id="progress-home"></div>
 <noscript><p class="home-mas">{mas}</p></noscript>
 {howto_block()}
-<p class="about-link"><a class="back" href="./about/">איך נבנים הדפים</a> <a class="back" href="./ideas/">רעיונות לשיפור</a> <a class="back" href="./notes/">הערות קוראים</a> <a class="back" href="./stats/">נתוני ביקורים</a> <a class="back" href="./changes/">כל השינויים</a> <a class="back" href="./aids/">כל העזרים</a> <a class="back" href="./privacy/">פרטיות</a> <a class="back" href="#contact" data-contact>✉ צור קשר</a></p>
+<p class="about-link"><a class="back" href="./about/">איך נבנים הדפים</a> <a class="back" href="./ideas/">רעיונות לשיפור</a> <a class="back" href="./notes/">הערות קוראים</a> <a class="back" href="./stats/">נתוני ביקורים</a> <a class="back" href="./changes/">כל השינויים</a> <a class="back" href="./aids/">כל העזרים</a> <a class="back" href="./dapim/">הדפים לפי מסכת</a> <a class="back" href="./features/">כל היכולות</a> <a class="back" href="./experiments/">ניסויים</a> <a class="back" href="./privacy/">פרטיות</a> <a class="back" href="#contact" data-contact>✉ צור קשר</a></p>
 {credits('')}
 <footer>{FOOT}</footer>
 </section></div>
 {catalog_json()}
 {home_data()}
+{site_pages.tips_json(sys.modules[__name__])}
 <script src="progress.js"></script>
 {CONTACT_JS}"""
     site_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": BRAND, "url": f"{SITE_URL}/",
@@ -1680,6 +1687,7 @@ def main():
     render_lab(glossary, sources)
     import rambam
     rambam.render_all(sys.modules[__name__], glossary, sources)
+    site_pages.build_all(sys.modules[__name__])
     about_p = os.path.join(ROOT, "content", "home_about.html")
     about = open(about_p, encoding="utf8").read() if os.path.exists(about_p) else ""
     # newest by Daf Yomi date; dapim prepared far ahead (the "ahead" queue) stay off the home page until their week
@@ -1754,7 +1762,7 @@ def main():
     open(os.path.join(DIST, "privacy", "index.html"), "w", encoding="utf8").write(render_privacy())
     os.makedirs(os.path.join(DIST, "notes"), exist_ok=True)
     open(os.path.join(DIST, "notes", "index.html"), "w", encoding="utf8").write(render_notes(by_slug))
-    urls = ["", "about/", "ideas/", "changes/", "aids/", "stats/", "notes/", "privacy/"] + [f"{slug}/" for slug in by_slug] + [f"{d['slug']}/{d['daf']}/" for d in alld]
+    urls = ["", "about/", "ideas/", "changes/", "aids/", "stats/", "notes/", "privacy/", "dapim/", "features/", "experiments/", "reminder/", "rambam/teshuva/"] + [f"{slug}/" for slug in by_slug] + [f"{d['slug']}/{d['daf']}/" for d in alld]
     gd = git_dates()
     lm = {f"{d['slug']}/{d['daf']}/": gd[f"data/{d['slug']}/{d['daf']}.json"] for d in alld if f"data/{d['slug']}/{d['daf']}.json" in gd}
     for slug in by_slug:   # a masechet page changes when any of its dapim do
