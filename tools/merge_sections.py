@@ -8,7 +8,12 @@ off = len(a['steps'])
 for st in b['steps']:
     if isinstance(st.get('p'), int): st['p'] += off
 a['steps'] += b['steps']
-a['ref'] = a['ref'].split('-')[0] + '-' + b['ref'].split('-')[-1].split('.', 1)[-1] if '-' in b['ref'] else a['ref'].split('-')[0] + '-' + b['ref'].split('.', 1)[1]
+def _end(ref):
+    body = ref.split('.', 1)[1]
+    start, _, end = body.partition('-')
+    if not end: return start
+    return end if '.' in end else start.split('.')[0] + '.' + end
+a['ref'] = a['ref'].split('-')[0] + '-' + _end(b['ref'])
 if b.get('post'): a['post'] = (a.get('post') or '') + b['post']
 if a.get('stages') or b.get('stages'):
     st = a.get('stages') or [{'at': 0, 't': a['title']}]
