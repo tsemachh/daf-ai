@@ -104,7 +104,8 @@ def apply(page, review):
     added = [k for k, v in r.get('glossary', {}).items() if k not in gl]
     for k in added:   # site format {"t": type, "d": text}; accept {"type","text"} too
         v = r['glossary'][k]
-        gl[k] = {'t': v.get('t') or v.get('type'), 'd': v.get('d') or v.get('text')}
+        t = v.get('t') or v.get('type')
+        gl[k] = {'t': t if t in ('תנא', 'אמורא', 'מושג', 'מונח', 'מקום') else 'מושג', 'd': v.get('d') or v.get('text')}
     if added:
         save(gl, gl_p)
     save(d, page)
