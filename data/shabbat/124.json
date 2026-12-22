@@ -1041,5 +1041,40 @@
     "אִם זְרָקָהּ מִבְּעוֹד יוֹם לְאַשְׁפָּה — אֲסוּרָה."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "s1": [
+    "sl-shabbat-124-01-089c34.webp",
+    "sl-shabbat-124-02-33fb00.webp"
+   ],
+   "s2": [
+    "sl-shabbat-124-03-db534f.webp",
+    "sl-shabbat-124-04-638b2a.webp"
+   ],
+   "s3": [
+    "sl-shabbat-124-05-8dd0e8.webp",
+    "sl-shabbat-124-06-5087bc.webp"
+   ],
+   "s4": [
+    "sl-shabbat-124-07-82c3d4.webp",
+    "sl-shabbat-124-08-189618.webp"
+   ],
+   "s5": [
+    "sl-shabbat-124-09-21a4aa.webp"
+   ],
+   "s6": [
+    "sl-shabbat-124-10-e2f1fd.webp"
+   ],
+   "s7": [
+    "sl-shabbat-124-11-a32889.webp"
+   ],
+   "end": [
+    "sl-shabbat-124-12-97780e.webp"
+   ]
+  }
  }
 }

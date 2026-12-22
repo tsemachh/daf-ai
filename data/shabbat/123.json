@@ -961,5 +961,39 @@
     "מְדוֹכָה — רַבִּי נְחֶמְיָה הִיא."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "s1": [
+    "sl-shabbat-123-01-ed5155.webp",
+    "sl-shabbat-123-02-de24b5.webp"
+   ],
+   "s2": [
+    "sl-shabbat-123-03-07b2ba.webp"
+   ],
+   "s3": [
+    "sl-shabbat-123-04-03fd2d.webp",
+    "sl-shabbat-123-05-2daa3b.webp"
+   ],
+   "s4": [
+    "sl-shabbat-123-06-baf69f.webp"
+   ],
+   "s5": [
+    "sl-shabbat-123-07-cbbb94.webp"
+   ],
+   "s6": [
+    "sl-shabbat-123-08-50db9c.webp"
+   ],
+   "s7": [
+    "sl-shabbat-123-09-4cc9b1.webp",
+    "sl-shabbat-123-10-2c990c.webp"
+   ],
+   "end": [
+    "sl-shabbat-123-11-09fce2.webp"
+   ]
+  }
  }
 }

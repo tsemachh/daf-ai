@@ -568,5 +568,26 @@
     "הדרן עלך כל הכלים"
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "s1": [
+    "sl-shabbat-126-01-ee805b.webp",
+    "sl-shabbat-126-02-8636b1.webp"
+   ],
+   "s2": [
+    "sl-shabbat-126-03-f1bdea.webp"
+   ],
+   "s3": [
+    "sl-shabbat-126-04-f83a46.webp",
+    "sl-shabbat-126-05-e4aa4c.webp"
+   ],
+   "end": [
+    "sl-shabbat-126-06-09cf87.webp"
+   ]
+  }
  }
 }
