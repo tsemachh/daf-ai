@@ -770,5 +770,32 @@
     "דְּרַבִּי אֱלִיעֶזֶר עֲדִיפָא מִדְּרַבִּי יְהוּדָה."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "s1": [
+    "sl-shabbat-137-01-0a62c2.webp",
+    "sl-shabbat-137-02-01a13f.webp"
+   ],
+   "s2": [
+    "sl-shabbat-137-03-884975.webp"
+   ],
+   "s3": [
+    "sl-shabbat-137-04-507bdb.webp"
+   ],
+   "s4": [
+    "sl-shabbat-137-05-4dbec8.webp"
+   ],
+   "s5": [
+    "sl-shabbat-137-06-c44766.webp",
+    "sl-shabbat-137-07-5f9d02.webp"
+   ],
+   "end": [
+    "sl-shabbat-137-08-f0d143.webp"
+   ]
+  }
  }
 }

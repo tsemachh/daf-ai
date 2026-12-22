@@ -854,5 +854,38 @@
     "הֲלָכָה בְּרוּרָה וּמִשְׁנָה בְּרוּרָה בִּמְקוֹם אֶחָד."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "intro": [
+    "sl-shabbat-138-01-588c85.webp"
+   ],
+   "s1": [
+    "sl-shabbat-138-02-b9e985.webp"
+   ],
+   "s2": [
+    "sl-shabbat-138-03-8b8c77.webp",
+    "sl-shabbat-138-04-72f7c0.webp"
+   ],
+   "s3": [
+    "sl-shabbat-138-05-1fd8a6.webp"
+   ],
+   "s4": [
+    "sl-shabbat-138-06-45edf3.webp"
+   ],
+   "s5": [
+    "sl-shabbat-138-07-184004.webp"
+   ],
+   "s6": [
+    "sl-shabbat-138-08-e96aac.webp",
+    "sl-shabbat-138-09-b33e9d.webp"
+   ],
+   "end": [
+    "sl-shabbat-138-10-eac0ae.webp"
+   ]
+  }
  }
 }

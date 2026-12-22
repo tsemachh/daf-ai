@@ -816,5 +816,34 @@
     "וּמַאי שְׁנָא מִילָה? מִשּׁוּם דִּכְתִיב: ״הִמּוֹל לָכֶם כׇּל זָכָר״."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "s1": [
+    "sl-shabbat-136-01-68123a.webp",
+    "sl-shabbat-136-02-901998.webp"
+   ],
+   "s2": [
+    "sl-shabbat-136-03-8e5e9e.webp"
+   ],
+   "s3": [
+    "sl-shabbat-136-04-734821.webp"
+   ],
+   "s4": [
+    "sl-shabbat-136-05-651475.webp"
+   ],
+   "s5": [
+    "sl-shabbat-136-06-b69ba2.webp"
+   ],
+   "s6": [
+    "sl-shabbat-136-07-8a6d6a.webp"
+   ],
+   "end": [
+    "sl-shabbat-136-08-e7a20a.webp"
+   ]
+  }
  }
 }
