@@ -129,8 +129,9 @@ def main():
             body += len(t)
             quoted += sum(len(q) for q in re.findall(r'״([^״]{2,})״', t))
     if not a.no_seg:
+        skipped = {x for s in d['sections'] for x in s.get('skip', [])}
         for k, m in want.items():
-            if m and k not in stepsegs and k not in prevcov:
+            if m and k not in stepsegs and k not in prevcov and k not in skipped:
                 errs.append(f'segment {k} has moves ({", ".join(m)}) but no step')
     for s in d['sections']:   # think boxes: question + collapsed answer
         post = s.get('post') or ''
