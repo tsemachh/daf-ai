@@ -310,3 +310,6 @@ verified, do not publish it; the 12:47 run retries.
 (writer rule 0a), append one line to `tasks/statemap-log.txt`: `<date> <slug>/<daf> <section id> — <sugya title>`.
 While that file has 5 entries or fewer (the # header line does not count), add a report line «מפת מצב חדשה לבדיקה (N/5): <link to #<key>-<sid>>» so the
 owner reviews it. From the 6th on, add state maps silently — no report line.
+
+## Shiur links (data/shiurim.json)
+The end of a daf page links to a recorded shiur. When a new masechet starts, add its mdydaf.com slug under `mdy` (check that https://mdydaf.com/daf/he/<slug>/<daf> opens for the first daf; WebFetch). For masechtot with no `sinai` ids (temurah, keritot, meilah, kinnim, tamid, middot) add Rav Brilliant's post for a daf only when you have its id.
