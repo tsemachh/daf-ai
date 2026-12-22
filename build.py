@@ -6,7 +6,7 @@ data/<slug>/<daf>.json  ->  dist/<slug>/<daf>/index.html
                         ->  dist/index.html          (home)
 No third-party dependencies (Cloudflare Pages: build command `python build.py`, output `dist`).
 """
-import datetime as dt, glob, html, json, os, re, shutil, sys
+import datetime as dt, functools, glob, html, json, os, re, shutil, sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools"))
 import dafyomi  # noqa: E402  (local Daf Yomi calendar)
@@ -1271,9 +1271,49 @@ def render_masechet(slug, dafim):
     return page(f"מסכת {first['tractate_he']} · דפי חזרה ולימוד", body, f"דפי חזרה ולימוד למסכת {first['tractate_he']}", depth=1)
 
 
+def created_log():
+    """data/created.json: the day each daf page and each teacher deck first appeared. A build adds what is new under
+    today's date (commit the file with the page), so מה חדש lists new dapim and decks without anyone writing the line."""
+    p = os.path.join(ROOT, "data", "created.json")
+    log = json.load(open(p, encoding="utf8")) if os.path.exists(p) else {"pages": {}, "slides": {}}
+    now = {"pages": {f'{d["slug"]}/{d["daf"]}' for d in DAFS.values()},
+           "slides": {f'{d["slug"]}/{d["daf"]}' for d in DAFS.values() if (d.get("slides") or {}).get("g")}}
+    today = dt.datetime.now(dt.timezone(dt.timedelta(hours=2))).date().isoformat()
+    new = {k: {x: log[k].get(x, today) for x in sorted(v, key=lambda x: (x.split("/")[0], int(x.split("/")[1])))} for k, v in now.items()}
+    if new != log:
+        json.dump(new, open(p, "w", encoding="utf8"), indent=0)
+    return new
+
+
+def daf_ranges(keys):
+    """["eruvin/2", …] → עירובין ב׳–י״ב, י״ד · ביצה ב׳ — each range links to its first daf."""
+    he = {d["slug"]: d["tractate_he"] for d in DAFS.values()}
+    by, out = {}, []
+    for k in keys:
+        s, n = k.split("/"); by.setdefault(s, []).append(int(n))
+    g = lambda n: heb_num(n) if "״" in heb_num(n) or "׳" in heb_num(n) else (heb_num(n) + "׳" if len(heb_num(n)) == 1 else heb_num(n)[:-1] + "״" + heb_num(n)[-1])
+    for s, ns in by.items():
+        runs = []
+        for n in sorted(ns):
+            if runs and runs[-1][1] == n - 1: runs[-1][1] = n
+            else: runs.append([n, n])
+        out.append(he[s] + " " + ", ".join(f'<a href="/{s}/{a}/">{g(a)}{"–" + g(b) if b > a else ""}</a>' for a, b in runs))
+    return " · ".join(out)
+
+
+@functools.lru_cache(maxsize=None)
 def changelog():
+    """data/changelog.json (written by hand) plus the generated lines: new dapim, new decks."""
     p = os.path.join(ROOT, "data", "changelog.json")
-    return json.load(open(p, encoding="utf8")) if os.path.exists(p) else []
+    days = {e["date"]: [x for x in e["items"] if not re.search(r"נוספו מצגות למלמדים$", x)]   # these decks are in the generated line
+            for e in (json.load(open(p, encoding="utf8")) if os.path.exists(p) else [])}
+    for kind, one, many in (("slides", "מצגת חדשה", "מצגות חדשות"), ("pages", "דף חדש", "דפים חדשים")):
+        per = {}
+        for k, d in created_log()[kind].items():
+            per.setdefault(d, []).append(k)
+        for d, ks in per.items():
+            days.setdefault(d, []).insert(0, (f"<b>{one}:</b> " if len(ks) == 1 else f"<b>{len(ks)} {many}:</b> ") + daf_ranges(ks))
+    return [{"date": d, "items": days[d]} for d in sorted(days, reverse=True) if days[d]]
 
 
 def fmt_day(iso):
@@ -1300,14 +1340,34 @@ def howto_block():
     """Home: the "how to use it in three minutes" guide, in a dialog opened from its tile (progress.js)."""
     return """<dialog class="howto pg-dlg" id="howto" aria-label="איך משתמשים">
   <div class="pg-dlg-h"><h2>איך משתמשים — בשלוש דקות</h2><button class="btn" type="button" data-close>סגור</button></div>
-  <p class="howto-lead">מה עושה את ההבדל: <b>חזרה שבודקת שבאמת הבנתם</b>, ו<b>חלוקה לסוגיות עם מעקב התקדמות</b> — כך יודעים בדיוק מה כבר יושב ומה עוד לא. ואפשר לחזור <b>בכל רגע פנוי</b>: בתור בסופר, באוטובוס — מהטלפון, גם בלי חיבור. מתחברים עם Google — ומתחילים במחשב וממשיכים בטלפון מאותה נקודה.</p>
-  <ol>
-    <li><b>בוחרים דף ומתקדמים סוגיה אחר סוגיה.</b> דף היום מופיע ראשון. כל סוגיה שקראתם מסומנת ✓ ב״מהלך הדף״, וסרגל בצד מראה איפה אתם.</li>
-    <li><b>קוראים את מהלך הסוגיה.</b> כל שלב מתויג — משנה, קושיה, תירוץ, מסקנה — ובתצוגת עץ כל שלב מוזח תחת השלב שעליו הוא עונה. ״בקצרה״ נותן את התמונה במשפט־שניים.</li>
-    <li><b>רוצים לבדוק את עצמכם תוך כדי?</b> כפתור ״חברותא״ מסתיר את התשובות: עוצרים, מנסים לענות, ומקישים על השלב כדי לגלות ולסמן אם ידעתם.</li>
-    <li><b>נעזרים במקור.</b> הקשה על ציטוט מהגמרא מביאה את ביאור שטיינזלץ (ורש״י כשיש); הקשה על שם או מונח מסומן מסבירה מי ומה; כפתור ״הגמרא״ פותח את לשון הגמרא.</li>
-    <li><b>בודקים את עצמכם.</b> שאלות החזרה בסוף הדף בודקות שהבנתם, לא רק שקראתם; שאלה שטעיתם בה חוזרת אליכם אחרי יום, ואחר כך אחרי 3, 7 ו־21 ימים. 🔊 בכל סוגיה מקריא אותה בקול.</li>
-  </ol>
+  <p class="howto-lead">כל דף מחולק <b>לסוגיות</b>, והאתר זוכר מה כבר למדתם. בוחרים מסלול לפי הזמן שיש:</p>
+  <div class="ht-tr">
+    <div class="ht-c"><b>📖 לימוד הדף</b><span>הלימוד המלא, סוגיה אחר סוגיה</span><p>פותחים את דף היום. בכל סוגיה: ״בקצרה״, ואחריו מהלך הסוגיה שלב אחר שלב. ✓ מסמן מה נלמד, ובפעם הבאה ״המשך מהמקום״ מחזיר לנקודה שבה עצרתם.</p></div>
+    <div class="ht-c"><b>📊 חזרה עם מצגת</b><span>כמה דקות, למי שכבר למד</span><p>״מצגת הדף״ בראש הדף עוברת על כל הסוגיות בתרשימים. בסוף סוגיה, ״שקפי הסוגיה״ פותח רק את השקפים שלה. מתאים גם להקרנה בשיעור.</p><a href="./aids/#sl">כל המצגות ←</a></div>
+    <div class="ht-c"><b>✎ שאלות חזרה</b><span>בודקים שהבנתם, לא רק שקראתם</span><p>״שאלות הבנה״ בראש כל דף. שאלה שטעיתם בה חוזרת אחרי יום, ואחר כך אחרי 3, 7 ו־21 ימים. אפשר גם לבחור טווח דפים ולענות ברצף.</p><a href="./review/">חזרה היום ←</a> <a href="./review/?range">טווח דפים ←</a></div>
+  </div>
+  <h3>משהו לא מובן?</h3>
+  <ul>
+    <li><b>❔ שואלים.</b> ״שאלה על הסוגיה״ — כותבים מה לא ברור ומקבלים תשובת AI מתוך הדף, ואפשר להמשיך ולשאול. אפשר לשאול גם על שלב אחד. רואים גם מה שאלו לומדים אחרים. להלכה למעשה — שואלים רב.</li>
+    <li><b>⚙ מבקשים יותר פירוט.</b> ברמת הפירוט ״מורחב״ מופיעה שורת הגמרא מתחת לכל שלב, עם ביאור שטיינזלץ בהקשה. ״תמצית״ עושה את ההפך: רק עיקרי הדברים.</li>
+    <li><b>מקישים על ציטוט או על מילה מסומנת.</b> ציטוט פותח את שטיינזלץ (ורש״י כשיש); שם או מונח — מי זה ומה זה.</li>
+    <li><b>✉ משהו נראה לא מדויק, או חסר?</b> שולחים הערה מתוך הסוגיה. כל הערה נבדקת, ומה שצריך מתקנים.</li>
+  </ul>
+  <h3>עזרים בסוגיות מורכבות</h3>
+  <ul>
+    <li><b>🔑 מפתח לסוגיה</b> — הרקע שהגמרא מניחה שאתם כבר יודעים, לפני שמתחילים.</li>
+    <li><b>מפת הסוגיה</b> — טבלה שמלווה את הקריאה ומתעדכנת בכל שלב: מה ידוע עכשיו, מה נדחה ומה נשאר.</li>
+    <li><b>לימא כתנאי</b> — כשהגמרא תולה מחלוקת בתנאים: מה השאלה, מי סובר מה, ואיך זה נגמר.</li>
+    <li><b>עזרים</b> — טבלאות שיטות, חשבונות, סדר האירועים ומידות בקנה מידה.</li>
+  </ul>
+  <h3>כדאי להכיר</h3>
+  <ul>
+    <li><b>חברותא</b> מסתירה את התשובות: מנסים לענות לבד, ואז מקישים כדי לגלות.</li>
+    <li><b>עץ</b> מזיח כל שלב תחת השלב שעליו הוא עונה.</li>
+    <li><b>🔊</b> מקריא את הסוגיה בקול.</li>
+    <li><b>📖 קהתי</b> ו<b>📜 צורת הדף</b> נפתחים מהשורה של ״בקצרה״.</li>
+    <li><b>כניסה עם Google</b> שומרת את ההתקדמות וממשיכה מאותה נקודה בטלפון ובמחשב. דפים שכבר נפתחו זמינים גם בלי חיבור.</li>
+  </ul>
 </dialog>
 <script>(function(){var d=document.getElementById('howto');d.querySelector('[data-close]').onclick=function(){d.close()};
 d.addEventListener('click',function(e){if(e.target===d)d.close()});d.addEventListener('close',function(){try{localStorage.setItem('howto-seen','1')}catch(e){}});})();</script>"""

@@ -667,7 +667,7 @@
         var slot=el('div','pg-gbtn'); sg.append(tx,slot); gButton(slot); home.appendChild(sg); }
 
       var g=el('div','tiles'), hw=document.getElementById('howto'), seen=false; try{seen=!!localStorage.getItem('howto-seen')}catch(e){}
-      function howTile(){ var ht=tile(seen?'':'new',null,'💡','איך משתמשים','3 דקות','חזרה, תצוגת עץ, חברותא ומקורות'); ht.onclick=function(){ if(hw.showModal) hw.showModal(); else hw.setAttribute('open',''); }; return ht; }
+      function howTile(){ var ht=tile(seen?'':'new',null,'💡','איך משתמשים','3 דקות','לימוד, חזרה עם מצגת, שאלות — ומה עושים כשלא מובן'); ht.onclick=function(){ if(hw.showModal) hw.showModal(); else hw.setAttribute('open',''); }; return ht; }
       if(hw&&!seen) g.appendChild(howTile());   /* first visit: the guide comes first */
       /* continue: the first sugya not yet learned, from the last place read onward (that daf, then the next dapim) */
       if(S.last){ var lp=byKey(S.last.page), k0=lp?L.indexOf(lp):-1, rs=null;
@@ -847,8 +847,8 @@
 /* handled reader notes: a one-time toast for the reader's own notes, and recent fixes on Home */
 (function(){
   var C={pages:[]}; try{C=JSON.parse(document.getElementById('catalog').textContent)}catch(e){}
-  function name(p){var x=(C.pages||[]).filter(function(q){return q.k===p})[0]; return x?x.h:p}
-  function link(n){var a=n.page.split('/'); return '/'+n.page+'/'+(n.section?'#'+a[0]+a[1]+'-'+n.section:'')}
+  function name(p){if(p==='site') return 'האתר'; var x=(C.pages||[]).filter(function(q){return q.k===p})[0]; return x?x.h:p}
+  function link(n){if(n.page==='site') return '/'; var a=n.page.split('/'); return '/'+n.page+'/'+(n.section?'#'+a[0]+a[1]+'-'+n.section:'')}
   function el(t,c,txt){var e=document.createElement(t); if(c) e.className=c; if(txt!=null) e.textContent=txt; return e}
   function get(k,d){try{return JSON.parse(localStorage.getItem(k)||'null')||d}catch(e){return d}}
   function put(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
@@ -875,7 +875,7 @@
   if(home) fetch('/api/feedback/recent').then(function(r){return r.json()}).then(function(j){
     var ns=(j.notes||[]).slice(0,3); if(!ns.length) return;
     var box=el('div','fb-recent'); box.append(el('div','fb-recent-h','תוקן בעקבות הערות קוראים'));
-    var ul=el('ul'); ns.forEach(function(n){var li=el('li'), a=el('a',null,name(n.page)+(n.section_title?' · '+n.section_title:'')); a.href=link(n); li.append(a); if(n.reply) li.append(el('span',null,' — '+n.reply)); ul.append(li)});
+    var ul=el('ul'); ns.forEach(function(n){var li=el('li'), a=el('a',null,name(n.page)+(n.section_title?' · '+n.section_title.replace(/\s*\d+\/\d+$/,''):'')); a.href=link(n); li.append(a); if(n.reply) li.append(el('span',null,' — '+n.reply)); ul.append(li)});
     box.append(ul); box.className='tl fb-recent'; window.__fbTile=box; var tl=home.querySelector('.tiles'); if(tl) tl.appendChild(box); else home.after(box);
   }).catch(function(){});
 })();

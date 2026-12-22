@@ -54,7 +54,7 @@ missing or the API fails, note it in the report and continue with §2.
      content correction (then handle it like any note, but never quote the sender's text publicly).
    - **מה חדש (`data/changelog.json`) — every fix a reader will notice goes there**, including a content fix to one
      daf after a note (e.g. "בכורות כ״ח: נוספה טבלת סיכום לשיטות ר׳ יהודה ור׳ מאיר (בעקבות הערת קורא)"): one short Hebrew
-     line under today's date (newest entry first; create the date entry if missing). New dapim are NOT listed there.
+     line under today's date (newest entry first; create the date entry if missing). New dapim and new decks are NOT written there: build.py adds those lines itself from `data/created.json` (it records the day a page or deck first appears) — commit `data/created.json` together with the page.
    - **Catch-up for changes made outside the notes (owner sessions, new aids, drawings, outside sources).** Before the
      report, run `git log --since="<the newest date in data/changelog.json>" --format="%ad %s" --date=short` and give every
      commit a reader would notice (a new kind of aid, a drawing, a display change, a new source, a bug fix — not "Add <daf>",
