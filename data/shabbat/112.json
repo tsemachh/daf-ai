@@ -907,5 +907,35 @@
     "קְדֵירָה שֶׁל בָּשָׂר. פְּשִׁיטָא! לָא צְרִיכָא, דְּאִית לַהּ שְׁלָאכָא, מַהוּ דְּתֵימָא בַּטּוֹלֵי מְבַטֵּל לַהּ, קָא מַשְׁמַע לַן."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "intro": [
+    "sl-shabbat-112-01-423d75.webp"
+   ],
+   "s1": [
+    "sl-shabbat-112-02-3e7887.webp"
+   ],
+   "s2": [
+    "sl-shabbat-112-03-ecaebe.webp",
+    "sl-shabbat-112-04-9bb7a1.webp"
+   ],
+   "s3": [
+    "sl-shabbat-112-05-a60098.webp",
+    "sl-shabbat-112-06-ee5e76.webp"
+   ],
+   "s4": [
+    "sl-shabbat-112-07-5462a5.webp"
+   ],
+   "s5": [
+    "sl-shabbat-112-08-e7c411.webp"
+   ],
+   "end": [
+    "sl-shabbat-112-09-25d06b.webp"
+   ]
+  }
  }
 }
