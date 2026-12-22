@@ -644,5 +644,27 @@
     "הדרן עלך מי שהחשיך וסליקא לה מסכת שבת"
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "s1": [
+    "sl-shabbat-157-01-754592.webp",
+    "sl-shabbat-157-02-e13855.webp"
+   ],
+   "s2": [
+    "sl-shabbat-157-03-14bff7.webp",
+    "sl-shabbat-157-04-7ee666.webp"
+   ],
+   "s3": [
+    "sl-shabbat-157-05-31857a.webp",
+    "sl-shabbat-157-06-3d4ef5.webp"
+   ],
+   "end": [
+    "sl-shabbat-157-07-94fd22.webp"
+   ]
+  }
  }
 }
