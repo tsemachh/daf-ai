@@ -1,7 +1,4 @@
 yoma/22
-yoma/23
-yoma/24
-yoma/25
 yoma/26
 yoma/27
 yoma/28
