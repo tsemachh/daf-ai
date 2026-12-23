@@ -207,6 +207,9 @@ Ids: `s1`, `s2`, … in order. `kind` is "sugya" for every section. `hideable`: 
    shown open above the steps, so the learner sees what is tied to what and where each round lands. Every line is
    stated by G (or credited to S/R). When a section has `kt`, its `flow` does not retell the rounds: one or two sentences — what
    the sugya is about and where it ends up.
+   A ״ואיבעית אימא״ answer is a parallel alternative, not the conclusion over the first answer: give each answer its own
+   round with `"res":"נשאר"` (only the rejected proposal gets ״נדחה״), and when the answers place the baraitot/cases
+   differently, add a `table` (rows = proposal and each answer, columns = the two sources) (reader note, Temurah 11).
 12. **מידות בקנה מידה (`scale`)** (reader note, Bechorot 39; owner, 2026-11-18): in a range / measurement / math sugya —
    distances, areas, volumes, שיעורים, אמות, טפחים, אצבעות, מילין, כזית/כביצה, counts, time spans — add an aid that lets
    the learner SEE the proportions, when it fits:
