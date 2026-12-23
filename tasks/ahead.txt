@@ -1,4 +1,3 @@
-yoma/2
 yoma/3
 yoma/4
 yoma/5
