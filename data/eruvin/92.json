@@ -783,5 +783,30 @@
     "אֲמַר לֵיהּ: וְכִי רַבִּי לֹא שְׁנָאָהּ, רַבִּי חִיָּיא מִנַּיִן לוֹ?"
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "s1": [
+    "sl-eruvin-92-01-67e55d.webp"
+   ],
+   "s2": [
+    "sl-eruvin-92-02-57fe24.webp",
+    "sl-eruvin-92-03-6f2da5.webp"
+   ],
+   "s3": [
+    "sl-eruvin-92-04-8339f1.webp",
+    "sl-eruvin-92-05-837e89.webp"
+   ],
+   "s4": [
+    "sl-eruvin-92-06-7f29ce.webp",
+    "sl-eruvin-92-07-65c6ea.webp"
+   ],
+   "end": [
+    "sl-eruvin-92-08-7ef06c.webp"
+   ]
+  }
  }
 }

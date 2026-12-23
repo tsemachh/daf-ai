@@ -1113,5 +1113,33 @@
     "וְאִיכָּא דְּאָמְרִי, בְּיָתֵר — כּוּלֵּי עָלְמָא לָא פְּלִיגִי. כִּי פְּלִיגִי — בְּעֶשֶׂר."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "intro": [
+    "sl-eruvin-94-01-a0c2f7.webp"
+   ],
+   "s1": [
+    "sl-eruvin-94-02-2518e8.webp",
+    "sl-eruvin-94-03-bb3804.webp"
+   ],
+   "s2": [
+    "sl-eruvin-94-04-122bc9.webp",
+    "sl-eruvin-94-05-48014e.webp"
+   ],
+   "s3": [
+    "sl-eruvin-94-06-0a3fd1.webp",
+    "sl-eruvin-94-07-a6bedd.webp"
+   ],
+   "s4": [
+    "sl-eruvin-94-08-55916a.webp"
+   ],
+   "end": [
+    "sl-eruvin-94-09-3a9398.webp"
+   ]
+  }
  }
 }

@@ -836,5 +836,32 @@
     "אָמְרוּ לוֹ: אֵין שְׁעַת הַסַּכָּנָה רְאָיָה."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "s1": [
+    "sl-eruvin-91-01-f2d8f6.webp",
+    "sl-eruvin-91-02-0920c4.webp"
+   ],
+   "s2": [
+    "sl-eruvin-91-03-3447dd.webp",
+    "sl-eruvin-91-04-068f00.webp"
+   ],
+   "s3": [
+    "sl-eruvin-91-05-7dd3d0.webp"
+   ],
+   "s4": [
+    "sl-eruvin-91-06-608733.webp"
+   ],
+   "s5": [
+    "sl-eruvin-91-07-ff745e.webp"
+   ],
+   "end": [
+    "sl-eruvin-91-08-a7db2f.webp"
+   ]
+  }
  }
 }
