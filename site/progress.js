@@ -5,7 +5,7 @@
   var KEY='dafProgress', C={pages:[],mas:{}};
   try{C=JSON.parse(document.getElementById('catalog').textContent)}catch(e){}
   if(!C.pages) return;
-  function blank(){return {v:1,pages:{},days:[],review:[],later:{},pre:{},asked:{},pace:{mode:'yomi'},last:null,first:null,tip:{d:'',n:0}}}
+  function blank(){return {v:1,pages:{},days:[],review:[],later:{},pre:{},asked:{},pace:{mode:'yomi'},last:null,first:null,tip:{d:'',k:0}}}
   function norm(s){if(!s||s.v!==1)return blank(); var b=blank(); for(var k in b) if(s[k]==null) s[k]=b[k]; return s}
   var S; try{S=norm(JSON.parse(localStorage.getItem(KEY)||'null'))}catch(e){S=blank()}
   function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} if(SY.user) SY.push()}
@@ -154,7 +154,7 @@
     if(o.pace&&o.pace.mode==='plan'&&S.pace.mode!=='plan') S.pace=o.pace;
     Object.keys(o.later||{}).forEach(function(k){ if(!S.later[k]) S.later[k]=o.later[k]; });
     Object.keys(o.pre||{}).forEach(function(k){ S.pre[k]=Math.max(S.pre[k]||0,o.pre[k]); });
-    if(o.tip) S.tip={d:o.tip.d>S.tip.d?o.tip.d:S.tip.d, n:Math.max(S.tip.n||0,o.tip.n||0)};   /* one tip a day per learner, not per device */
+    if(o.tip) S.tip={d:o.tip.d>S.tip.d?o.tip.d:S.tip.d, k:Math.max(S.tip.k||0,o.tip.k||0)};   /* one tip a day per learner, not per device */
   }
 
   var painters=[]; function refresh(){painters.forEach(function(f){f()})}
@@ -864,7 +864,7 @@
     try{ T=JSON.parse(T.textContent); }catch(e){ return; }
     setTimeout(function(){
       if(document.hidden||seen()||document.querySelector('.pg-toast:not([hidden]),dialog[open],.srcdlg-bg')) return;
-      var i=Math.max(+LS('tip-i')||0,S.tip.n||0)%T.length; LS('tip-day',day); LS('tip-i',String(i+1)); S.tip={d:day,n:i+1}; save();
+      var i=Math.max(+LS('tip-k')||0,S.tip.k||0)%T.length; LS('tip-day',day); LS('tip-k',String(i+1)); S.tip={d:day,k:i+1}; save();
       var t=T[i], n=el('div','tip'), a=el('a'), x=el('button',null,'×'), tm; if(LS('tip-day')!==day) return;
       n.setAttribute('role','status'); a.href=t.h; a.append(el('b',null,t.i+' הידעתם? '+t.t),el('span',null,t.x)); x.type='button'; x.setAttribute('aria-label','סגור');
       function off(){ n.classList.remove('on'); setTimeout(function(){ n.remove(); },400); }
