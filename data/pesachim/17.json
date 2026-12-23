@@ -1234,5 +1234,30 @@
     "רַב אָשֵׁי אָמַר: לְעוֹלָם בָּטְלוּ בְּמֵעֶיהָ לִגְמָרֵי, מִשּׁוּם דְּהָוֵה לֵיהּ מַשְׁקֶה סָרוּחַ."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "s1": [
+    "sl-pesachim-17-01-484941.webp",
+    "sl-pesachim-17-02-4a3ec8.webp"
+   ],
+   "s2": [
+    "sl-pesachim-17-03-6b5300.webp",
+    "sl-pesachim-17-04-5fa605.webp"
+   ],
+   "s3": [
+    "sl-pesachim-17-05-193a00.webp"
+   ],
+   "s4": [
+    "sl-pesachim-17-06-5a52fc.webp",
+    "sl-pesachim-17-07-291520.webp"
+   ],
+   "end": [
+    "sl-pesachim-17-08-003689.webp"
+   ]
+  }
  }
 }
