@@ -923,6 +923,7 @@
   }catch(e){}
   var tu=document.getElementById('today-users'), app=document.getElementById('stats-app');
   if(!tu && !app) return;
+  if(!app){ fetch('/api/stats/today').then(function(r){return r.json()}).then(function(j){ if(j.ok){ tu.textContent=j.users+' לומדים היום'; tu.hidden=false } }).catch(function(){}); return }
   fetch('/api/stats').then(function(r){return r.json()}).then(function(j){
     if(!j.ok) throw 0;
     var days=j.days||[], last=days[days.length-1], t=(last&&last.day===j.today)?last:{users:0,users_il:0,views:0};
