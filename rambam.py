@@ -162,7 +162,7 @@ def render_page(B, d, meta, work, texts, have, glossary):
 
 
 V_SWITCH = ('<div class="r-ver"><b>שתי גרסאות להשוואה:</b> '
-            '<a href="{a}"{ca}>גרסה א׳ — לפי נושאים</a> · <a href="{b}"{cb}>גרסה ב׳ — הלכה אחר הלכה, לשון והסבר</a></div>')
+            '<a href="{a}"{ca}>גרסה א׳ — לפי נושאים</a> · <a href="{b}"{cb}>גרסה ב׳ — הלכה אחר הלכה, לשון והסבר</a> (מומלצת)</div>')
 
 
 def render_v1(B, d, meta, work, glossary, sources):
