@@ -984,5 +984,38 @@
     "וְהָכָא בְּהָא קָמִיפַּלְגִי: מָר סָבַר: מִקַּמֵּי אִיסּוּרָא — אִין, בָּתַר אִיסּוּרָא — לָא, גְּזֵירָה דִּילְמָא אָתֵי לְמֵיכַל מִינֵּיהּ. וְרַבָּנַן סָבְרִי: לָא גָּזְרִינַן."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "intro": [
+    "sl-pesachim-10-01-b72d35.webp"
+   ],
+   "s1": [
+    "sl-pesachim-10-02-fcad07.webp"
+   ],
+   "s2": [
+    "sl-pesachim-10-03-16537e.webp"
+   ],
+   "s3": [
+    "sl-pesachim-10-04-60934a.webp",
+    "sl-pesachim-10-05-f7be34.webp"
+   ],
+   "s4": [
+    "sl-pesachim-10-06-634bf8.webp"
+   ],
+   "s5": [
+    "sl-pesachim-10-07-1586c2.webp"
+   ],
+   "s6": [
+    "sl-pesachim-10-08-62e7a3.webp",
+    "sl-pesachim-10-09-db761e.webp"
+   ],
+   "end": [
+    "sl-pesachim-10-10-acfc3a.webp"
+   ]
+  }
  }
 }

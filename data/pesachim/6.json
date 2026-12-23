@@ -1102,5 +1102,35 @@
     "אֲפִילּוּ לְמַאן דְּאָמַר ״דָּנִין״, הָנֵי מִילֵּי — בְּחַד עִנְיָינָא. אֲבָל בִּתְרֵי עִנְיָינֵי — אֵין דָּנִין."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "s1": [
+    "sl-pesachim-6-01-824bbc.webp"
+   ],
+   "s2": [
+    "sl-pesachim-6-02-3bf79c.webp"
+   ],
+   "s3": [
+    "sl-pesachim-6-03-f23846.webp"
+   ],
+   "s4": [
+    "sl-pesachim-6-04-58b036.webp",
+    "sl-pesachim-6-05-e6e255.webp"
+   ],
+   "s5": [
+    "sl-pesachim-6-06-1c24d4.webp",
+    "sl-pesachim-6-07-a4d467.webp"
+   ],
+   "s6": [
+    "sl-pesachim-6-08-022488.webp"
+   ],
+   "end": [
+    "sl-pesachim-6-09-e303e2.webp"
+   ]
+  }
  }
 }
