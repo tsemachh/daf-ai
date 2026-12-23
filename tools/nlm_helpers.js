@@ -62,3 +62,24 @@ window.makeDeckR=async function(srcs,title,rows){ const tile=btn(document,/^מצ
  const ov=document.querySelector('.cdk-overlay-container'); btn(ov,/^\d+ מקורות/).click(); await sleep(1200);
  const picked=await pickDlg(srcs); await sleep(300); btn(ov,/^אישור$/).click(); await sleep(1000);
  const n=setPrompt(mkR(title,rows)); await sleep(300); const g=btn(ov,/^ל?יצירה$/)||btn(ov,/^ל?יצירה בהמשך$/); const how=norm(g.innerText); g.click(); await sleep(1500); return {picked,n,how}; };
+// English UI (shefing account): same arguments as makeDeck. Sets עברית, picks exactly srcs, adds a line that pins the masechet + daf.
+window.makeDeckEn = async function (srcs, title, rows, go) {
+  const T = b => (b.innerText || '').replace(/\s+/g, ' ').trim(), B = (r, re) => [...r.querySelectorAll('button,[role=button]')].find(b => re.test(T(b)));
+  const tile = B(document, /Slide Deck$/); if (!tile) return 'no tile'; tile.click(); await sleep(1800);
+  const ov = document.querySelector('.cdk-overlay-container');
+  const sb = B(ov, /\d+ sources?$/); if (!sb) return 'no sources btn'; sb.click(); await sleep(1500);
+  const cbs = [...ov.querySelectorAll('input[type=checkbox]')].filter(c => !/Select all/.test(rowLabel(c)));
+  for (const c of cbs) { const w = srcs.some(x => rowLabel(c).startsWith(x)); if (c.checked !== w) { c.click(); await sleep(60); } }
+  const picked = cbs.filter(c => c.checked).map(rowLabel); if (picked.length !== srcs.length) return { err: 'sources', picked };
+  B(ov, /^Confirm$/).click(); await sleep(1200);
+  if (!B(ov, /עברית/)) {
+    B(ov, /English$/).click(); await sleep(1000);
+    const o = [...ov.querySelectorAll('*')].find(x => x.children.length === 0 && /^עברית/.test(x.textContent.trim())); if (!o) return 'no hebrew';
+    o.scrollIntoView({ block: 'center' }); await sleep(300); o.click(); await sleep(1000);
+  }
+  const lang = !!B(ov, /עברית/); if (!lang) return 'language not set';
+  const n = setPrompt(mk(title, rows) + `\nהמצגת כולה על ${title} בלבד: אם כותבים שם מסכת או דף בתגית או בכותרת, כותבים רק "${title}", בלי שם של מסכת או ספר אחר.\nקושיה שנשארה בגמרא בקשיא או בתיקו — לכתוב כך, ולא להציג תירוץ שלא נאמר.`);
+  await sleep(400); const cnt = T(B(ov, /\d+ sources?$/));
+  if (go) { const g = B(ov, /^Generate/); if (!g || g.disabled) return { err: 'no generate', picked, foot: ov.innerText.slice(-200) }; g.click(); await sleep(2500); }
+  return { picked: picked.length, cnt, n, lang, open: !!ov.querySelector('textarea') };
+};
