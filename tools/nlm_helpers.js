@@ -18,7 +18,7 @@ window.setPrompt = function (txt) {
   Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set.call(ta, txt);
   ta.dispatchEvent(new Event('input', { bubbles: true })); ta.dispatchEvent(new Event('change', { bubbles: true })); return ta.value.length;
 };
-window.TAIL = `לכל סוגיה 1–2 שקפים. כותרת כל שקף: "סוגיה N: שם". בראש השקף ציטוט קצר מהגמרא, ומתחתיו הסבר בעברית פשוטה.
+window.TAIL = `בשקפי הסוגיה מופיעים כל השלבים העיקריים שבדף שלנו, לפי הסדר. כותרת כל שקף: "סוגיה N: שם". בראש השקף ציטוט קצר מהגמרא, ומתחתיו הסבר בעברית פשוטה.
 שמות החכמים בדיוק כמו בגמרא. שום דבר מחוץ לגמרא, רש״י והדף שלנו. בלי טבלאות עמוסות טקסט. שקף סיכום אחד בסוף.
 תרשימים זורמים מימין לשמאל: מתחילים בימין, החצים מימין לשמאל, מספור השלבים מימין לשמאל.
 איורים: תרשימים, חצים, אייקונים וטקסט. לעולם לא דמויות לא לבושות או ציורי אנטומיה. אנשים רק בלבוש צנוע.
@@ -27,17 +27,23 @@ window.TAIL = `לכל סוגיה 1–2 שקפים. כותרת כל שקף: "סו
 רקע: קלף חלק ונקי. בלי מטבעות בכלל, בלי פסלים, בלי דיוקנאות ובלי דמויות רומיות או יווניות — גם לא ברקע.
 בסוגיות של צניעות או איברי גוף כתוב על השקף רק תוכן ענייני קצר, בלי שום איור, ואל תעתיק את ההוראה הזו לשקף.
 בדוק שכל דין משויך לחלק הנכון במשנה ולחכם הנכון, בדיוק כמו בדף שלנו.`;
-window.mk = (title, rows) => `מצגת למלמד על ${title} — רק לפי שלושת המקורות שנבחרו (הגמרא בספריא, עמוד א ו־ב, ודף החזרה שלנו).
+// extra = slide count per sugya, from tools/slides_prompt.py --js (rule of 23/12/2026: by sugya length, the Mishnah on its own slide)
+window.mk = (title, rows, extra) => `מצגת למלמד על ${title} — רק לפי שלושת המקורות שנבחרו (הגמרא בספריא, עמוד א ו־ב, ודף החזרה שלנו).
 עקוב בדיוק אחרי רשימת הסוגיות של הדף שלנו, באותו סדר ובאותם שמות:
 ${rows.map((r, i) => 'סוגיה ' + (i + 1) + ': ' + r).join('\n')}
-${TAIL}`;
-window.makeDeck = async function (srcs, title, rows, go) {
+מספר השקפים לכל סוגיה, לפי אורכה (לא פחות):
+${extra.join('\n')}
+${TAIL}
+המצגת כולה על ${title} בלבד: אם כותבים שם מסכת או דף בתגית או בכותרת, כותבים רק "${title}", בלי שם של מסכת או ספר אחר.
+קושיה שנשארה בגמרא בקשיא או בתיקו — לכתוב כך, ולא להציג תירוץ שלא נאמר.`;
+window.makeDeck = async function (srcs, title, rows, go, extra) {
+  if (!Array.isArray(extra) || extra.length !== rows.length) return 'no slide counts: use the line from slides_prompt.py --js';
   const tile = btn(document, /^מצגת$/); if (!tile) return 'no tile'; tile.click(); await sleep(1500);
   const ov = document.querySelector('.cdk-overlay-container');
   const sb = btn(ov, /^\d+ מקורות/); if (!sb) return 'no sources btn'; sb.click(); await sleep(1200);
   const picked = await pickDlg(srcs); await sleep(300);
   const ok = btn(ov, /^אישור$/); if (!ok) return 'no ok'; ok.click(); await sleep(1000);
-  const n = setPrompt(mk(title, rows)); await sleep(300);
+  const n = setPrompt(mk(title, rows, extra)); await sleep(300);
   let how = 'filled';   // out of quota → only "יצירה בהמשך": NotebookLM builds it later (hours); check studio() before re-running a daf
   if (go) { const g = btn(ov, /^ל?יצירה$/) || btn(ov, /^ל?יצירה בהמשך$/); if (!g) return 'no create'; how = norm(g.innerText); g.click(); await sleep(1500); }
   return { picked, n, how };
@@ -62,8 +68,9 @@ window.makeDeckR=async function(srcs,title,rows){ const tile=btn(document,/^מצ
  const ov=document.querySelector('.cdk-overlay-container'); btn(ov,/^\d+ מקורות/).click(); await sleep(1200);
  const picked=await pickDlg(srcs); await sleep(300); btn(ov,/^אישור$/).click(); await sleep(1000);
  const n=setPrompt(mkR(title,rows)); await sleep(300); const g=btn(ov,/^ל?יצירה$/)||btn(ov,/^ל?יצירה בהמשך$/); const how=norm(g.innerText); g.click(); await sleep(1500); return {picked,n,how}; };
-// English UI (shefing account): same arguments as makeDeck. Sets עברית, picks exactly srcs, adds a line that pins the masechet + daf.
-window.makeDeckEn = async function (srcs, title, rows, go) {
+// English UI (shefing account): same arguments as makeDeck. Sets עברית, picks exactly srcs.
+window.makeDeckEn = async function (srcs, title, rows, go, extra) {
+  if (!Array.isArray(extra) || extra.length !== rows.length) return 'no slide counts: use the line from slides_prompt.py --js';
   const T = b => (b.innerText || '').replace(/\s+/g, ' ').trim(), B = (r, re) => [...r.querySelectorAll('button,[role=button]')].find(b => re.test(T(b)));
   const tile = B(document, /Slide Deck$/); if (!tile) return 'no tile'; tile.click(); await sleep(1800);
   const ov = document.querySelector('.cdk-overlay-container');
@@ -78,7 +85,7 @@ window.makeDeckEn = async function (srcs, title, rows, go) {
     o.scrollIntoView({ block: 'center' }); await sleep(300); o.click(); await sleep(1000);
   }
   const lang = !!B(ov, /עברית/); if (!lang) return 'language not set';
-  const n = setPrompt(mk(title, rows) + `\nהמצגת כולה על ${title} בלבד: אם כותבים שם מסכת או דף בתגית או בכותרת, כותבים רק "${title}", בלי שם של מסכת או ספר אחר.\nקושיה שנשארה בגמרא בקשיא או בתיקו — לכתוב כך, ולא להציג תירוץ שלא נאמר.`);
+  const n = setPrompt(mk(title, rows, extra));
   await sleep(400); const cnt = T(B(ov, /\d+ sources?$/));
   if (go) { const g = B(ov, /^Generate/); if (!g || g.disabled) return { err: 'no generate', picked, foot: ov.innerText.slice(-200) }; g.click(); await sleep(2500); }
   return { picked: picked.length, cnt, n, lang, open: !!ov.querySelector('textarea') };

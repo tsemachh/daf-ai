@@ -42,6 +42,8 @@ Rules file: `/home/claude/daf-ai/tasks/slides-brief.md` — read it first, it wi
 - `map:` the slide → section map for slides_publish, e.g. `intro:1 s1:2-3 s2:4 s3:5-6 end:9` — keys are the page's real
   section ids in order ("סוגיה N" on a slide = the N-th section); title slide = intro, summary = end; every slide in exactly one group.
   The first sugya is always s1 (never s0), even if the deck has a separate overview slide — that slide goes to intro.
+- `slides:` the number of `s-*.png` files; the map must cover every one of them (Pesachim 20: the last slide was missed).
+- `thin:` main steps of the page (a named opinion, a clause of the Mishnah, the conclusion) that are on no slide, or none.
 - `drop:` slide numbers to drop (or none). Never for modesty.
 - `ask:` modesty concerns for Tsemach: `n: what, why` (or none); `hold:` slide numbers with real nudity (or none).
 - `replace:` `n=<absolute path of fN.png>` for each patched slide (or none).

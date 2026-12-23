@@ -3,7 +3,7 @@
 - Plain outline figures (pictogram / mannequin silhouette, no clothes drawn, no anatomy) are fine: leave them and do not list them under `ask:` (Tsemach, 2026-12-16, Eruvin 43 slide 4). Anything beyond a plain outline still goes under `ask:`.
 
 Sources per deck: Sefaria <daf>a, <daf>b + daf.tsemach.dev/<slug>/<daf>/ (only these three).
-Prompt: follow our page's sugya list exactly ("סוגיה N: שם" + עמוד א/ב), 1–2 slides per sugya,
+Prompt: follow our page's sugya list exactly ("סוגיה N: שם" + עמוד א/ב), slides per sugya by its length (rule below),
 short Gemara quote on top + plain Hebrew explanation, exact names of sages, nothing outside Gemara/Rashi/our page,
 no text-heavy tables, one summary slide.
 
@@ -49,3 +49,8 @@ Slides are a teacher aid, not part of daily learning: no per-sugya button. One "
 - We don't draw anatomy ourselves — Simon Wolf's anatomy sheet (Niddah 17) is linked on the page and covers it.
 - Any slide that may need the owner's eye (a sensitive diagram or image): send it to Tsemach (SendUserFile) before
   publishing; he approves or says what to fix / hold.
+
+## Slides by sugya length (Tsemach, 23 Dec 2026 — standing rule)
+- About one slide per 5 steps of the sugya on our page, at least 1 and at most 4. When the daf opens a sugya with the Mishnah, the whole Mishnah gets its own first slide.
+- `tools/slides_prompt.py` works this out; `makeDeck` / `makeDeckEn` refuse to run without the counts it prints. Why: Pesachim 14 (2 long sugyot) came out with 5 slides and most of the Mishnah missing.
+- The reviewer reports a deck as thin when a main step of a sugya (a named opinion, a clause of the Mishnah, the conclusion) is on no slide.
