@@ -734,5 +734,30 @@
     "מַתְקֵיף לַהּ רַב פָּפָּא: וְדִילְמָא כְּשֶׁרַבִּים מְכַתְּפִין עָלָיו, בְּכוּמְתָּא וְסוּדָרָא."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "intro": [
+    "sl-eruvin-84-01-6a8fbf.webp"
+   ],
+   "s1": [
+    "sl-eruvin-84-02-655188.webp",
+    "sl-eruvin-84-03-bf5f19.webp"
+   ],
+   "s2": [
+    "sl-eruvin-84-04-5d98b1.webp",
+    "sl-eruvin-84-05-616746.webp"
+   ],
+   "s3": [
+    "sl-eruvin-84-06-c9644c.webp",
+    "sl-eruvin-84-07-0a99f6.webp"
+   ],
+   "end": [
+    "sl-eruvin-84-08-df1f3e.webp"
+   ]
+  }
  }
 }

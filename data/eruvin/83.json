@@ -975,5 +975,30 @@
     "אִי הָכִי, הָוֵי לֵיהּ טְפֵי! כֵּיוָן דְּלָא הָוֵי כְּבֵיצָה, לָא חָשֵׁיב לֵיהּ."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "intro": [
+    "sl-eruvin-83-01-8a7aa1.webp"
+   ],
+   "s1": [
+    "sl-eruvin-83-02-db1235.webp",
+    "sl-eruvin-83-03-3c7c9c.webp"
+   ],
+   "s3": [
+    "sl-eruvin-83-04-de52d3.webp",
+    "sl-eruvin-83-05-633777.webp"
+   ],
+   "s4": [
+    "sl-eruvin-83-06-9a214a.webp",
+    "sl-eruvin-83-07-ed8746.webp"
+   ],
+   "end": [
+    "sl-eruvin-83-08-a67cfc.webp"
+   ]
+  }
  }
 }

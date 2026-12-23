@@ -1113,5 +1113,43 @@
     "אָמַר אַבָּיֵי: הִילְכָּךְ, אֲפִילּוּ כּוֹר וַאֲפִילּוּ כּוֹרַיִים."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "intro": [
+    "sl-eruvin-88-01-548683.webp"
+   ],
+   "s1": [
+    "sl-eruvin-88-02-5ca9f0.webp"
+   ],
+   "s2": [
+    "sl-eruvin-88-03-e7b70a.webp"
+   ],
+   "s3": [
+    "sl-eruvin-88-04-8037e7.webp"
+   ],
+   "s4": [
+    "sl-eruvin-88-05-5f4061.webp"
+   ],
+   "s5": [
+    "sl-eruvin-88-06-8d8c17.webp",
+    "sl-eruvin-88-07-460111.webp"
+   ],
+   "s7": [
+    "sl-eruvin-88-08-f402d4.webp"
+   ],
+   "s8": [
+    "sl-eruvin-88-09-b077e1.webp"
+   ],
+   "s10": [
+    "sl-eruvin-88-10-2f935c.webp"
+   ],
+   "end": [
+    "sl-eruvin-88-11-ced416.webp"
+   ]
+  }
  }
 }
