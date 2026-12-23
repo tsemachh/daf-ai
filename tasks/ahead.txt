@@ -1,7 +1,6 @@
 yoma/75
 yoma/76
 yoma/77
-yoma/79
 yoma/80
 yoma/81
 yoma/82
