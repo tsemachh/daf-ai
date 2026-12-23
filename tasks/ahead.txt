@@ -1,6 +1,4 @@
 yoma/27
-yoma/28
-yoma/29
 yoma/30
 yoma/31
 yoma/32
