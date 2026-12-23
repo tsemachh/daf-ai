@@ -1,10 +1,6 @@
 yoma/40
 yoma/41
-yoma/42
 yoma/44
-yoma/45
-yoma/46
-yoma/47
 yoma/48
 yoma/49
 yoma/50
