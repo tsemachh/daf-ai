@@ -1,7 +1,5 @@
-yoma/68
 yoma/69
 yoma/70
-yoma/71
 yoma/72
 yoma/73
 yoma/74
