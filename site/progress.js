@@ -5,7 +5,7 @@
   var KEY='dafProgress', C={pages:[],mas:{}};
   try{C=JSON.parse(document.getElementById('catalog').textContent)}catch(e){}
   if(!C.pages) return;
-  function blank(){return {v:1,pages:{},days:[],review:[],later:{},pre:{},asked:{},pace:{mode:'yomi'},last:null,first:null}}
+  function blank(){return {v:1,pages:{},days:[],review:[],later:{},pre:{},asked:{},pace:{mode:'yomi'},last:null,first:null,tip:{d:'',n:0}}}
   function norm(s){if(!s||s.v!==1)return blank(); var b=blank(); for(var k in b) if(s[k]==null) s[k]=b[k]; return s}
   var S; try{S=norm(JSON.parse(localStorage.getItem(KEY)||'null'))}catch(e){S=blank()}
   function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} if(SY.user) SY.push()}
@@ -154,6 +154,7 @@
     if(o.pace&&o.pace.mode==='plan'&&S.pace.mode!=='plan') S.pace=o.pace;
     Object.keys(o.later||{}).forEach(function(k){ if(!S.later[k]) S.later[k]=o.later[k]; });
     Object.keys(o.pre||{}).forEach(function(k){ S.pre[k]=Math.max(S.pre[k]||0,o.pre[k]); });
+    if(o.tip) S.tip={d:o.tip.d>S.tip.d?o.tip.d:S.tip.d, n:Math.max(S.tip.n||0,o.tip.n||0)};   /* one tip a day per learner, not per device */
   }
 
   var painters=[]; function refresh(){painters.forEach(function(f){f()})}
@@ -852,16 +853,18 @@
       x.textContent=n?' · למדתם '+n:''; }); }; painters.push(paintDp); paintDp(); }
 
   /* ---------- the daily tip: one ability of the site, once a day, on its own for a few seconds ----------
-     Never on the first day (the guide comes first), never over another message; off from /features/. */
+     Never on the first day (the guide comes first), never over another message; off from /features/.
+     One a day per learner: the day is kept in S.tip (synced between devices after sign-in), and checked again
+     just before showing, so a second tab or another device that already showed it stays quiet (owner, 2026-12-23). */
   (function(){
     var T=document.getElementById('tips'); if(!T||!(home||art)) return;
     var LS=function(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v); }catch(e){ return null; } };
-    var day=today(); if(LS('tip-off')==='1'||!S.first||S.first===day||LS('tip-day')===day) return;
+    var day=today(); function seen(){ return LS('tip-day')===day||S.tip.d>=day; }
+    if(LS('tip-off')==='1'||!S.first||S.first===day||seen()) return;
     try{ T=JSON.parse(T.textContent); }catch(e){ return; }
-    var i=(+LS('tip-i')||0)%T.length;
     setTimeout(function(){
-      if(document.hidden||document.querySelector('.pg-toast:not([hidden]),dialog[open],.srcdlg-bg')) return;
-      LS('tip-day',day); LS('tip-i',String(i+1));
+      if(document.hidden||seen()||document.querySelector('.pg-toast:not([hidden]),dialog[open],.srcdlg-bg')) return;
+      var i=Math.max(+LS('tip-i')||0,S.tip.n||0)%T.length; LS('tip-day',day); LS('tip-i',String(i+1)); S.tip={d:day,n:i+1}; save();
       var t=T[i], n=el('div','tip'), a=el('a'), x=el('button',null,'×'), tm; if(LS('tip-day')!==day) return;
       n.setAttribute('role','status'); a.href=t.h; a.append(el('b',null,t.i+' הידעתם? '+t.t),el('span',null,t.x)); x.type='button'; x.setAttribute('aria-label','סגור');
       function off(){ n.classList.remove('on'); setTimeout(function(){ n.remove(); },400); }
@@ -869,7 +872,7 @@
       x.onclick=off; n.addEventListener('pointerenter',function(){ clearTimeout(tm); }); n.addEventListener('pointerleave',function(){ arm(1500); });
       n.addEventListener('focusin',function(){ clearTimeout(tm); }); n.addEventListener('focusout',function(){ arm(1500); });
       n.append(a,x); document.body.appendChild(n); requestAnimationFrame(function(){ requestAnimationFrame(function(){ n.classList.add('on'); }); }); arm(5500);
-    },1800);
+    },4000+Math.random()*1500);   /* after the sync from the other devices has arrived; staggered, so two tabs opened together don't both show it */
   })();
 })();
 
