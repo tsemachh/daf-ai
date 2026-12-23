@@ -1724,7 +1724,7 @@ document.addEventListener('click',function(e){
    the segment of the step at the reading line is marked, and tapping a segment goes to its step. */
 (function(){
   var art=document.querySelector('article.daf'); if(!art||document.documentElement.classList.contains('lab')) return;
-  var TRIAL=['temurah4'], on=TRIAL.indexOf(art.id)>=0;
+  var TRIAL=['temurah3','temurah4','temurah30'], on=TRIAL.indexOf(art.id)>=0;
   try{ if(/[?&]gemara=1/.test(location.search)) localStorage.setItem('gp-trial','1'); on=on||localStorage.getItem('gp-trial')==='1'; }catch(e){}
   if(!on) return;
   var S=window.__SRC||{}, secs=[].slice.call(art.querySelectorAll('section.sugya[id]')), pre=art.id+'-';
@@ -1785,12 +1785,18 @@ document.addEventListener('click',function(e){
     if(!a||!TZ[a]||!TZ[a].r[sid]) a=ks.filter(function(k){ return TZ[k].r[sid]; })[0]||tz.dataset.am||ks[0]; draw(a,sid); }
   function draw(a,sid){ var t=TZ[a]; if(tz.dataset.am!==a){ tz.dataset.am=a; tz.textContent='';
       var bar=el('div','gp-am2'); Object.keys(TZ).sort().forEach(function(k){ var b=el('button','st-tog',HEB[k]); b.type='button'; b.setAttribute('aria-pressed',k===a); b.onclick=function(){ draw(k,sid); }; bar.appendChild(b); });
+      var zb=el('button','st-tog gp-zb'); zb.type='button'; zb.onclick=function(){ put('gp-z',get('gp-z')==='0'?'1':'0'); fitz(false); }; bar.appendChild(zb);
       var pg=el('div','tz-pg'), im=el('img'); im.alt='צורת הדף, '+HEB[a]; im.width=t.w; im.height=t.h; im.src='/'+t.img; pg.style.aspectRatio=t.w+'/'+t.h; pg.appendChild(im);
       Object.keys(t.r).forEach(function(s){ var n=secs.findIndex(function(z){ return z.id===pre+s; }); t.r[s].forEach(function(r,i){ var b=el('button','tz-r'); b.type='button'; b.dataset.s=s; b.dataset.c=(n+5)%5; b.tabIndex=i?-1:0; b.setAttribute('aria-label','עבור לסוגיה '+(n+1));
         b.style.cssText='left:'+r[0]+'%;top:'+r[1]+'%;width:'+r[2]+'%;height:'+r[3]+'%'; b.onclick=function(){ var z=secs[n]; if(z) z.scrollIntoView({behavior:'smooth',block:'start'}); }; pg.appendChild(b); }); });
-      tz.append(bar,pg); if(t.src){ var c=el(t.url?'a':'span','gp-cr',t.src); if(t.url){ c.href=t.url; c.target='_blank'; c.rel='noopener'; } tz.appendChild(c); } }
+      var vw=el('div','gp-vw'); vw.appendChild(pg); tz.append(bar,vw); if(t.src){ var c=el(t.url?'a':'span','gp-cr',t.src); if(t.url){ c.href=t.url; c.target='_blank'; c.rel='noopener'; } tz.appendChild(c); } }
     var f=null; tz.querySelectorAll('.tz-r').forEach(function(b){ var o=b.dataset.s===sid; b.classList.toggle('on',o); if(o&&!f) f=b; });
-    if(f) requestAnimationFrame(function(){ tz.scrollTo({top:Math.max(0,f.parentNode.offsetTop+f.offsetTop-tz.clientHeight*.25),behavior:'smooth'}); }); }
+    fitz(true); }
+  /* zoomed (the default): the Gemara column of the amud fills the width, the same for every sugya so it does not jump */
+  function fitz(smooth){ var a=tz.dataset.am, vw=tz.querySelector('.gp-vw'), pg=vw&&vw.firstChild, zb=tz.querySelector('.gp-zb'); if(!pg) return;
+    var x0=100,x1=0,z=get('gp-z')!=='0'; Object.keys(TZ[a].r).forEach(function(k){ TZ[a].r[k].forEach(function(q){ x0=Math.min(x0,q[0]); x1=Math.max(x1,q[0]+q[2]); }); });
+    var k=z&&x1>x0?Math.max(1,Math.min(4,96/(x1-x0))):1; pg.style.width=k*100+'%'; zb.textContent=z?'כל הדף':'הגדל לגמרא'; zb.setAttribute('aria-pressed','false');
+    requestAnimationFrame(function(){ var f=pg.querySelector('.tz-r.on'); vw.scrollTo({left:(x0+x1)/200*pg.offsetWidth-vw.clientWidth/2,top:f?Math.max(0,f.offsetTop-vw.clientHeight*.22):0,behavior:smooth?'smooth':'auto'}); }); }
   function view(v){ if(!wide.matches||!TZ) v='g'; P.dataset.v=v; [].forEach.call(tabs.children,function(b){ b.setAttribute('aria-pressed',b.dataset.v===v); }); if(wide.matches) put('gp-v',v);
     var c=cur; cur=null; if(c!=null) mark(c); else track(); }
 
