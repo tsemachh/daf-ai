@@ -1733,7 +1733,7 @@ function tzFlat(t){ if(t.flat) return t.flat; var A=[], K=Object.keys(t.r), F={}
   return t.flat=F; }
 
 /* הגמרא לצד הביאור: on a computer a column beside the page — Gemara text, or צורת הדף; on a phone a bottom
-   sheet with the Gemara text only (owner, 2026-12-23: the printed page does not fit there). It follows the reading:
+   sheet with the same two views, which ⇅ moves to the top of the screen (reader note, 2026-12-23). It follows the reading:
    the segment of the step at the reading line is marked, and tapping a segment goes to its step. */
 (function(){
   var art=document.querySelector('article.daf'); if(!art||document.documentElement.classList.contains('lab')) return;
@@ -1757,11 +1757,10 @@ function tzFlat(t){ if(t.flat) return t.flat; var A=[], K=Object.keys(t.r), F={}
   function build(){
     P=el('aside','gp'); P.setAttribute('aria-label','הגמרא לצד הביאור');
     var h=el('header','gp-h'), grip=el('button','gp-grip'); grip.type='button'; grip.setAttribute('aria-label','שינוי גובה החלונית'); grip.appendChild(el('span'));
-    var ti=el('b','gp-t','הגמרא'), x=el('button','gp-x','×'); x.type='button'; x.setAttribute('aria-label','סגור את הגמרא'); x.onclick=function(){ close(true); };
+    var ti=el('b','gp-t','הגמרא'), x=el('button','gp-x','×'); x.type='button'; x.setAttribute('aria-label','סגור את הגמרא'); x.onclick=function(){ hold4(function(){ close(true); }); };
     tabs=el('span','gp-tabs'); tabs.setAttribute('role','tablist');
     [['g','גמרא'],['z','צורת הדף']].forEach(function(z){ if(z[0]==='z'&&!TZ) return; var b=el('button','st-tog',z[1]); b.type='button'; b.dataset.v=z[0]; b.setAttribute('role','tab'); b.onclick=function(){ view(z[0]); }; tabs.appendChild(b); });
-    var fl=el('button','st-tog gp-fl','⇄'); fl.type='button'; fl.title='החלפת צדדים: הגמרא מימין או משמאל'; fl.setAttribute('aria-label','החלפת צדדים');
-    fl.onclick=function(){ side(get('gp-side')==='r'?'l':'r'); };
+    var fl=el('button','st-tog gp-fl','⇄'); fl.type='button'; fl.onclick=function(){ if(wide.matches) side(get('gp-side')==='r'?'l':'r'); else flip(); };
     h.append(ti,tabs,fl,x); body=el('div','gp-b'); body.tabIndex=0; tz=el('div','gp-z'); P.append(grip,h,body,tz);
     var last='', ls=-1;
     list.forEach(function(q,i){ var k=(q.seg.match(/^\d+[ab]/)||[''])[0];
@@ -1778,7 +1777,16 @@ function tzFlat(t){ if(t.flat) return t.flat; var A=[], K=Object.keys(t.r), F={}
     if(!wide.matches&&P.dataset.h==='full') height('half');
     setTimeout(function(){ var t=li&&li.offsetParent?li:q.sec; var y=t.getBoundingClientRect().top+scrollY-line()+6; scrollTo({top:Math.max(0,y),behavior:'smooth'});
       if(li){ li.classList.add('gp-hit'); setTimeout(function(){ li.classList.remove('gp-hit'); },1600); } },30); }
-  function line(){ return wide.matches?innerHeight*.3:Math.min(innerHeight*.28,170); }
+  function atTop(){ return !wide.matches&&get('gp-tb')==='t'; }
+  function line(){ if(atTop()&&P&&!P.hidden){ var h=P.offsetHeight; return h+Math.min(130,(innerHeight-h)*.3); } return wide.matches?innerHeight*.3:Math.min(innerHeight*.28,170); }
+  /* opening, closing or moving the pane changes the room for the text: what was being read stays in view */
+  function hold4(fn){ var y=P&&!P.hidden&&atTop()?P.offsetHeight+8:60, L=art.querySelectorAll('section.sugya h3,ol.steps>li'), m=null, t=0, n=0;
+    if(scrollY>200) for(var i=0;i<L.length;i++){ var r=L[i].getBoundingClientRect(); if(r.height&&r.bottom>y+20){ m=L[i]; t=r.top-y; break; } }
+    fn(); if(!m) return; hold=Date.now()+300; var y2=!P.hidden&&atTop()?P.offsetHeight+8:60;
+    (function fix(){ var d=m.getBoundingClientRect().top-(y2+t); if(Math.abs(d)>2) scrollBy({top:d,behavior:'instant'}); if(++n<6) requestAnimationFrame(fix); else { hold=0; track(); } })(); }
+  function place(){ var R=document.documentElement; R.classList.toggle('gp-top',atTop()); if(!P) return; var f=P.querySelector('.gp-fl'), w=wide.matches;
+    f.textContent=w?'⇄':'⇅'; f.title=w?'החלפת צדדים: הגמרא מימין או משמאל':'הגמרא למעלה או למטה'; f.setAttribute('aria-label',f.title); }
+  function flip(){ hold4(function(){ put('gp-tb',atTop()?'b':'t'); place(); }); refit(); }
   function mark(i,scroll){ if(cur===i) return; cur=i; var q=list[i];
     body.querySelectorAll('.on').forEach(function(n){ n.classList.remove('on'); }); if(!q) return; q.el.classList.add('on');
     if(scroll!==false){ var top=q.el.offsetTop, vh=body.clientHeight; body.scrollTo({top:Math.max(0,top-(P.dataset.h==='peek'?4:vh*.28)),behavior:'smooth'}); }
@@ -1831,26 +1839,27 @@ function tzFlat(t){ if(t.flat) return t.flat; var A=[], K=Object.keys(t.r), F={}
     g.ondblclick=function(){ try{ localStorage.removeItem('gp-w-'+P.dataset.v); }catch(e){} width(); refit(); };
     g.onkeydown=function(e){ var d=e.key==='ArrowRight'?32:e.key==='ArrowLeft'?-32:0; if(d){ e.preventDefault(); if(get('gp-side')==='r') d=-d; width(P.offsetWidth+d); refit(); } };
     P.appendChild(g); }
-  function view(v){ if(!wide.matches||!TZ) v='g'; P.dataset.v=v; document.documentElement.dataset.gpv=v; width(); [].forEach.call(tabs.children,function(b){ b.setAttribute('aria-pressed',b.dataset.v===v); }); if(wide.matches) put('gp-v',v);
+  function view(v){ if(!TZ) v='g'; P.dataset.v=v; document.documentElement.dataset.gpv=v; width(); [].forEach.call(tabs.children,function(b){ b.setAttribute('aria-pressed',b.dataset.v===v); }); if(TZ) put('gp-v',v);
     var c=cur; cur=null; if(c!=null) mark(c); else track(); }
 
   var HS=['peek','half','full'];
-  function height(h){ P.dataset.h=h; P.style.height=''; put('gp-h',h); document.documentElement.dataset.gph=h; var c=cur; setTimeout(function(){ cur=null; if(c!=null) mark(c); },260); }
+  function height(h){ hold4(function(){ P.dataset.h=h; P.style.height=''; put('gp-h',h); document.documentElement.dataset.gph=h; }); var c=cur; setTimeout(function(){ cur=null; if(c!=null) mark(c); },260); }
   function drag(g){ var y0=null, h0=0, mv=false;
     g.addEventListener('pointerdown',function(e){ if(wide.matches||e.target.closest('.gp-x,.st-tog')) return; y0=e.clientY; h0=P.offsetHeight; mv=false; g.setPointerCapture(e.pointerId); });
-    g.addEventListener('pointermove',function(e){ if(y0==null) return; var dy=y0-e.clientY; if(Math.abs(dy)>5) mv=true; if(mv){ P.classList.add('drag'); P.style.height=Math.max(70,Math.min(innerHeight*.9,h0+dy))+'px'; } });
+    g.addEventListener('pointermove',function(e){ if(y0==null) return; var dy=atTop()?e.clientY-y0:y0-e.clientY; if(Math.abs(dy)>5) mv=true; if(mv){ P.classList.add('drag'); P.style.height=Math.max(70,Math.min(innerHeight*.9,h0+dy))+'px'; } });
     function up(){ if(y0==null) return; y0=null; P.classList.remove('drag'); var r=P.offsetHeight/innerHeight;
       if(!mv){ height(HS[(HS.indexOf(P.dataset.h)+1)%3]); return; } if(r<.1){ close(true); return; } height(r<.27?'peek':r<.66?'half':'full'); }
     g.addEventListener('pointerup',up); g.addEventListener('pointercancel',up);
     g.addEventListener('click',function(e){ if(!e.detail&&g.classList.contains('gp-grip')) height(HS[(HS.indexOf(P.dataset.h)+1)%3]); }); }
 
   var btn=el('button','btn gp-btn','📖 גמרא'); btn.type='button'; btn.title='הגמרא לצד הביאור'; btn.setAttribute('aria-pressed','false');
-  function open(){ if(!P){ build(); split(); side(); } P.hidden=false; document.documentElement.classList.add('gp-open'); btn.setAttribute('aria-pressed','true'); put('gp-on','1');
+  function open(){ if(!P){ build(); split(); side(); } place(); P.hidden=false; document.documentElement.classList.add('gp-open'); btn.setAttribute('aria-pressed','true'); put('gp-on','1');
     P.dataset.h=HS.indexOf(get('gp-h'))>=0?get('gp-h'):'half'; document.documentElement.dataset.gph=P.dataset.h; cur=null; view(get('gp-v')||'g'); }
   function close(user){ if(!P) return; P.hidden=true; document.documentElement.classList.remove('gp-open'); btn.setAttribute('aria-pressed','false'); if(user){ put('gp-on','0'); btn.focus({preventScroll:true}); } }
-  btn.onclick=function(){ P&&!P.hidden?close(true):open(); };
+  btn.onclick=function(){ hold4(function(){ P&&!P.hidden?close(true):open(); }); };
+  window.dafTop=function(){ return P&&!P.hidden&&atTop()?P.offsetHeight:0; };
   var ct=art.querySelector('.controls'); if(ct) ct.insertBefore(btn,ct.children[1]||null);
-  wide.addEventListener('change',function(){ if(P&&!P.hidden) view(get('gp-v')||'g'); });
+  wide.addEventListener('change',function(){ place(); if(P&&!P.hidden) view(get('gp-v')||'g'); });
   addEventListener('resize',function(){ if(P&&!P.hidden&&wide.matches) width(); });
   addEventListener('keydown',function(e){ if(e.key==='Escape'&&P&&!P.hidden&&P.contains(document.activeElement)) close(true); });
   if(get('gp-on')==='1') open();
@@ -1872,7 +1881,7 @@ function tzFlat(t){ if(t.flat) return t.flat; var A=[], K=Object.keys(t.r), F={}
   function keep(){ var y=bar.getBoundingClientRect().bottom+8, L=art.querySelectorAll('section.sugya h3,ol.steps>li'), m=null, t;
     for(var i=0;i<L.length;i++){ var r=L[i].getBoundingClientRect(); if(r.height&&r.bottom>y){ m=L[i]; t=r.top; break; } }
     if(!m||scrollY<200) return; var n=0; (function fix(){ var d=m.getBoundingClientRect().top-t; if(Math.abs(d)>2) scrollBy({top:d,behavior:'instant'}); if(++n<6) requestAnimationFrame(fix); })(); }
-  box.addEventListener('click',function(e){ if(e.target.closest('button,input')){ keep(); if(e.target.closest('.gp-btn')) setTimeout(function(){ close(false); },0); } },true);
+  box.addEventListener('click',function(e){ if(e.target.closest('.gp-btn')) setTimeout(function(){ close(false); },0); else if(e.target.closest('button,input')) keep(); },true);
   document.addEventListener('pointerdown',function(e){ if(!box.hidden&&!bar.contains(e.target)) close(false); });
   addEventListener('keydown',function(e){ if(e.key==='Escape'&&!box.hidden){ e.stopPropagation(); close(true); } },true);
   addEventListener('beforeprint',function(){ close(false); });

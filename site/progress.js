@@ -449,7 +449,7 @@
         return r; }
       var q=false, n=ids.length;
       function pos(show){
-        var line=window.innerHeight*0.45, i=-1, f=0;
+        var pt=window.dafTop?window.dafTop():0, line=pt+(window.innerHeight-pt)*0.45, i=-1, f=0;
         for(var k=0;k<n;k++){ var r=secs[ids[k]].getBoundingClientRect(); if(r.top<=line){ i=k; f=Math.min(1,(line-r.top)/Math.max(1,r.height)); } }
         var lastR=secs[ids[n-1]].getBoundingClientRect(), inside=i>=0&&lastR.bottom>=line-40;
         rail.classList.toggle('on',inside); if(i<0) return;
