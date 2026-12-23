@@ -1119,5 +1119,30 @@
     "וְרַבִּי יְהוּדָה, מַאי שְׁנָא גַּבֵּי חָמֵץ דְּגָזַר, וּמַאי שְׁנָא גַּבֵּי קִרְצוּף דְּלָא גָּזַר? לֶחֶם בְּלֶחֶם — מִיחַלַּף. קִידּוּר בְּקִרְצוּף — לָא מִיחַלַּף."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "intro": [
+    "sl-pesachim-11-01-b0a121.webp"
+   ],
+   "s1": [
+    "sl-pesachim-11-02-1472bb.webp",
+    "sl-pesachim-11-03-bd4dbe.webp"
+   ],
+   "s2": [
+    "sl-pesachim-11-04-7eae2a.webp",
+    "sl-pesachim-11-05-b9f1be.webp"
+   ],
+   "s3": [
+    "sl-pesachim-11-06-757964.webp",
+    "sl-pesachim-11-07-2b82c2.webp"
+   ],
+   "end": [
+    "sl-pesachim-11-08-09ac7c.webp"
+   ]
+  }
  }
 }
