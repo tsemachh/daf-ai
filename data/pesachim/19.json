@@ -767,5 +767,30 @@
     "נִשְׁאָלִין עָלֶיהָ, אֲפִילּוּ בִּכְלִי הַמּוּנָּח עַל גַּבֵּי קַרְקַע — כְּדָבָר שֶׁיֵּשׁ בּוֹ דַּעַת לִישָּׁאֵל."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "s1": [
+    "sl-pesachim-19-01-e95563.webp",
+    "sl-pesachim-19-02-a9a37e.webp"
+   ],
+   "s2": [
+    "sl-pesachim-19-03-77f948.webp",
+    "sl-pesachim-19-04-09e747.webp"
+   ],
+   "s3": [
+    "sl-pesachim-19-05-94e73d.webp"
+   ],
+   "s4": [
+    "sl-pesachim-19-06-395017.webp",
+    "sl-pesachim-19-07-5e696e.webp"
+   ],
+   "end": [
+    "sl-pesachim-19-08-160ea4.webp"
+   ]
+  }
  }
 }
