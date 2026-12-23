@@ -1719,14 +1719,11 @@ document.addEventListener('click',function(e){
   if(win){ e.preventDefault(); try{win.focus();}catch(x){} }
 });
 
-/* הגמרא לצד הביאור (trial): on a computer a column beside the page — Gemara text, or צורת הדף; on a phone a bottom
+/* הגמרא לצד הביאור: on a computer a column beside the page — Gemara text, or צורת הדף; on a phone a bottom
    sheet with the Gemara text only (owner, 2026-12-23: the printed page does not fit there). It follows the reading:
    the segment of the step at the reading line is marked, and tapping a segment goes to its step. */
 (function(){
   var art=document.querySelector('article.daf'); if(!art||document.documentElement.classList.contains('lab')) return;
-  var TRIAL=['temurah3','temurah4','temurah30'], on=TRIAL.indexOf(art.id)>=0;
-  try{ if(/[?&]gemara=1/.test(location.search)) localStorage.setItem('gp-trial','1'); on=on||localStorage.getItem('gp-trial')==='1'; }catch(e){}
-  if(!on) return;
   var S=window.__SRC||{}, secs=[].slice.call(art.querySelectorAll('section.sugya[id]')), pre=art.id+'-';
   function el(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }
   function get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
@@ -1740,7 +1737,7 @@ document.addEventListener('click',function(e){
   var list=[];
   secs.forEach(function(sec,si){ var am=sec.querySelector('.amud[data-ref]'), ref=am&&am.dataset.ref, it=ref&&S[ref]; if(!it||!it.p) return;
     var g=ids(ref,it.p.length); it.p.forEach(function(t,i){ list.push({sec:sec,si:si,seg:g[i]||'',t:t}); }); });
-  if(list.length<2) return;
+  if(!list.length) return;
   var HEB={a:'ע״א',b:'ע״ב'}, wide=matchMedia('(min-width:1200px)'), P=null, body, tz, tabs, cur=null, hold=0;
   var tzj=document.querySelector('script.tz-data'), TZ=null; try{ TZ=tzj&&JSON.parse(tzj.textContent); }catch(e){}
 
