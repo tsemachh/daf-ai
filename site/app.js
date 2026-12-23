@@ -1797,6 +1797,9 @@ document.addEventListener('click',function(e){
      the sugya is not on shows its first sugya. */
   function fitz(smooth){ var a=tz.dataset.am, t=TZ[a], vw=tz.querySelector('.gp-vw'), pg=vw&&vw.firstChild, zb=tz.querySelector('.gp-zb'); if(!pg) return;
     var on=pg.querySelector('.tz-r.on')||pg.querySelector('.tz-r'), rs=on?t.r[on.dataset.s]:[], x0=100,x1=0,y0=100,z=get('gp-z')!=='0';
+    /* a few full-width lines at the foot of a narrow column do not undo the zoom: they can be dragged into view */
+    var ws=rs.map(function(q){ return q[2]; }).sort(function(a,b){ return a-b; }), nar=ws.length?Math.min(ws[ws.length>>1],34)*1.15:0, all=0, wd=0;
+    rs.forEach(function(q){ all+=q[3]; if(q[2]>nar) wd+=q[3]; }); if(wd<all*.34) rs=rs.filter(function(q){ return q[2]<=nar; });
     rs.forEach(function(q){ x0=Math.min(x0,q[0]); x1=Math.max(x1,q[0]+q[2]); y0=Math.min(y0,q[1]); });
     var k=z&&x1>x0?Math.max(1,Math.min(3.2,95/(x1-x0))):1, W=vw.clientWidth*k; pg.style.width=k*100+'%'; zb.textContent=z?'כל הדף':'הגדל לגמרא'; zb.setAttribute('aria-pressed','false');
     requestAnimationFrame(function(){ vw.scrollTo({left:rs.length?(x0+x1)/200*W-vw.clientWidth/2:0,top:rs.length?Math.max(0,y0/100*W*t.h/t.w-vw.clientHeight*.15):0,behavior:smooth?'smooth':'auto'}); }); }
