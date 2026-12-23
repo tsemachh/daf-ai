@@ -1,7 +1,6 @@
 yoma/4
 yoma/5
 yoma/6
-yoma/7
 yoma/8
 yoma/9
 yoma/10
