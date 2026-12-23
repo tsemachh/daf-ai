@@ -754,5 +754,23 @@
     ]
    }
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "s1": [
+    "sl-pesachim-14-01-966e1c.webp",
+    "sl-pesachim-14-02-1216e0.webp"
+   ],
+   "s2": [
+    "sl-pesachim-14-03-53c1fe.webp",
+    "sl-pesachim-14-04-b5f838.webp"
+   ],
+   "end": [
+    "sl-pesachim-14-05-09635f.webp"
+   ]
+  }
  }
 }
