@@ -1035,5 +1035,35 @@
     "אָמַר לִי: לָא שְׁמִיעַ לִי, כְּלוֹמַר לָא סְבִירָא לִי."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "s1": [
+    "sl-eruvin-102-01-a59632.webp",
+    "sl-eruvin-102-02-2a965c.webp"
+   ],
+   "s2": [
+    "sl-eruvin-102-03-641077.webp",
+    "sl-eruvin-102-04-a20e36.webp"
+   ],
+   "s3": [
+    "sl-eruvin-102-05-69c06b.webp",
+    "sl-eruvin-102-06-46c56c.webp"
+   ],
+   "s4": [
+    "sl-eruvin-102-07-155b11.webp",
+    "sl-eruvin-102-08-18c6ab.webp"
+   ],
+   "s5": [
+    "sl-eruvin-102-09-a8d933.webp",
+    "sl-eruvin-102-10-58d281.webp"
+   ],
+   "end": [
+    "sl-eruvin-102-11-81ea02.webp"
+   ]
+  }
  }
 }

@@ -1148,5 +1148,30 @@
     "…"
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "s1": [
+    "sl-eruvin-100-01-df7ac7.webp",
+    "sl-eruvin-100-02-1a1032.webp"
+   ],
+   "s2": [
+    "sl-eruvin-100-03-0c683b.webp",
+    "sl-eruvin-100-04-a4066d.webp"
+   ],
+   "s3": [
+    "sl-eruvin-100-05-aa3e80.webp"
+   ],
+   "s4": [
+    "sl-eruvin-100-06-6c452c.webp",
+    "sl-eruvin-100-07-c48dfe.webp"
+   ],
+   "end": [
+    "sl-eruvin-100-08-ddbdd5.webp"
+   ]
+  }
  }
 }
