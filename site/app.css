@@ -1415,3 +1415,4 @@ ol.steps>li.gp-hit{background:color-mix(in srgb,var(--gold) 14%,transparent);tra
 .gp[data-v="z"] .gp-z{display:flex;flex-direction:column;overflow:hidden}
 .gp-am2{position:static;flex:none}.gp-vw{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}.gp-vw .tz-pg{margin:0}
 .gp-cr{flex:none;padding:.25rem .75rem;border-top:1px solid var(--line)}.gp-zb{margin-inline-start:auto}
+@media (min-width:1200px){:root[data-gpv="z"]{--gpw:clamp(30rem,44vw,52rem)}}

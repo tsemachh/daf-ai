@@ -1792,12 +1792,15 @@ document.addEventListener('click',function(e){
       var vw=el('div','gp-vw'); vw.appendChild(pg); tz.append(bar,vw); if(t.src){ var c=el(t.url?'a':'span','gp-cr',t.src); if(t.url){ c.href=t.url; c.target='_blank'; c.rel='noopener'; } tz.appendChild(c); } }
     var f=null; tz.querySelectorAll('.tz-r').forEach(function(b){ var o=b.dataset.s===sid; b.classList.toggle('on',o); if(o&&!f) f=b; });
     fitz(true); }
-  /* zoomed (the default): the Gemara column of the amud fills the width, the same for every sugya so it does not jump */
-  function fitz(smooth){ var a=tz.dataset.am, vw=tz.querySelector('.gp-vw'), pg=vw&&vw.firstChild, zb=tz.querySelector('.gp-zb'); if(!pg) return;
-    var x0=100,x1=0,z=get('gp-z')!=='0'; Object.keys(TZ[a].r).forEach(function(k){ TZ[a].r[k].forEach(function(q){ x0=Math.min(x0,q[0]); x1=Math.max(x1,q[0]+q[2]); }); });
-    var k=z&&x1>x0?Math.max(1,Math.min(4,96/(x1-x0))):1; pg.style.width=k*100+'%'; zb.textContent=z?'כל הדף':'הגדל לגמרא'; zb.setAttribute('aria-pressed','false');
-    requestAnimationFrame(function(){ var f=pg.querySelector('.tz-r.on'); vw.scrollTo({left:(x0+x1)/200*pg.offsetWidth-vw.clientWidth/2,top:f?Math.max(0,f.offsetTop-vw.clientHeight*.22):0,behavior:smooth?'smooth':'auto'}); }); }
-  function view(v){ if(!wide.matches||!TZ) v='g'; P.dataset.v=v; [].forEach.call(tabs.children,function(b){ b.setAttribute('aria-pressed',b.dataset.v===v); }); if(wide.matches) put('gp-v',v);
+  /* zoomed (the default): the lines of the current sugya fill the width — where the Gemara is a narrow column between
+     Rashi and Tosafot that is a strong zoom, where it runs across the page a lighter one. An amud opened by hand that
+     the sugya is not on shows its first sugya. */
+  function fitz(smooth){ var a=tz.dataset.am, t=TZ[a], vw=tz.querySelector('.gp-vw'), pg=vw&&vw.firstChild, zb=tz.querySelector('.gp-zb'); if(!pg) return;
+    var on=pg.querySelector('.tz-r.on')||pg.querySelector('.tz-r'), rs=on?t.r[on.dataset.s]:[], x0=100,x1=0,y0=100,z=get('gp-z')!=='0';
+    rs.forEach(function(q){ x0=Math.min(x0,q[0]); x1=Math.max(x1,q[0]+q[2]); y0=Math.min(y0,q[1]); });
+    var k=z&&x1>x0?Math.max(1,Math.min(3.2,95/(x1-x0))):1, W=vw.clientWidth*k; pg.style.width=k*100+'%'; zb.textContent=z?'כל הדף':'הגדל לגמרא'; zb.setAttribute('aria-pressed','false');
+    requestAnimationFrame(function(){ vw.scrollTo({left:rs.length?(x0+x1)/200*W-vw.clientWidth/2:0,top:rs.length?Math.max(0,y0/100*W*t.h/t.w-vw.clientHeight*.15):0,behavior:smooth?'smooth':'auto'}); }); }
+  function view(v){ if(!wide.matches||!TZ) v='g'; P.dataset.v=v; document.documentElement.dataset.gpv=v; [].forEach.call(tabs.children,function(b){ b.setAttribute('aria-pressed',b.dataset.v===v); }); if(wide.matches) put('gp-v',v);
     var c=cur; cur=null; if(c!=null) mark(c); else track(); }
 
   var HS=['peek','half','full'];
