@@ -1,7 +1,3 @@
-yoma/14
-yoma/15
-yoma/16
-yoma/17
 yoma/18
 yoma/19
 yoma/20
