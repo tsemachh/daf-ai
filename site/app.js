@@ -1495,10 +1495,10 @@ document.addEventListener('click',function(e){
       sp.textContent=''; if(t.src&&t.url){ var ca=el('a',null,t.src); ca.href=t.url; ca.target='_blank'; ca.rel='noopener'; sp.appendChild(ca); } else sp.textContent=t.src||''; pg.querySelectorAll('.tz-r,.tz-n').forEach(function(n){ n.remove(); });
       img.width=t.w; img.height=t.h; pg.style.aspectRatio=t.w+'/'+t.h;
       Object.keys(t.r).forEach(function(s){ var on=s===sid, n=D.sids.indexOf(s)+1;
-        t.r[s].forEach(function(q,i){ var r=el('button','tz-r'+(on?' on':'')); r.style.cssText='left:'+q[0]+'%;top:'+q[1]+'%;width:'+q[2]+'%;height:'+q[3]+'%';
+        tzFlat(t)[s].forEach(function(q,i){ var r=el('button','tz-r'+(on?' on':'')); r.style.cssText='left:'+q[0]+'%;top:'+q[1]+'%;width:'+q[2]+'%;height:'+q[3]+'%';
           r.dataset.c=(n-1)%5; r.type='button'; r.setAttribute('aria-label','עבור לסוגיה '+n); r.tabIndex=i?-1:0; r.onclick=function(){ go(s); };   /* the current sugya too: tap → close and land on it */
           pg.appendChild(r);
-          if(!i){ var b=el('span','tz-n'+(on?' on':''),String(n)); b.dataset.c=(n-1)%5; b.style.cssText='left:'+(q[0]+q[2])+'%;top:'+q[1]+'%'; pg.appendChild(b); } }); });
+          if(!i){ var b=el('span','tz-n'+(on?' on':''),String(n)); b.dataset.c=(n-1)%5; var q0=t.r[s][0]; b.style.cssText='left:'+(q0[0]+q0[2])+'%;top:'+q0[1]+'%'; pg.appendChild(b); } }); });
       img.onload=place; img.src='/'+t.img; if(img.complete) place(); }
     function go(s){ if(!D.here){ location.href='/'+slug+'/'+D.daf+'/#'+slug+D.daf+'-'+s; return; } close(); var t=document.getElementById(key+'-'+s); if(t){ t.scrollIntoView({behavior:'smooth',block:'start'}); history.replaceState(null,'','#'+t.id); } }
     /* swipe between amudim like turning a page: finger to the right → next amud (ע״ב), to the left → back (ע״א);
@@ -1719,6 +1719,19 @@ document.addEventListener('click',function(e){
   if(win){ e.preventDefault(); try{win.focus();}catch(x){} }
 });
 
+/* The marks of neighbouring lines overlap a little, and two see-through marks on top of each other look darker (reader
+   note, 2026-12-23). Each mark ends where the next one that shares its column begins, so the tint is even. */
+function tzFlat(t){ if(t.flat) return t.flat; var A=[], K=Object.keys(t.r), F={}, L=99;
+  K.forEach(function(s){ t.r[s].forEach(function(q){ A.push({s:s,x:q[0],y:q[1],z:q[0]+q[2],b:q[1]+q[3]}); }); });
+  A.forEach(function(q){ var x=q.x, z=q.z; A.forEach(function(p){ if(Math.abs(p.x-q.x)<1.6) x=Math.min(x,p.x); if(Math.abs(p.z-q.z)<1.6) z=Math.max(z,p.z); var g=Math.abs(p.y-q.y); if(g>.8) L=Math.min(L,g); }); q.X=x; q.Z=z; });
+  A.forEach(function(q){ q.x=q.X; q.z=q.Z; });
+  /* a sugya that starts or ends in the middle of a line: its neighbour's mark leaves that part of the line free */
+  A.slice().forEach(function(q){ A.some(function(p){ if(p.s===q.s||Math.abs(p.y-q.y)>.4||p.x<q.x-.3||p.z>q.z+.3||p.z-p.x>=q.z-q.x-1) return false;
+    var right=q.z-p.z<p.x-q.x; if(q.b-q.y>L*1.8) A.splice(A.indexOf(q)+1,0,{s:q.s,x:q.x,y:q.y+L,z:q.z,b:q.b}); q.b=Math.min(q.b,q.y+L); if(right) q.z=p.x; else q.x=p.z; return true; }); });
+  A.forEach(function(q){ var b=q.b; A.forEach(function(p){ if(p!==q&&p.y>q.y+.4&&p.y<b&&p.x<q.z-.3&&q.x<p.z-.3) b=p.y; }); q.e=b; });
+  K.forEach(function(s){ F[s]=A.filter(function(q){ return q.s===s; }).map(function(q){ return [q.x,q.y,+(q.z-q.x).toFixed(2),+(q.e-q.y).toFixed(2)]; }); });
+  return t.flat=F; }
+
 /* הגמרא לצד הביאור: on a computer a column beside the page — Gemara text, or צורת הדף; on a phone a bottom
    sheet with the Gemara text only (owner, 2026-12-23: the printed page does not fit there). It follows the reading:
    the segment of the step at the reading line is marked, and tapping a segment goes to its step. */
@@ -1784,7 +1797,7 @@ document.addEventListener('click',function(e){
       var bar=el('div','gp-am2'); Object.keys(TZ).sort().forEach(function(k){ var b=el('button','st-tog',HEB[k]); b.type='button'; b.setAttribute('aria-pressed',k===a); b.onclick=function(){ draw(k,sid); }; bar.appendChild(b); });
       var zb=el('button','st-tog gp-zb'); zb.type='button'; zb.onclick=function(){ put('gp-z',get('gp-z')==='0'?'1':'0'); fitz(false); }; bar.appendChild(zb);
       var pg=el('div','tz-pg'), im=el('img'); im.alt='צורת הדף, '+HEB[a]; im.width=t.w; im.height=t.h; im.src='/'+t.img; pg.style.aspectRatio=t.w+'/'+t.h; pg.appendChild(im);
-      Object.keys(t.r).forEach(function(s){ var n=secs.findIndex(function(z){ return z.id===pre+s; }); t.r[s].forEach(function(r,i){ var b=el('button','tz-r'); b.type='button'; b.dataset.s=s; b.dataset.c=(n+5)%5; b.tabIndex=i?-1:0; b.setAttribute('aria-label','עבור לסוגיה '+(n+1));
+      Object.keys(t.r).forEach(function(s){ var n=secs.findIndex(function(z){ return z.id===pre+s; }); tzFlat(t)[s].forEach(function(r,i){ var b=el('button','tz-r'); b.type='button'; b.dataset.s=s; b.dataset.c=(n+5)%5; b.tabIndex=i?-1:0; b.setAttribute('aria-label','עבור לסוגיה '+(n+1));
         b.style.cssText='left:'+r[0]+'%;top:'+r[1]+'%;width:'+r[2]+'%;height:'+r[3]+'%'; b.onclick=function(){ var z=secs[n]; if(z) z.scrollIntoView({behavior:'smooth',block:'start'}); }; pg.appendChild(b); }); });
       var vw=el('div','gp-vw'); vw.appendChild(pg); tz.append(bar,vw); if(t.src){ var c=el(t.url?'a':'span','gp-cr',t.src); if(t.url){ c.href=t.url; c.target='_blank'; c.rel='noopener'; } tz.appendChild(c); } }
     var f=null; tz.querySelectorAll('.tz-r').forEach(function(b){ var o=b.dataset.s===sid; b.classList.toggle('on',o); if(o&&!f) f=b; });
@@ -1800,7 +1813,21 @@ document.addEventListener('click',function(e){
     rs.forEach(function(q){ x0=Math.min(x0,q[0]); x1=Math.max(x1,q[0]+q[2]); y0=Math.min(y0,q[1]); });
     var k=z&&x1>x0?Math.max(1,Math.min(3.2,95/(x1-x0))):1, W=vw.clientWidth*k; pg.style.width=k*100+'%'; zb.textContent=z?'כל הדף':'הגדל לגמרא'; zb.setAttribute('aria-pressed','false');
     requestAnimationFrame(function(){ vw.scrollTo({left:rs.length?(x0+x1)/200*W-vw.clientWidth/2:0,top:rs.length?Math.max(0,y0/100*W*t.h/t.w-vw.clientHeight*.15):0,behavior:smooth?'smooth':'auto'}); }); }
-  function view(v){ if(!wide.matches||!TZ) v='g'; P.dataset.v=v; document.documentElement.dataset.gpv=v; [].forEach.call(tabs.children,function(b){ b.setAttribute('aria-pressed',b.dataset.v===v); }); if(wide.matches) put('gp-v',v);
+  /* the divider: drag it (or arrow keys) to share the screen between the two sides; each view keeps its own width, a
+     double click brings back the default. Kept as a share of the window, so another screen gets a sensible width too. */
+  function width(px){ var R=document.documentElement, k='gp-w-'+P.dataset.v, w=px==null?get(k)*innerWidth:px;
+    if(!wide.matches||!w){ R.style.removeProperty('--gpw'); return; }
+    w=Math.round(Math.max(320,Math.min(innerWidth-520,w))); R.style.setProperty('--gpw',w+'px'); if(px!=null) put(k,(w/innerWidth).toFixed(4)); }
+  function refit(){ if(P.dataset.v==='z'&&tz.dataset.am) fitz(false); }
+  function split(){ var g=el('div','gp-sp'), on=false, q=0; g.tabIndex=0; g.title='גררו לשינוי הרוחב · לחיצה כפולה לברירת המחדל';
+    g.setAttribute('role','separator'); g.setAttribute('aria-orientation','vertical'); g.setAttribute('aria-label','רוחב הגמרא וההסבר');
+    g.onpointerdown=function(e){ if(e.button) return; on=true; g.setPointerCapture(e.pointerId); document.documentElement.classList.add('gp-sizing'); e.preventDefault(); };
+    g.onpointermove=function(e){ if(!on) return; var x=e.clientX; if(!q) q=requestAnimationFrame(function(){ q=0; width(x); refit(); }); };
+    g.onpointerup=g.onpointercancel=function(){ if(on){ on=false; document.documentElement.classList.remove('gp-sizing'); } };
+    g.ondblclick=function(){ try{ localStorage.removeItem('gp-w-'+P.dataset.v); }catch(e){} width(); refit(); };
+    g.onkeydown=function(e){ var d=e.key==='ArrowRight'?32:e.key==='ArrowLeft'?-32:0; if(d){ e.preventDefault(); width(P.offsetWidth+d); refit(); } };
+    P.appendChild(g); }
+  function view(v){ if(!wide.matches||!TZ) v='g'; P.dataset.v=v; document.documentElement.dataset.gpv=v; width(); [].forEach.call(tabs.children,function(b){ b.setAttribute('aria-pressed',b.dataset.v===v); }); if(wide.matches) put('gp-v',v);
     var c=cur; cur=null; if(c!=null) mark(c); else track(); }
 
   var HS=['peek','half','full'];
@@ -1814,12 +1841,13 @@ document.addEventListener('click',function(e){
     g.addEventListener('click',function(e){ if(!e.detail&&g.classList.contains('gp-grip')) height(HS[(HS.indexOf(P.dataset.h)+1)%3]); }); }
 
   var btn=el('button','btn gp-btn','📖 גמרא'); btn.type='button'; btn.title='הגמרא לצד הביאור'; btn.setAttribute('aria-pressed','false');
-  function open(){ if(!P) build(); P.hidden=false; document.documentElement.classList.add('gp-open'); btn.setAttribute('aria-pressed','true'); put('gp-on','1');
+  function open(){ if(!P){ build(); split(); } P.hidden=false; document.documentElement.classList.add('gp-open'); btn.setAttribute('aria-pressed','true'); put('gp-on','1');
     P.dataset.h=HS.indexOf(get('gp-h'))>=0?get('gp-h'):'half'; document.documentElement.dataset.gph=P.dataset.h; cur=null; view(get('gp-v')||'g'); }
   function close(user){ if(!P) return; P.hidden=true; document.documentElement.classList.remove('gp-open'); btn.setAttribute('aria-pressed','false'); if(user){ put('gp-on','0'); btn.focus({preventScroll:true}); } }
   btn.onclick=function(){ P&&!P.hidden?close(true):open(); };
   var ct=art.querySelector('.controls'); if(ct) ct.insertBefore(btn,ct.children[1]||null);
   wide.addEventListener('change',function(){ if(P&&!P.hidden) view(get('gp-v')||'g'); });
+  addEventListener('resize',function(){ if(P&&!P.hidden&&wide.matches) width(); });
   addEventListener('keydown',function(e){ if(e.key==='Escape'&&P&&!P.hidden&&P.contains(document.activeElement)) close(true); });
   if(get('gp-on')==='1') open();
 })();
