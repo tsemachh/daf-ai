@@ -1882,9 +1882,21 @@ function tzFlat(t){ if(t.flat) return t.flat; var A=[], K=Object.keys(t.r), F={}
   b.type='button'; b.className='dn-fab'; b.textContent='☰'; b.title='ניווט ותצוגה'; b.setAttribute('aria-label','ניווט ותצוגה'); b.setAttribute('aria-expanded','false');
   box.className='dn-sheet'; box.hidden=true; box.appendChild(bar); document.body.append(b,box);
   function open(){ var h=ctr.offsetHeight+parseFloat(getComputedStyle(ctr).marginTop); hole.style.height=h+'px'; ctr.before(hole); box.append(ctr);
-    var g=window.dafCtl&&window.dafCtl(); if(g) box.prepend(hd('חלונית הגמרא'),g,hd('הדף')); box.hidden=false; box.scrollTop=0; b.setAttribute('aria-expanded','true'); }
+    var g=window.dafCtl&&window.dafCtl(); if(g) box.prepend(hd('חלונית הגמרא'),g,hd('הדף')); go(); box.hidden=false; box.scrollTop=0; b.setAttribute('aria-expanded','true'); }
   function hd(t){ var e=document.createElement('div'); e.className='dn-sh'; e.textContent=t; return e; }
-  function close(focus){ if(box.hidden) return; box.querySelectorAll('.dn-sh,.gp-ctl').forEach(function(e){ e.remove(); }); hole.replaceWith(ctr); box.hidden=true; b.setAttribute('aria-expanded','false'); if(focus) b.focus({preventScroll:true}); }
+  /* owner, 2026-12-24: the questions, the daf's deck and a list of the sugyot to jump to, also from the sheet */
+  function jump(n){ close(false); var y=n.getBoundingClientRect().top+scrollY-((window.dafTop?window.dafTop():0)+8); scrollTo({top:Math.max(0,y),behavior:'smooth'}); }
+  function go(){ var q=art.querySelector('.q-page'), sl=art.querySelector('.sl-page'), row=document.createElement('div'); row.className='dn-go';
+    if(q){ var a=document.createElement('button'); a.type='button'; a.className='btn'; a.textContent=q.textContent; a.onclick=function(){ var t=document.getElementById(q.getAttribute('href').slice(1)); if(t) jump(t); }; row.appendChild(a); }
+    if(sl){ var c=document.createElement('button'); c.type='button'; c.className='btn'; c.textContent=sl.textContent; c.onclick=function(){ close(false); sl.click(); }; row.appendChild(c); }
+    if(row.firstChild) box.append(hd('בדף'),row);
+    var S=[].filter.call(art.querySelectorAll('section.sugya'),function(x){ return !/-(quiz|more)$/.test(x.id)&&x.querySelector('h3'); });
+    if(S.length<2) return; var ol=document.createElement('ol'); ol.className='dn-sg';
+    S.forEach(function(x,i){ var li=document.createElement('li'), b=document.createElement('button'); b.type='button'; b.dataset.c=i%5;
+      var n=document.createElement('i'); n.textContent=i+1; var t=document.createElement('span'); t.textContent=x.querySelector('h3').textContent.trim();
+      b.append(n,t); b.onclick=function(){ jump(x); }; li.appendChild(b); ol.appendChild(li); });
+    box.append(hd('מעבר לסוגיה'),ol); }
+  function close(focus){ if(box.hidden) return; box.querySelectorAll('.dn-sh,.gp-ctl,.dn-go,.dn-sg').forEach(function(e){ e.remove(); }); hole.replaceWith(ctr); box.hidden=true; b.setAttribute('aria-expanded','false'); if(focus) b.focus({preventScroll:true}); }
   b.onclick=function(){ box.hidden?open():close(true); };
   /* the text being read stays in place when a switch changes the layout above it */
   function keep(){ var y=(window.dafTop?window.dafTop():0)+8, L=art.querySelectorAll('section.sugya h3,ol.steps>li'), m=null, t;
