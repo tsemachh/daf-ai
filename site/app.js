@@ -1794,7 +1794,7 @@ function tzFlat(t){ if(t.flat) return t.flat; var A=[], K=Object.keys(t.r), F={}
     if(w){ P.h.insertBefore(tabs,P.h.lastChild); P.h.insertBefore(P.fl,P.h.lastChild); if(br) tz.prepend(br); } else { ctl.append(tabs); if(br) ctl.append(br); ctl.append(P.fl); }
     if(cr) (w?tz:vw).appendChild(cr); }   /* phone: the credit comes at the end of the page itself */
   function place(){ barAt(); var R=document.documentElement, t=atTop(); R.classList.toggle('gp-top',t); if(!P) return; var f=P.fl, w=wide.matches;
-    f.textContent=w?'⇄':t?'⇅ העבר למטה':'⇅ העבר למעלה'; f.title=w?'החלפת צדדים: הגמרא מימין או משמאל':'הגמרא למעלה או למטה'; f.setAttribute('aria-label',f.title); }
+    f.textContent=w?'⇄':'⇅'; f.title=w?'החלפת צדדים: הגמרא מימין או משמאל':t?'העבר את הגמרא למטה':'העבר את הגמרא למעלה'; f.setAttribute('aria-label',f.title); }
   function flip(){ hold4(function(){ put('gp-tb',atTop()?'b':'t'); place(); }); refit(); }
   function mark(i,scroll){ if(cur===i) return; cur=i; var q=list[i];
     body.querySelectorAll('.on').forEach(function(n){ n.classList.remove('on'); }); if(!q) return; q.el.classList.add('on');
@@ -1825,7 +1825,7 @@ function tzFlat(t){ if(t.flat) return t.flat; var A=[], K=Object.keys(t.r), F={}
      Rashi and Tosafot that is a strong zoom, where it runs across the page a lighter one. An amud opened by hand that
      the sugya is not on shows its first sugya. */
   function fitz(smooth){ var a=tz.dataset.am, t=TZ[a], vw=tz.querySelector('.gp-vw'), pg=vw&&vw.firstChild, zb=P.am2&&P.am2.querySelector('.gp-zb'); if(!pg) return;
-    var on=pg.querySelector('.tz-r.on')||pg.querySelector('.tz-r'), rs=on?t.r[on.dataset.s]:[], x0=100,x1=0,y0=100,z=get('gp-z')!=='0';
+    var on=pg.querySelector('.tz-r.on')||pg.querySelector('.tz-r'), rs=on?t.r[on.dataset.s]:[], x0=100,x1=0,y0=100,z=!wide.matches||get('gp-z')!=='0';   /* phone: always zoomed, there is no zoom button (owner, 2026-12-24) */
     /* a few full-width lines at the foot of a narrow column do not undo the zoom: they can be dragged into view */
     var ws=rs.map(function(q){ return q[2]; }).sort(function(a,b){ return a-b; }), nar=ws.length?Math.min(ws[ws.length>>1],34)*1.15:0, all=0, wd=0;
     rs.forEach(function(q){ all+=q[3]; if(q[2]>nar) wd+=q[3]; }); if(wd<all*.34) rs=rs.filter(function(q){ return q[2]<=nar; });
@@ -1884,7 +1884,8 @@ function tzFlat(t){ if(t.flat) return t.flat; var A=[], K=Object.keys(t.r), F={}
   b.type='button'; b.className='dn-fab'; b.textContent='☰'; b.title='ניווט ותצוגה'; b.setAttribute('aria-label','ניווט ותצוגה'); b.setAttribute('aria-expanded','false');
   box.className='dn-sheet'; box.hidden=true; box.appendChild(bar); document.body.append(b,box);
   function open(){ var h=ctr.offsetHeight+parseFloat(getComputedStyle(ctr).marginTop); hole.style.height=h+'px'; ctr.before(hole); box.append(ctr);
-    var g=window.dafCtl&&window.dafCtl(); if(g) box.prepend(hd('חלונית הגמרא'),g,hd('הדף')); go(); box.hidden=false; box.scrollTop=0; b.setAttribute('aria-expanded','true'); }
+    var g=window.dafCtl&&window.dafCtl(); if(g) box.prepend(hd('חלונית הגמרא'),g,hd('הדף')); go(); box.hidden=false; box.scrollTop=0;
+    var sg=box.querySelector('.dn-sg'), on=sg&&sg.querySelector('[aria-current]'); if(on) sg.scrollTop=on.offsetTop-sg.clientHeight/2+on.offsetHeight/2;   /* a long list opens at the sugya being read */ b.setAttribute('aria-expanded','true'); }
   function hd(t){ var e=document.createElement('div'); e.className='dn-sh'; e.textContent=t; return e; }
   /* owner, 2026-12-24: the questions, the daf's deck and a list of the sugyot to jump to, also from the sheet */
   function jump(n){ close(false); var y=n.getBoundingClientRect().top+scrollY-((window.dafTop?window.dafTop():0)+8); scrollTo({top:Math.max(0,y),behavior:'smooth'}); }
@@ -1893,10 +1894,10 @@ function tzFlat(t){ if(t.flat) return t.flat; var A=[], K=Object.keys(t.r), F={}
     if(sl){ var c=document.createElement('button'); c.type='button'; c.className='btn'; c.textContent=sl.textContent; c.onclick=function(){ close(false); sl.click(); }; row.appendChild(c); }
     if(row.firstChild) box.append(hd('בדף'),row);
     var S=[].filter.call(art.querySelectorAll('section.sugya'),function(x){ return !/-(quiz|more)$/.test(x.id)&&x.querySelector('h3'); });
-    if(S.length<2) return; var ol=document.createElement('ol'); ol.className='dn-sg';
+    if(S.length<2) return; var ol=document.createElement('ol'); ol.className='dn-sg'; var cs=null, y0=(window.dafTop?window.dafTop():0)+120; S.forEach(function(x){ if(x.getBoundingClientRect().top<=y0) cs=x; });
     S.forEach(function(x,i){ var li=document.createElement('li'), b=document.createElement('button'); b.type='button'; b.dataset.c=i%5;
       var n=document.createElement('i'); n.textContent=i+1; var t=document.createElement('span'); var m=art.querySelector('nav.map a[href="#'+x.id+'"]'); m=(m||x.querySelector('h3')).cloneNode(true); m.querySelectorAll('.amud,.score').forEach(function(z){ z.remove(); }); [].forEach.call(m.querySelectorAll('*'),function(z){ if(/^\s*(\d+\/\d+|[✓✔]+)?\s*$/.test(z.textContent)) z.remove(); }); t.textContent=m.textContent.trim();
-      b.append(n,t); b.onclick=function(){ jump(x); }; li.appendChild(b); ol.appendChild(li); });
+      b.append(n,t); if(x===cs) b.setAttribute('aria-current','true'); b.onclick=function(){ jump(x); }; li.appendChild(b); ol.appendChild(li); });
     box.append(hd('מעבר לסוגיה'),ol); }
   function close(focus){ if(box.hidden) return; box.querySelectorAll('.dn-sh,.gp-ctl,.dn-go,.dn-sg').forEach(function(e){ e.remove(); }); hole.replaceWith(ctr); box.hidden=true; b.setAttribute('aria-expanded','false'); if(focus) b.focus({preventScroll:true}); }
   b.onclick=function(){ box.hidden?open():close(true); };
