@@ -1118,5 +1118,33 @@
     ]
    }
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "s1": [
+    "sl-pesachim-31-01-9de3c3.webp",
+    "sl-pesachim-31-02-a0eece.webp",
+    "sl-pesachim-31-03-a88b6d.webp"
+   ],
+   "s2": [
+    "sl-pesachim-31-04-55aa5a.webp",
+    "sl-pesachim-31-05-868fbc.webp",
+    "sl-pesachim-31-06-a881ad.webp"
+   ],
+   "s3": [
+    "sl-pesachim-31-07-49ca40.webp"
+   ],
+   "s4": [
+    "sl-pesachim-31-08-d77afb.webp",
+    "sl-pesachim-31-09-34694c.webp",
+    "sl-pesachim-31-10-9fd460.webp"
+   ],
+   "end": [
+    "sl-pesachim-31-11-9ec4cc.webp"
+   ]
+  }
  }
 }
