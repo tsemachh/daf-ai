@@ -1,3 +1,2 @@
 # sugyot to move across the daf break (owner, 2026-11-14) — tools/move_sugya.py <slug> <daf> --to next|prev; top first, by Daf Yomi date
-sukkah/29 s9 --to next   # Sukkah.29b.5-30a.7 — 15% on the earlier daf
 beitzah/35 s5 --to next   # Beitzah.35b.13-36a.7 — 36% on the earlier daf

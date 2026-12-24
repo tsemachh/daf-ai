@@ -124,3 +124,5 @@ berachot/59b
 berachot/60a
 sukkah/23b
 sukkah/24a
+sukkah/30a
+sukkah/29b
