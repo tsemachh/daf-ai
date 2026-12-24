@@ -1865,24 +1865,25 @@ function tzFlat(t){ if(t.flat) return t.flat; var A=[], K=Object.keys(t.r), F={}
   if(get('gp-on')==='1') open();
 })();
 
-/* ⚙ in the sticky bar (owner's request, 2026-12-23): the controls row and the settings panel of the page top, reachable
-   from any sugya. The real nodes move into the sheet while it is open, so there is one set of buttons and one state. */
+/* ☰ on the page edge, always in sight (owner's request, 2026-12-24; it replaces the sticky bar on daf pages, which hid the
+   state map): opens a sheet with the row between dapim, the controls row and the settings of the page top. The real nodes
+   move into the sheet, so there is one set of buttons and one state. */
 (function(){
   var art=document.querySelector('article.daf'), bar=art&&art.querySelector('.dnav'), ctr=art&&art.querySelector('.controls'), pn=art&&art.querySelector('.prefs'), pick=bar&&bar.querySelector('.dn-pick');
   if(!pick||!ctr||!pn) return;
   var b=document.createElement('button'), box=document.createElement('div'), hole=document.createElement('div'), was=true;
-  b.type='button'; b.className='dn-set'; b.textContent='⚙'; b.title='הגדרות ותצוגה'; b.setAttribute('aria-label','הגדרות ותצוגה'); b.setAttribute('aria-expanded','false');
-  box.className='dn-sheet'; box.hidden=true; pick.after(b); bar.appendChild(box);
+  b.type='button'; b.className='dn-fab'; b.textContent='☰'; b.title='ניווט והגדרות'; b.setAttribute('aria-label','ניווט והגדרות'); b.setAttribute('aria-expanded','false');
+  box.className='dn-sheet'; box.hidden=true; box.appendChild(bar); document.body.append(b,box);
   function open(){ var h=ctr.offsetHeight+parseFloat(getComputedStyle(ctr).marginTop)+(pn.hidden?0:pn.offsetHeight+10); hole.style.height=h+'px'; ctr.before(hole);
-    was=pn.hidden; pn.hidden=false; box.append(ctr,pn); box.hidden=false; box.scrollTop=0; b.setAttribute('aria-expanded','true'); bar.classList.add('dn-set-on'); }
-  function close(focus){ if(box.hidden) return; hole.replaceWith(ctr); ctr.after(pn); pn.hidden=was; box.hidden=true; b.setAttribute('aria-expanded','false'); bar.classList.remove('dn-set-on'); if(focus) b.focus({preventScroll:true}); }
+    was=pn.hidden; pn.hidden=false; box.append(ctr,pn); box.hidden=false; box.scrollTop=0; b.setAttribute('aria-expanded','true'); }
+  function close(focus){ if(box.hidden) return; hole.replaceWith(ctr); ctr.after(pn); pn.hidden=was; box.hidden=true; b.setAttribute('aria-expanded','false'); if(focus) b.focus({preventScroll:true}); }
   b.onclick=function(){ box.hidden?open():close(true); };
   /* the text being read stays in place when a switch changes the layout above it */
-  function keep(){ var y=bar.getBoundingClientRect().bottom+8, L=art.querySelectorAll('section.sugya h3,ol.steps>li'), m=null, t;
+  function keep(){ var y=(window.dafTop?window.dafTop():0)+8, L=art.querySelectorAll('section.sugya h3,ol.steps>li'), m=null, t;
     for(var i=0;i<L.length;i++){ var r=L[i].getBoundingClientRect(); if(r.height&&r.bottom>y){ m=L[i]; t=r.top; break; } }
     if(!m||scrollY<200) return; var n=0; (function fix(){ var d=m.getBoundingClientRect().top-t; if(Math.abs(d)>2) scrollBy({top:d,behavior:'instant'}); if(++n<6) requestAnimationFrame(fix); })(); }
-  box.addEventListener('click',function(e){ if(e.target.closest('.gp-btn')) setTimeout(function(){ close(false); },0); else if(e.target.closest('button,input')) keep(); },true);
-  document.addEventListener('pointerdown',function(e){ if(!box.hidden&&!bar.contains(e.target)) close(false); });
+  box.addEventListener('click',function(e){ if(e.target.closest('.gp-btn,.dn-pick')) setTimeout(function(){ close(false); },0); else if(e.target.closest('button,input')) keep(); },true);
+  document.addEventListener('pointerdown',function(e){ if(!box.hidden&&!box.contains(e.target)&&e.target!==b) close(false); });
   addEventListener('keydown',function(e){ if(e.key==='Escape'&&!box.hidden){ e.stopPropagation(); close(true); } },true);
   addEventListener('beforeprint',function(){ close(false); });
 })();
