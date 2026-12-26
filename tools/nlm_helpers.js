@@ -8,7 +8,9 @@ window.norm = s => (s || '').replace(/[‎‏‪-‮]/g, '').trim().replace(/^[a
 window.btn = (root, re) => [...root.querySelectorAll('button,[role=button]')].find(b => re.test(norm(b.innerText || b.getAttribute('aria-label'))));
 window.rowLabel = c => { let e = c; for (let i = 0; i < 8 && e; i++) { e = e.parentElement; const t = (e.innerText || '').trim(); if (t && t.length < 120) return t.split('\n').filter(Boolean).pop(); } return '' };
 window.pickDlg = async function (want) {
-  const ov = document.querySelector('.cdk-overlay-container'); const cbs = [...ov.querySelectorAll('input[type=checkbox]')];
+  const ov = document.querySelector('.cdk-overlay-container'); let cbs = [...ov.querySelectorAll('input[type=checkbox]')];
+  const all = cbs.find(c => /בחירת כל/.test(rowLabel(c)));   // clear all in one click first (26/12: unticking ~290 one by one took minutes)
+  if (all) { if (!all.checked) { all.click(); await sleep(300); } all.click(); await sleep(500); cbs = [...ov.querySelectorAll('input[type=checkbox]')]; }
   for (const c of cbs) { const l = rowLabel(c); if (/בחירת כל/.test(l)) continue; const w = want.some(x => l.startsWith(x));
     if (c.checked !== w) { c.click(); await sleep(40); } }
   return cbs.filter(c => c.checked).map(rowLabel);
