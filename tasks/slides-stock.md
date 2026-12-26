@@ -3,8 +3,8 @@ Two stages (Tsemach, 25/12): SEND = make as many decks as NotebookLM allows unti
 Keep this file current every run: move rows between the sections, oldest first.
 
 ## Sources in, no deck sent yet
-- Pesachim 96–121 — notebook "פסחים ב׳" (9ff4d0f4-752a-4476-bba7-7d6d0a919003, 129/300; send queue in tasks/nlm_queue.json, fetch it raw from GitHub)
-- Yoma 2+ — no sources yet (room for ~57 dafim in "פסחים ב׳")
+- Pesachim 111–121 and Yoma 2–56 — notebook "פסחים ב׳" (9ff4d0f4-752a-4476-bba7-7d6d0a919003, 294/300 — full); send queue in tasks/nlm_queue.json (fetch raw from GitHub; drop entries once sent)
+- Yoma 57+ — no sources yet: needs a new notebook
 
 ## Sent — waiting / ready in Studio (not published)
 Notebook "ברכות ב׳" (8859f9af-6503-4494-a295-1c581d153902). Studio titles are invented by NotebookLM — match by daf.
@@ -14,6 +14,7 @@ Notebook "ברכות ב׳" (8859f9af-6503-4494-a295-1c581d153902). Studio titles
 Notebook "פסחים ב׳" (9ff4d0f4…):
 - Pesachim 79–89 — sent 26/12 ~18:40 (direct)
 - Pesachim 90–95 — scheduled (יצירה בהמשך) 26/12
+- Pesachim 96–110 — sent 26/12 ~19:20–19:40 (direct)
 Tip: the PDF item in the ⋮ menu was at y=154 on 25/12 (y=190 saved a .pptx) — always use the rect openMenu returns.
 
 ## Published (latest)
