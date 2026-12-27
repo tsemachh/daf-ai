@@ -10,18 +10,18 @@
 <path d="M298,44 L298,80" style="fill:none;stroke:var(--ok);stroke-width:2.6"/>
 <rect x="294" y="42" width="8" height="7" style="fill:var(--ok);stroke:none"/>
 <rect x="294" y="75" width="8" height="7" style="fill:var(--ok);stroke:none"/>
-<text x="276" y="20" direction="rtl" style="text-anchor:middle;font-weight:700" data-seg="6a.5">רב: כמפולש</text>
-<text x="272" y="226" direction="rtl" class="ok" style="text-anchor:middle;" data-seg="6a.5">צורת הפתח בעקמומית</text>
-<text x="272" y="243" direction="rtl" style="text-anchor:middle;font-size:.72rem" data-seg="6a.5">ולחי בכל פתח</text>
+<text x="276" y="20" direction="rtl" style="text-anchor:middle;font-weight:700" data-seg="8a.14">רב: כמפולש</text>
+<text x="272" y="226" direction="rtl" class="ok" style="text-anchor:middle;" data-seg="8a.14">צורת הפתח בעקמומית</text>
+<text x="272" y="243" direction="rtl" style="text-anchor:middle;font-size:.72rem" data-seg="8a.14">ולחי בכל פתח</text>
 <path d="M34,42 H158 V178 H118 V82 H34 Z" style="fill:var(--accent-soft);stroke:none"/>
 <path d="M34,30 H170 V178 H158 V42 H34 Z" style="fill:#cdb98f;stroke:#5b4d33;stroke-width:1.2"/>
 <path d="M34,82 H118 V178 H106 V94 H34 Z" style="fill:#cdb98f;stroke:#5b4d33;stroke-width:1.2"/>
 <rect x="10" y="30" width="22" height="64" style="fill:var(--muted);fill-opacity:.22;stroke:none"/>
 <rect x="35" y="42" width="9" height="7" style="fill:var(--ink);stroke:none"/>
 <rect x="118" y="168" width="7" height="9" style="fill:var(--ink);stroke:none"/>
-<text x="96" y="20" direction="rtl" style="text-anchor:middle;font-weight:700" data-seg="6a.5">שמואל: כסתום</text>
-<text x="92" y="226" direction="rtl" class="ok" style="text-anchor:middle;" data-seg="6a.5">די בלחי בכל פתח</text>
-<text x="92" y="243" direction="rtl" style="text-anchor:middle;font-size:.72rem" data-seg="6a.5">ובעקמומית אין צריך כלום</text>
+<text x="96" y="20" direction="rtl" style="text-anchor:middle;font-weight:700" data-seg="8a.14">שמואל: כסתום</text>
+<text x="92" y="226" direction="rtl" class="ok" style="text-anchor:middle;" data-seg="8a.14">די בלחי בכל פתח</text>
+<text x="92" y="243" direction="rtl" style="text-anchor:middle;font-size:.72rem" data-seg="8a.14">ובעקמומית אין צריך כלום</text>
 <rect x="0" y="180" width="360" height="26" style="fill:var(--muted);fill-opacity:.22;stroke:none"/>
-<text x="180" y="198" direction="rtl" style="text-anchor:middle;" data-seg="6a.5">רשות הרבים</text>
+<text x="180" y="198" direction="rtl" style="text-anchor:middle;" data-seg="8a.14">רשות הרבים</text>
 </svg>

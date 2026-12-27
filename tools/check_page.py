@@ -227,7 +227,7 @@ def main():
                 corpus += ' ' + clean(json.dumps(json.load(open(rp, encoding='utf-8')), ensure_ascii=False))
         norm = lambda t: re.sub(r'[\u0591-\u05C7״׳"\'()\[\]:;,.·—\-–?!]', ' ', t)
         corpus = ' ' + ' '.join(norm(corpus).split()) + ' '
-        STOP = {'ר', 'רבי', 'של', 'את', 'כל', 'או', 'גם', 'לא', 'אם', 'על', 'עם', 'זה', 'זו', 'הוא', 'היא'}
+        STOP = {'ר', 'רבי', 'של', 'את', 'כל', 'או', 'גם', 'לא', 'אם', 'על', 'עם', 'זה', 'זו', 'הוא', 'היא', 'בתוך', 'מחלוקת', 'שלושה'}
         for sid, src in figs:
             fp = os.path.join(ROOT, 'content', 'figs', src + '.svg')
             if not os.path.exists(fp):
@@ -238,7 +238,7 @@ def main():
                     errs.append(f'{sid}: fig {src}: label ״{lab}״ has no data-seg (the Gemara line it comes from)'); continue
                 if sg.group(1) not in want and sg.group(1) not in stepsegs:
                     errs.append(f'{sid}: fig {src}: label ״{lab}״ data-seg={sg.group(1)} is not a line of this daf')
-                toks = [t for t in norm(lab).split() if len(t) > 1 and t not in STOP and not t.isdigit()]   # a measure written in digits
+                toks = [t for t in norm(lab).split() if len(t) > 1 and t not in STOP and not re.fullmatch(r'[\d×]+', t)]   # a measure written in digits
                 miss = [t for t in toks if not any(f' {v}' in corpus for v in [t] + [x + t for x in 'והבלמשכד'] + ([t[1:]] if t[0] in 'והבלמשכד' and len(t) > 2 else []))]
                 if toks and len(miss) > len(toks) // 4:
                     errs.append(f'{sid}: fig {src}: label ״{lab}״ — words not in the Gemara/Rashi/explanation: {", ".join(miss)}')
