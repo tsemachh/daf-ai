@@ -79,6 +79,8 @@ def apply(page, review):
     for p in r.get('patches', []):
         if p.get('severity') == 'DOUBTFUL':
             skipped.append(p['where']); continue
+        if isinstance(p.get('new'), str) and re.match(r'\s*(replace|change|add|delete|remove|insert)\b', p['new'], re.I):   # an instruction, not the final text (Shabbat 14, 2026-12-27)
+            demoted.append(p['where']); continue
         why = (p.get('why') or '').strip()
         if why.lower().startswith('not in source'):
             unsourced += 1
