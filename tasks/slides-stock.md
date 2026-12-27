@@ -4,8 +4,8 @@ Deck PDFs live in ~/Downloads/Talmud-and-Torah/<Masechet>/NNN <name>.pdf (see ru
 Keep this file current every run: move rows between the sections, oldest first.
 
 ## Sources in, no deck sent yet
-- Yoma 46–56 — notebook "פסחים ב׳" (9ff4d0f4-752a-4476-bba7-7d6d0a919003, 294/300 — full); send queue in tasks/nlm_queue.json (fetch raw from GitHub; drop entries once sent)
-- Yoma 57+ — no sources yet: needs a new notebook
+- Yoma 62–88 — notebook "סוגיות במסכת יומא" https://notebook.google.com/notebook/507f9375-aa47-4a34-ac60-3ca9b88417c9 (95/300; sources for Yoma 57–88, 88 has only 88a); send queue in tasks/nlm_queue.json (fetch via api.github.com contents with Accept: application/vnd.github.raw — raw.githubusercontent.com served a stale copy right after a push; drop entries once sent)
+- Yoma is then fully in; next masechet after Yoma: none queued yet
 
 ## Sent — waiting / ready in Studio (not published)
 Studio titles are invented by NotebookLM — match by daf.
@@ -16,6 +16,10 @@ Notebook "פסחים ב׳" (9ff4d0f4…):
 - Pesachim 111–121 — made (27/12 morning)
 - Yoma 2–14 — made (27/12 ~07:00)
 - Yoma 15–31 — sent 27/12 11:50–12:30; the last ~6 scheduled (יצירה בהמשך, after 6–8pm) — check studio(), do not re-create
+- Yoma 32–45 — sent 27/12 ~16:00 (direct)
+- Yoma 46–54 — sent 27/12 ~22:50 (direct); Yoma 55–56 scheduled (יצירה בהמשך)
+Notebook "סוגיות במסכת יומא" (507f9375…):
+- Yoma 57 — sent 27/12 ~23:05 (direct); Yoma 58–61 scheduled (יצירה בהמשך) — check studio(), do not re-create
 Tip: the PDF item in the ⋮ menu was at y=154 on 25/12 (y=190 saved a .pptx) — always use the rect openMenu returns.
 
 ## Published (latest)
