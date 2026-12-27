@@ -33,6 +33,7 @@ for s in d['sections']:
     out.append(f"\n## {s['id']} ({s.get('ref')})")
     for i, st in enumerate(s.get('steps', [])):
         out.append(f"{s['id']}.steps[{i}] [{st.get('seg')}] {st.get('tag','')} «{clean(st.get('short',''))}» {clean(st.get('body',''))}")
+        walk({k: v for k, v in st.items() if k not in ('tag', 'short', 'body')}, f"{s['id']}.steps[{i}]")
     walk({k: v for k, v in s.items() if k not in ('steps', 'next', 'prev')}, s['id'])
 out.append('\n## quiz')
 for i, q in enumerate(d.get('quiz', [])):

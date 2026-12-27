@@ -238,7 +238,7 @@ def main():
                     errs.append(f'{sid}: fig {src}: label ״{lab}״ has no data-seg (the Gemara line it comes from)'); continue
                 if sg.group(1) not in want and sg.group(1) not in stepsegs:
                     errs.append(f'{sid}: fig {src}: label ״{lab}״ data-seg={sg.group(1)} is not a line of this daf')
-                toks = [t for t in norm(lab).split() if len(t) > 1 and t not in STOP]
+                toks = [t for t in norm(lab).split() if len(t) > 1 and t not in STOP and not t.isdigit()]   # a measure written in digits
                 miss = [t for t in toks if not any(f' {v}' in corpus for v in [t] + [x + t for x in 'והבלמשכד'] + ([t[1:]] if t[0] in 'והבלמשכד' and len(t) > 2 else []))]
                 if toks and len(miss) > len(toks) // 4:
                     errs.append(f'{sid}: fig {src}: label ״{lab}״ — words not in the Gemara/Rashi/explanation: {", ".join(miss)}')
@@ -263,6 +263,8 @@ def main():
         warn.append(f'quotes {share}% > 30%: explain more, quote less')
     if cand:
         print('GLOSSARY CANDIDATES (add only if a real name/term):', ', '.join(cand))
+    for m in re.finditer(r'[\u05d0-\u05ea][^\u05d0-\u05ea"]{0,6}(?<![A-Za-z])[SRG](?![A-Za-z])', ' '.join(x for s in secs for st in s.get('steps', []) for x in [st.get('body', ''), st.get('short', '')])):
+        errs.append(f'internal source code in the text: {m.group(0)!r} (write רש״י / שטיינזלץ)')
     for w in warn:
         print('WARN', w)
     for e in errs:
