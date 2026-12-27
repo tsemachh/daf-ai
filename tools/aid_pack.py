@@ -8,7 +8,7 @@ The page (every text field with its patch path, without srctext and markup) foll
 """
 import argparse, json, os, re
 
-ap = argparse.ArgumentParser(); ap.add_argument('slug'); ap.add_argument('daf'); ap.add_argument('--cache', required=True)
+ap = argparse.ArgumentParser(); ap.add_argument('slug'); ap.add_argument('daf'); ap.add_argument('--cache', required=True); ap.add_argument('--only', help='only this aid, e.g. sinai (when it arrives after a first check)')
 a = ap.parse_args(); d = json.load(open(f'data/{a.slug}/{a.daf}.json')); base = f'{a.cache}/{a.slug}/{a.daf}'
 SKIP = {'srctext', 'seg', 'p', 'type', 'hideable', 'id', 'ref', 'amud', 'src', 'view', 'at', 'cls', 'nokey', 'color', 'key'}
 clean = lambda s: re.sub(r'\s+', ' ', re.sub(r'<br>', ' / ', s).replace('<b>', '').replace('</b>', '')).strip()
@@ -41,6 +41,6 @@ for i, q in enumerate(d.get('quiz', [])):
 n = 0
 for f, t in (('dafyomi_co_il_points.txt', 'KOLLEL IYUN HADAF — POINT BY POINT'), ('dafyomi_co_il_tables.txt', 'KOLLEL IYUN HADAF — TABLES'),
              ('sinai.txt', 'SINAI — RAV URI BRILLIANT'), ('dafspoiler.txt', 'DAF SPOILER')):
-    if os.path.exists(f'{base}/{f}'):
+    if (not a.only or f.startswith(a.only)) and os.path.exists(f'{base}/{f}'):
         n += 1; out += ['', f'# {t}', re.sub(r'\n\s*\n+', '\n', open(f'{base}/{f}', encoding='utf8').read())]
 open(f'{base}/aidcheck.md', 'w').write('\n'.join(out)); print(a.slug, a.daf, 'aids', n, 'chars', len('\n'.join(out)))

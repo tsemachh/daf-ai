@@ -28,3 +28,7 @@ Write `/home/claude/daf-ai-sources/<slug>/<daf>/review.aids.json`:
 - When a step changes, change the `short`, `flow`, tables, statemap and quiz that repeat the same mistake, as their own patches.
 - An `ERROR` also gets `"slide": true` when the mistake is one a slide of that sugya would repeat.
 Edit nothing else. Never touch git.
+
+**Second pass (a source that arrived later).** When told so, aidcheck.md holds the page as corrected and only the new aid (Rav Uri
+Brilliant's lesson summaries: Hebrew, short, sometimes a later posek or his own remark — that is not page material). Same rules; write
+`review.sinai.json` instead of `review.aids.json`.

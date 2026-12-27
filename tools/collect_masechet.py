@@ -7,6 +7,9 @@ sinai.txt (Rav Uri Brilliant's booklet, split per daf; its page images are kept 
 All of it is a cross-check: paraphrase, never copy.
 
 usage: python tools/collect_masechet.py eruvin --cache ../daf-ai-sources --sinai <booklet.pdf | url>
+FIRST look for the booklet: open two lesson pages of the masechet (https://www.sinai.org.il/ -> its list -> a daf,
+e.g. daf-yomi-psachim-3) with WebFetch and take the Dropbox link there; the link on the list page can be dead.
+Without --sinai the report says so: "not looked for" is not "does not exist".
 The booklet's link is on every daf page of sinai.org.il (Dropbox). The site blocks scripts, so read that page with
 WebFetch (https://www.sinai.org.il/?p=<id from data/shiurim.json>) and pass the link here (…?dl=1).
 """
@@ -62,6 +65,8 @@ def main():
     sw = json.load(open(os.path.join(ROOT, "data", "swdaf.json"), encoding="utf8")).get(a.slug, {})
     rep["simon_wolf"] = {"dapim": len(sw), "files": sum(len(v) for v in sw.values())}
     json.dump(rep, open(os.path.join(cache, a.slug, "_sources.json"), "w", encoding="utf8"), ensure_ascii=False, indent=1)
+    if not a.sinai and not rep["sinai.txt"]["dapim"]: print("!! NO --sinai GIVEN: Rav Uri Brilliant's booklet was not looked for (see the usage note)")
+    if a.sinai and not rep["sinai.txt"]["dapim"]: print("!! --sinai gave no text: the link returned a web page or an empty file; take the link from a lesson page")
     for k, v in rep.items(): print(k, v["dapim"], "of", len(dapim), ("missing " + str(v["missing"][:30])) if v.get("missing") else "")
 
 
