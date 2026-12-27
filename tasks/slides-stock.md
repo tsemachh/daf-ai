@@ -11,7 +11,6 @@ Keep this file current every run: move rows between the sections, oldest first.
 Studio titles are invented by NotebookLM — match by daf.
 Notebook "פסחים ב׳" (9ff4d0f4…):
 - Pesachim 86 — no Studio row with its daf found in "פסחים ב׳" on 27/12 night (titles invented — look again; re-send only if truly missing) (84, 85, 87–89 published 27/12 night)
-- Pesachim 100–110 — sent 26/12 ~19:20–19:40 (direct); 26/12 22:50 Studio there shows 28 finished decks
 - Pesachim 111–121 — made (27/12 morning)
 - Yoma 2–14 — made (27/12 ~07:00)
 - Yoma 15–31 — sent 27/12 11:50–12:30; the last ~6 scheduled (יצירה בהמשך, after 6–8pm) — check studio(), do not re-create
@@ -22,6 +21,7 @@ Notebook "סוגיות במסכת יומא" (507f9375…):
 Tip: the PDF item in the ⋮ menu was at y=154 on 25/12 (y=190 saved a .pptx) — always use the rect openMenu returns.
 
 ## Published (latest)
+- 27/12 night: Pesachim 100–110 (11) — PDFs in ~/Downloads/Talmud-and-Torah/Pesachim/1xx *.pdf
 - 27/12 night: Pesachim 90–99 (10) — PDFs in ~/Downloads/Talmud-and-Torah/Pesachim/09x *.pdf
 - 27/12 night (Tsemach: extra tonight): Pesachim 84, 85, 87, 88, 89 (5) — PDFs in ~/Downloads/Talmud-and-Torah/Pesachim/08x *.pdf
 - 27/12: Pesachim 74–83 (10) — PDFs in ~/Downloads/Talmud-and-Torah/Pesachim/074…083 *.pdf
