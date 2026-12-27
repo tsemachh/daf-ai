@@ -1,5 +1,6 @@
 # Slide-deck pipeline (stock)
 Two stages (Tsemach, 25/12): SEND = make as many decks as NotebookLM allows until 2027-01-01; PROCESS = download, review, publish within the daily cap (10/day to 2027-01-04, 5/day after). No work on Shabbat (Fri 15:00 – Sat 18:00 Asia/Jerusalem).
+Deck PDFs live in ~/Downloads/Talmud-and-Torah/<Masechet>/NNN <name>.pdf (see runbook 27/12).
 Keep this file current every run: move rows between the sections, oldest first.
 
 ## Sources in, no deck sent yet
