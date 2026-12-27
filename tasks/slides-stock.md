@@ -4,7 +4,7 @@ Deck PDFs live in ~/Downloads/Talmud-and-Torah/<Masechet>/NNN <name>.pdf (see ru
 Keep this file current every run: move rows between the sections, oldest first.
 
 ## Sources in, no deck sent yet
-- Yoma 32–56 — notebook "פסחים ב׳" (9ff4d0f4-752a-4476-bba7-7d6d0a919003, 294/300 — full); send queue in tasks/nlm_queue.json (fetch raw from GitHub; drop entries once sent)
+- Yoma 46–56 — notebook "פסחים ב׳" (9ff4d0f4-752a-4476-bba7-7d6d0a919003, 294/300 — full); send queue in tasks/nlm_queue.json (fetch raw from GitHub; drop entries once sent)
 - Yoma 57+ — no sources yet: needs a new notebook
 
 ## Sent — waiting / ready in Studio (not published)
