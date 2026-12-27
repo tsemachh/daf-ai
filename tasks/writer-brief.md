@@ -47,6 +47,7 @@ Ids: `s1`, `s2`, … in order. `kind` is "sugya" for every section. `hideable`: 
   conclusion → the statement that falls or stands. איכא דאמרי, ואיבעית אימא, an independent new view → no `p`. "No `p`" means the key is omitted (never `p: 0` on a root).
 - `amud` labels: "עמוד א · משנה", "עמוד א · גמרא", "עמוד א–ב" (spans both), "עמוד א · מתחיל בדף X׳"
   (a sugya that starts at the end of the previous daf and is held here whole — see the next rule).
+- A section whose `amud` label ends in ״משנה״ opens its `title` with ״משנה:״ (e.g. ״משנה: … — …״), so the heading matches the label (reader note, Temurah 12).
 - **A sugya or mishnah that crosses the daf break lives whole on ONE page — never split (owner, 2026-11-05;
   Bechorot 51–52 was split and read badly).** Put it on the LATER daf — where its main part and its resolution are (owner, 2026-11-14: a sugya that
   starts at the end of a daf belongs to the next daf when its main part is there) — unless the earlier daf clearly
