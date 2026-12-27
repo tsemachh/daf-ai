@@ -312,4 +312,11 @@ While that file has 5 entries or fewer (the # header line does not count), add a
 owner reviews it. From the 6th on, add state maps silently — no report line.
 
 ## Shiur links (data/shiurim.json)
+**Before a masechet is written (owner's rule, 27 Dec 2026): collect its sources first.** Run
+`python3 tools/collect_masechet.py <slug> --cache ../daf-ai-sources --last <last daf> --sinai <booklet>`: Kollel Iyun Hadaf
+(points and Hebrew tables), Rav Uri Brilliant's booklet (the link is on his daf pages; read one with WebFetch), Daf Spoiler
+and Simon Wolf's sheets. It writes `<slug>/_sources.json` with what each source covers. No writing, and no drawing,
+starts before that; writers and reviewers check every sugya against what was collected (cross-check, never copied). A
+source with nothing on the masechet is written down as such, not skipped silently.
+
 The end of a daf page links to a recorded shiur. When a new masechet starts, add its mdydaf.com slug under `mdy` (check that https://mdydaf.com/daf/he/<slug>/<daf> opens for the first daf; WebFetch). For masechtot with no `sinai` ids (temurah, keritot, meilah, kinnim, tamid, middot) add Rav Brilliant's post for a daf only when you have its id.
