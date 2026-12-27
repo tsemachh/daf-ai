@@ -72,6 +72,8 @@ def apply(page, review):
     folder = os.path.dirname(os.path.abspath(review))
     pack_p = os.path.join(folder, 'pack.md')
     raw = open(pack_p, encoding='utf-8').read() if os.path.exists(pack_p) else None
+    ex_p = os.path.join(folder, 'extra_commentary.txt')   # Rashbam / Mefaresh / Rosh: primary too
+    if raw and os.path.exists(ex_p): raw += '\n' + open(ex_p, encoding='utf-8').read()
     pack_n = ' ' + norm(raw) + ' ' if raw else None
     pack_segs = set(SEG.findall(raw or ''))
     done, skipped, demoted, unsourced = Counter(), [], [], 0

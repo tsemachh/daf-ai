@@ -24,7 +24,8 @@ DAFYOMI_CO_IL = {"bechorot": ("bechoros", "be"), "arachin": ("erchin", "er"), "t
                  "keritot": ("kerisus", "kr"), "meilah": ("meilah", "ml"), "niddah": ("nidah", "ni"),
                  "berachot": ("berachos", "br"), "shabbat": ("shabbos", "sh"), "eruvin": ("eruvin", "ev"),
                  "pesachim": ("pesachim", "ps"), "yoma": ("yoma", "yo"), "sukkah": ("sukah", "su"), "beitzah": ("beitzah", "bt"),
-                 "rosh-hashanah": ("rhashanah", "rh"), "megillah": ("megilah", "mg"), "chagigah": ("chagigah", "cg")}
+                 "rosh-hashanah": ("rhashanah", "rh"), "megillah": ("megilah", "mg"), "chagigah": ("chagigah", "cg"),
+                 "tamid": ("tamid", "ml"), "middot": ("midos", "ml"), "kinnim": ("kinim", "ml")}   # filed under Meilah's prefix
 
 
 def get(url, binary=False):

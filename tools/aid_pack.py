@@ -40,7 +40,7 @@ for i, q in enumerate(d.get('quiz', [])):
     out.append(f"quiz[{i}] ({q.get('s')}) {clean(q['q'])} || " + ' | '.join(('*' if j == q['a'] else '') + clean(o) for j, o in enumerate(q['o'])) + f" || {clean(q.get('e',''))}")
 n = 0
 for f, t in (('dafyomi_co_il_points.txt', 'KOLLEL IYUN HADAF — POINT BY POINT'), ('dafyomi_co_il_tables.txt', 'KOLLEL IYUN HADAF — TABLES'),
-             ('sinai.txt', 'SINAI — RAV URI BRILLIANT'), ('dafspoiler.txt', 'DAF SPOILER')):
+             ('sinai.txt', 'SINAI — RAV URI BRILLIANT'), ('dafspoiler.txt', 'DAF SPOILER'), ('extra_commentary.txt', 'PRINTED COMMENTARY (Rashbam / Mefaresh / Rosh) — a primary source, by segment')):
     if (not a.only or f.startswith(a.only)) and os.path.exists(f'{base}/{f}'):
         n += 1; out += ['', f'# {t}', re.sub(r'\n\s*\n+', '\n', open(f'{base}/{f}', encoding='utf8').read())]
 open(f'{base}/aidcheck.md', 'w').write('\n'.join(out)); print(a.slug, a.daf, 'aids', n, 'chars', len('\n'.join(out)))

@@ -32,3 +32,9 @@ Edit nothing else. Never touch git.
 **Second pass (a source that arrived later).** When told so, aidcheck.md holds the page as corrected and only the new aid (Rav Uri
 Brilliant's lesson summaries: Hebrew, short, sometimes a later posek or his own remark — that is not page material). Same rules; write
 `review.sinai.json` instead of `review.aids.json`.
+
+**Printed commentary other than Rashi** (`extra_commentary.txt`, made by `tools/fetch_extra_commentary.py`): Rashbam on Pesachim 99b–121, the
+Mefaresh and the Rosh on Tamid. It is a primary source like R and may be the support for a patch (quote it in `why`; write its name in the text:
+רשב״ם / המפרש / הרא״ש). Where the page follows Steinsaltz or Rashi and the printed commentary explains otherwise: patch only if the page gives as
+certain something the printed commentary contradicts; then give the printed commentary's explanation and name it.
+Summaries of a whole masechet, where they exist, are in `<cache>/<slug>/summary_*.txt` (pointers only, like any aid).
