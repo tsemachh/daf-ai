@@ -318,5 +318,8 @@ owner reviews it. From the 6th on, add state maps silently — no report line.
 and Simon Wolf's sheets. It writes `<slug>/_sources.json` with what each source covers. No writing, and no drawing,
 starts before that; writers and reviewers check every sugya against what was collected (cross-check, never copied). A
 source with nothing on the masechet is written down as such, not skipped silently.
+After the §5a review of a page, or whenever a source arrives after the page was written: `python3 tools/aid_pack.py <slug> <daf> --cache ../daf-ai-sources`, one check by
+`tasks/aid-check-brief.md` (-> `review.aids.json`), read it with `tools/show_patches.py <slug> <from> <to>`, then `apply_review.py`. A page with an ERROR marked `slide`: look at that sugya's slides and
+fix the words with `tools/slide_patch.py` + `tools/slide_swap.py` — don't rebuild the deck. (27.12: done for every page in Berachot, Shabbat, Eruvin, Pesachim, Yoma, Sukkah: 52 of 585 dapim had a mistake.)
 
 The end of a daf page links to a recorded shiur. When a new masechet starts, add its mdydaf.com slug under `mdy` (check that https://mdydaf.com/daf/he/<slug>/<daf> opens for the first daf; WebFetch). For masechtot with no `sinai` ids (temurah, keritot, meilah, kinnim, tamid, middot) add Rav Brilliant's post for a daf only when you have its id.
