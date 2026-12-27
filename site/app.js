@@ -1838,7 +1838,7 @@ function tzFlat(t){ if(t.flat) return t.flat; var A=[], K=Object.keys(t.r), F={}
     if(!wide.matches||!w){ R.style.removeProperty('--gpw'); return; }
     w=Math.round(Math.max(320,Math.min(innerWidth-520,w))); R.style.setProperty('--gpw',w+'px'); if(px!=null) put(k,(w/innerWidth).toFixed(4)); }
   /* Gemara on the left (default) or on the right (reader note, 2026-12-23) */
-  function side(v){ if(v) put('gp-side',v); document.documentElement.classList.toggle('gp-right',get('gp-side')==='r'); }
+  function side(v){ if(v) put('gp-side',v); document.documentElement.classList.toggle('gp-right',get('gp-side')==='r'); where(); }
   function refit(){ if(P.dataset.v==='z'&&tz.dataset.am) fitz(false); }
   function split(){ var g=el('div','gp-sp'), on=false, q=0; g.tabIndex=0; g.title='גררו לשינוי הרוחב · לחיצה כפולה לברירת המחדל';
     g.setAttribute('role','separator'); g.setAttribute('aria-orientation','vertical'); g.setAttribute('aria-label','רוחב הגמרא וההסבר');
@@ -1861,7 +1861,7 @@ function tzFlat(t){ if(t.flat) return t.flat; var A=[], K=Object.keys(t.r), F={}
     g.addEventListener('pointerup',up); g.addEventListener('pointercancel',up);
     g.addEventListener('click',function(e){ if(!e.detail&&g.classList.contains('gp-grip')) height(HS[(HS.indexOf(P.dataset.h)+1)%3]); }); }
 
-  var btn=el('button','btn gp-btn','📖 גמרא'); btn.type='button'; btn.title='הגמרא לצד הביאור'; btn.setAttribute('aria-pressed','false');
+  var btn=el('button','btn gp-btn'); btn.append(el('span','gp-ic'),'גמרא'); btn.type='button'; btn.title='הגמרא לצד הביאור'; btn.setAttribute('aria-pressed','false');
   function open(){ if(!P){ build(); split(); side(); } place(); P.hidden=false; document.documentElement.classList.add('gp-open'); btn.setAttribute('aria-pressed','true'); put('gp-on','1');
     P.dataset.h=HS.indexOf(get('gp-h'))>=0?get('gp-h'):'half'; document.documentElement.dataset.gph=P.dataset.h; cur=null; view(get('gp-v')||'g'); sync(); }
   function close(user){ if(!P) return; P.hidden=true; document.documentElement.classList.remove('gp-open'); btn.setAttribute('aria-pressed','false'); sync(); if(user){ put('gp-on','0'); btn.focus({preventScroll:true}); } }
@@ -1871,14 +1871,17 @@ function tzFlat(t){ if(t.flat) return t.flat; var A=[], K=Object.keys(t.r), F={}
   function sync(){ var o=secNow(); art.querySelectorAll('.gp-sg').forEach(function(b){ b.setAttribute('aria-pressed',o!==null&&b.closest('section.sugya')===o); }); }
   [].forEach.call(art.querySelectorAll('section.sugya'),function(sec){ var f=-1; for(var i=0;i<list.length;i++) if(list[i].sec===sec){ f=i; break; } if(f<0) return;
     var re=sec.querySelector('.flow-row>.row-end'), fd=sec.querySelector('details.flowd'), row; if(!re){ if(!fd) return; row=el('div','flow-row'); re=el('span','row-end'); fd.before(row); row.append(fd,re); }
-    var b=el('button','tz-btn gp-sg'), em=el('i','em','📖 '); b.type='button'; b.title='הגמרא של הסוגיה, לצד ההסבר'; b.setAttribute('aria-pressed','false'); b.append(em,'גמרא',el('span','gp-wh'));
+    var b=el('button','tz-btn gp-sg'), ic=el('span','gp-ic'); b.type='button'; b.setAttribute('aria-pressed','false'); b.append(ic,'גמרא');
     b.onclick=function(){ if(secNow()===sec){ hold4(function(){ close(false); put('gp-on','0'); }); return; } if(!P||P.hidden) hold4(open); setTimeout(function(){ cur=null; mark(f); hold=Date.now()+500; },160); };
     re.prepend(b); });
-  /* the switch says where the Gemara will show (owner, same day): at the side, or below / above on a phone; ↓ ↑ on the smallest screens */
-  function where(){ var w=wide.matches?'בצד':atTop()?'למעלה':'למטה', a=wide.matches?'':atTop()?'↑':'↓'; art.querySelectorAll('.gp-wh').forEach(function(s){ s.innerHTML='<span class="wh-t"> '+w+'</span><span class="wh-a" aria-hidden="true"> '+a+'</span>'; var b=s.parentNode; b.title='הצג את הגמרא של הסוגיה '+w; b.setAttribute('aria-label','גמרא '+w); }); if(art.querySelector('.gp-wh')) fitRow(); }
+  /* a split screen shows where the Gemara opens, its part filled: left / right on wide screens, below / above on a phone (owner, 2026-12-27) */
+  function where(){ var d=wide.matches?(get('gp-side')==='r'?'r':'l'):atTop()?'t':'b', w={r:'בצד ימין',l:'בצד שמאל',t:'למעלה',b:'למטה'}[d],
+      box={r:'M12 3h5a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-5z',l:'M10 3H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h5z',t:'M3 9V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4z',b:'M3 11v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4z'}[d];
+    [btn].concat([].slice.call(art.querySelectorAll('.gp-sg'))).forEach(function(b){ var s=b.querySelector('.gp-ic'); if(!s) return;
+      s.innerHTML='<svg viewBox="0 0 22 20" aria-hidden="true"><rect x="2" y="2" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="'+box+'" fill="currentColor"/></svg>';
+      b.title=(b===btn?'הצג את הגמרא ':'הצג את הגמרא של הסוגיה ')+w; b.setAttribute('aria-label','גמרא '+w); }); }
   where();
-  function fitRow(){ art.querySelectorAll('.flow-row').forEach(function(r){ var e=r.querySelector('.row-end'), m=r.querySelector('summary'); if(!e||!e.offsetWidth) return;
-    r.classList.remove('nar'); if(m&&m.offsetWidth+e.offsetWidth+6>r.offsetWidth) r.classList.add('nar');   /* no room for the word: an arrow */
+  function fitRow(){ art.querySelectorAll('.flow-row').forEach(function(r){ var e=r.querySelector('.row-end'); if(!e||!e.offsetWidth) return;
     r.style.setProperty('--re',(e.offsetWidth+8)+'px'); }); }
   fitRow(); addEventListener('load',fitRow); addEventListener('resize',fitRow); setTimeout(fitRow,700); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitRow);
   window.dafTop=function(){ return P&&!P.hidden&&atTop()?P.offsetHeight:0; };
