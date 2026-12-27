@@ -1322,8 +1322,8 @@ document.addEventListener('click',function(e){
         h.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault(); h.click();} });
         set(true); heads.push({h:h,set:set});
       });
-      var all=document.createElement('button'); all.type='button'; all.className='stg-chip stg-all'; all.dataset.on='1'; all.textContent='קפל את השלבים';
-      all.addEventListener('click',function(){ var open=all.dataset.on!=='1'; heads.forEach(function(x){x.set(open)}); all.dataset.on=open?'1':''; all.textContent=open?'קפל את השלבים':'פתח את כל השלבים'; });
+      var all=document.createElement('button'); all.type='button'; all.className='stg-chip stg-all'; all.dataset.on='1'; function lbl(o){ all.innerHTML=(o?'קפל<span class="em"> את ה</span><span class="es"> </span>שלבים':'פתח<span class="em"> את כל ה</span><span class="es"> </span>שלבים'); } lbl(true);
+      all.addEventListener('click',function(){ var open=all.dataset.on!=='1'; heads.forEach(function(x){x.set(open)}); all.dataset.on=open?'1':''; lbl(open); fit2(); }); function fit2(){ dispatchEvent(new Event('resize')); }
       strip.appendChild(all);
       /* the "open all stages" link sits on the same row as the בקצרה pill when there is one */
       var fd=sec.querySelector(':scope > details.flowd, :scope > .flow-row > details.flowd');
@@ -1797,7 +1797,7 @@ function tzFlat(t){ if(t.flat) return t.flat; var A=[], K=Object.keys(t.r), F={}
     f.textContent=w?'⇄':'⇅'; f.title=w?'החלפת צדדים: הגמרא מימין או משמאל':t?'העבר את הגמרא למטה':'העבר את הגמרא למעלה'; f.setAttribute('aria-label',f.title); }
   function flip(){ hold4(function(){ put('gp-tb',atTop()?'b':'t'); place(); }); refit(); }
   function mark(i,scroll){ if(cur===i) return; cur=i; var q=list[i];
-    body.querySelectorAll('.on').forEach(function(n){ n.classList.remove('on'); }); if(!q) return; q.el.classList.add('on');
+    body.querySelectorAll('.on').forEach(function(n){ n.classList.remove('on'); }); sync(); if(!q) return; q.el.classList.add('on');
     if(scroll!==false){ var top=q.el.offsetTop, vh=body.clientHeight; body.scrollTo({top:Math.max(0,top-(P.dataset.h==='peek'?4:vh*.28)),behavior:'smooth'}); }
     if(P.dataset.v==='z') page(q); }
   function track(){ if(!P||P.hidden||Date.now()<hold) return; var y=line(), best=null, i;
@@ -1863,9 +1863,19 @@ function tzFlat(t){ if(t.flat) return t.flat; var A=[], K=Object.keys(t.r), F={}
 
   var btn=el('button','btn gp-btn','📖 גמרא'); btn.type='button'; btn.title='הגמרא לצד הביאור'; btn.setAttribute('aria-pressed','false');
   function open(){ if(!P){ build(); split(); side(); } place(); P.hidden=false; document.documentElement.classList.add('gp-open'); btn.setAttribute('aria-pressed','true'); put('gp-on','1');
-    P.dataset.h=HS.indexOf(get('gp-h'))>=0?get('gp-h'):'half'; document.documentElement.dataset.gph=P.dataset.h; cur=null; view(get('gp-v')||'g'); }
-  function close(user){ if(!P) return; P.hidden=true; document.documentElement.classList.remove('gp-open'); btn.setAttribute('aria-pressed','false'); if(user){ put('gp-on','0'); btn.focus({preventScroll:true}); } }
+    P.dataset.h=HS.indexOf(get('gp-h'))>=0?get('gp-h'):'half'; document.documentElement.dataset.gph=P.dataset.h; cur=null; view(get('gp-v')||'g'); sync(); }
+  function close(user){ if(!P) return; P.hidden=true; document.documentElement.classList.remove('gp-open'); btn.setAttribute('aria-pressed','false'); sync(); if(user){ put('gp-on','0'); btn.focus({preventScroll:true}); } }
   btn.onclick=function(){ hold4(function(){ P&&!P.hidden?close(true):open(); }); };
+  /* the same switch on every sugya's בקצרה row (owner, 2026-12-27): opens the pane at this sugya; pressed again there, closes it */
+  function secNow(){ return P&&!P.hidden&&cur!=null&&list[cur]?list[cur].sec:null; }
+  function sync(){ var o=secNow(); art.querySelectorAll('.gp-sg').forEach(function(b){ b.setAttribute('aria-pressed',o!==null&&b.closest('section.sugya')===o); }); }
+  [].forEach.call(art.querySelectorAll('section.sugya'),function(sec){ var f=-1; for(var i=0;i<list.length;i++) if(list[i].sec===sec){ f=i; break; } if(f<0) return;
+    var re=sec.querySelector('.flow-row>.row-end'), fd=sec.querySelector('details.flowd'), row; if(!re){ if(!fd) return; row=el('div','flow-row'); re=el('span','row-end'); fd.before(row); row.append(fd,re); }
+    var b=el('button','tz-btn gp-sg'), em=el('i','em','📖 '); b.type='button'; b.title='הגמרא של הסוגיה, לצד ההסבר'; b.setAttribute('aria-pressed','false'); b.append(em,'גמרא');
+    b.onclick=function(){ if(secNow()===sec){ hold4(function(){ close(false); put('gp-on','0'); }); return; } if(!P||P.hidden) hold4(open); setTimeout(function(){ cur=null; mark(f); hold=Date.now()+500; },160); };
+    re.prepend(b); });
+  function fitRow(){ art.querySelectorAll('.flow-row').forEach(function(r){ var e=r.querySelector('.row-end'); if(e&&e.offsetWidth) r.style.setProperty('--re',(e.offsetWidth+8)+'px'); }); }
+  fitRow(); addEventListener('load',fitRow); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitRow);
   window.dafTop=function(){ return P&&!P.hidden&&atTop()?P.offsetHeight:0; };
   var ct=art.querySelector('.controls'); if(ct) ct.insertBefore(btn,ct.children[1]||null);
   wide.addEventListener('change',function(){ place(); if(P&&!P.hidden) view(get('gp-v')||'g'); });

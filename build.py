@@ -577,7 +577,7 @@ def kehati_btns(d, sec):
         name, loc = m.rsplit(" ", 1)
         url = f"https://www.sefaria.org/Kehati_on_{name.replace(' ', '_')}.{loc.replace(':', '.')}?lang=he"
         lab = "קהתי" + (f" ({loc.replace('-', '–')})" if len(refs) > 1 else "")
-        out.append(f'<a class="tz-btn kh" href="{url}" target="_blank" rel="noopener" title="פירוש קהתי למשנה {loc}, באתר ספריא">📖 {lab}</a>')
+        out.append(f'<a class="tz-btn kh" href="{url}" target="_blank" rel="noopener" title="פירוש קהתי למשנה {loc}, באתר ספריא"><i class="em">📖 </i>{lab}</a>')
     return "".join(out)
 
 
@@ -993,7 +993,7 @@ def render_section(d, s):
             parts.append(f'  <details class="unlock"><summary class="unlock-h">🔑 מפתח לסוגיה</summary><p>{s["unlock"]}</p></details>')
         tz_am = [a for a, t in sorted((d.get("tzurat") or {}).items()) if s["id"] in t.get("r", {})]
         i = next(k for k, x in enumerate(d["sections"]) if x is s)   # the number and colour this sugya has on the printed page (reader request; on the button, not in the title row — owner, 2026-12-22)
-        tz = (f'<button class="tz-btn" type="button" data-n="{i + 1}" data-c="{i % 5}" data-tz="{s["id"]}" data-am="{" ".join(tz_am)}" title="איפה הסוגיה בצורת הדף">📜 צורת הדף</button>'
+        tz = (f'<button class="tz-btn" type="button" data-n="{i + 1}" data-c="{i % 5}" data-tz="{s["id"]}" data-am="{" ".join(tz_am)}" title="איפה הסוגיה בצורת הדף"><i class="em">📜 </i>צורת הדף</button>'
               if tz_am else "")   # where this sugya sits on the printed (Vilna) page — on the בקצרה row
         tz = kehati_btns(d, s) + tz   # Kehati sits next to צורת הדף
         if s.get("flow"):

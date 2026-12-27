@@ -1159,7 +1159,11 @@ h3.has-lrn>.pg-lrn.on{border-color:var(--accent);background:var(--accent-soft)}
 .flow-row>.row-end{position:absolute;top:0;inset-inline-end:0;display:flex;gap:0.25rem;align-items:center;min-height:2.75rem}
 .row-end .tz-btn{margin:0;min-height:2.25rem;padding:0.25rem 0.75rem;font-size:0.875rem;white-space:nowrap}
 .row-end .stg-all{white-space:nowrap}
+.row-end .em,.tz-btn .em{font-style:normal;white-space:pre}.stg-all .es{display:none}.gp-sg[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
+
 @media (max-width:420px){.row-end .stg-all{font-size:0.8125rem;padding:0.125rem}.row-end .tz-btn{padding:0.25rem 0.5625rem;font-size:0.8125rem}details.flowd>summary{font-size:0.875rem}}
+@media (max-width:420px){.row-end .em{display:none}.row-end .es{display:inline}.row-end .tz-btn{padding-inline:.4375rem}.fl-more{display:none}.flow-row>details.flowd>summary{padding-inline:.75rem}}
+@media (max-width:350px){.flow-row>.row-end{gap:.125rem}.row-end .tz-btn{padding-inline:.25rem;font-size:.75rem}.row-end .stg-all{font-size:.75rem}.tz-btn[data-n]::after{margin-inline-start:.125rem}.flow-row>details.flowd>summary{padding-inline:.5rem;gap:.25rem}}
 @media (max-width:420px){.flow-row .fl-more{display:none}}
 .tz-dlg header{gap:0.5rem;padding:0.5rem 0.75rem}
 .tz-dlg h4{font-size:1.125rem;white-space:nowrap;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
