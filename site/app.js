@@ -1793,7 +1793,7 @@ function tzFlat(t){ if(t.flat) return t.flat; var A=[], K=Object.keys(t.r), F={}
   function barAt(){ if(!P) return; var br=P.am2, w=wide.matches; tabs.firstChild.textContent=w?'גמרא':'טקסט'; var cr=tz.querySelector('.gp-cr'), vw=tz.querySelector('.gp-vw');
     if(w){ P.h.insertBefore(tabs,P.h.lastChild); P.h.insertBefore(P.fl,P.h.lastChild); if(br) tz.prepend(br); } else { ctl.append(tabs); if(br) ctl.append(br); ctl.append(P.fl); }
     if(cr) (w?tz:vw).appendChild(cr); }   /* phone: the credit comes at the end of the page itself */
-  function place(){ barAt(); var R=document.documentElement, t=atTop(); R.classList.toggle('gp-top',t); if(!P) return; var f=P.fl, w=wide.matches;
+  function place(){ where(); barAt(); var R=document.documentElement, t=atTop(); R.classList.toggle('gp-top',t); if(!P) return; var f=P.fl, w=wide.matches;
     f.textContent=w?'⇄':'⇅'; f.title=w?'החלפת צדדים: הגמרא מימין או משמאל':t?'העבר את הגמרא למטה':'העבר את הגמרא למעלה'; f.setAttribute('aria-label',f.title); }
   function flip(){ hold4(function(){ put('gp-tb',atTop()?'b':'t'); place(); }); refit(); }
   function mark(i,scroll){ if(cur===i) return; cur=i; var q=list[i];
@@ -1871,11 +1871,16 @@ function tzFlat(t){ if(t.flat) return t.flat; var A=[], K=Object.keys(t.r), F={}
   function sync(){ var o=secNow(); art.querySelectorAll('.gp-sg').forEach(function(b){ b.setAttribute('aria-pressed',o!==null&&b.closest('section.sugya')===o); }); }
   [].forEach.call(art.querySelectorAll('section.sugya'),function(sec){ var f=-1; for(var i=0;i<list.length;i++) if(list[i].sec===sec){ f=i; break; } if(f<0) return;
     var re=sec.querySelector('.flow-row>.row-end'), fd=sec.querySelector('details.flowd'), row; if(!re){ if(!fd) return; row=el('div','flow-row'); re=el('span','row-end'); fd.before(row); row.append(fd,re); }
-    var b=el('button','tz-btn gp-sg'), em=el('i','em','📖 '); b.type='button'; b.title='הגמרא של הסוגיה, לצד ההסבר'; b.setAttribute('aria-pressed','false'); b.append(em,'גמרא');
+    var b=el('button','tz-btn gp-sg'), em=el('i','em','📖 '); b.type='button'; b.title='הגמרא של הסוגיה, לצד ההסבר'; b.setAttribute('aria-pressed','false'); b.append(em,'גמרא',el('span','gp-wh'));
     b.onclick=function(){ if(secNow()===sec){ hold4(function(){ close(false); put('gp-on','0'); }); return; } if(!P||P.hidden) hold4(open); setTimeout(function(){ cur=null; mark(f); hold=Date.now()+500; },160); };
     re.prepend(b); });
-  function fitRow(){ art.querySelectorAll('.flow-row').forEach(function(r){ var e=r.querySelector('.row-end'); if(e&&e.offsetWidth) r.style.setProperty('--re',(e.offsetWidth+8)+'px'); }); }
-  fitRow(); addEventListener('load',fitRow); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitRow);
+  /* the switch says where the Gemara will show (owner, same day): at the side, or below / above on a phone; ↓ ↑ on the smallest screens */
+  function where(){ var w=wide.matches?'בצד':atTop()?'למעלה':'למטה', a=wide.matches?'':atTop()?'↑':'↓'; art.querySelectorAll('.gp-wh').forEach(function(s){ s.innerHTML='<span class="wh-t"> '+w+'</span><span class="wh-a" aria-hidden="true"> '+a+'</span>'; var b=s.parentNode; b.title='הצג את הגמרא של הסוגיה '+w; b.setAttribute('aria-label','גמרא '+w); }); if(art.querySelector('.gp-wh')) fitRow(); }
+  where();
+  function fitRow(){ art.querySelectorAll('.flow-row').forEach(function(r){ var e=r.querySelector('.row-end'), m=r.querySelector('summary'); if(!e||!e.offsetWidth) return;
+    r.classList.remove('nar'); if(m&&m.offsetWidth+e.offsetWidth+6>r.offsetWidth) r.classList.add('nar');   /* no room for the word: an arrow */
+    r.style.setProperty('--re',(e.offsetWidth+8)+'px'); }); }
+  fitRow(); addEventListener('load',fitRow); addEventListener('resize',fitRow); setTimeout(fitRow,700); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitRow);
   window.dafTop=function(){ return P&&!P.hidden&&atTop()?P.offsetHeight:0; };
   var ct=art.querySelector('.controls'); if(ct) ct.insertBefore(btn,ct.children[1]||null);
   wide.addEventListener('change',function(){ place(); if(P&&!P.hidden) view(get('gp-v')||'g'); });
