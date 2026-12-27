@@ -21,7 +21,10 @@ _DSP = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
 DAFSPOILER = json.load(open(_DSP, encoding="utf8")) if os.path.exists(_DSP) else {}
 # slug -> (dafyomi.co.il directory, file prefix)
 DAFYOMI_CO_IL = {"bechorot": ("bechoros", "be"), "arachin": ("erchin", "er"), "temurah": ("temurah", "tm"),
-                 "keritot": ("kerisus", "kr"), "meilah": ("meilah", "ml"), "niddah": ("nidah", "ni")}
+                 "keritot": ("kerisus", "kr"), "meilah": ("meilah", "ml"), "niddah": ("nidah", "ni"),
+                 "berachot": ("berachos", "br"), "shabbat": ("shabbos", "sh"), "eruvin": ("eruvin", "ev"),
+                 "pesachim": ("pesachim", "ps"), "yoma": ("yoma", "yo"), "sukkah": ("sukah", "su"), "beitzah": ("beitzah", "bt"),
+                 "rosh-hashanah": ("rhashanah", "rh"), "megillah": ("megilah", "mg"), "chagigah": ("chagigah", "cg")}
 
 
 def get(url, binary=False):
@@ -59,36 +62,9 @@ def save(path, content, refresh):
     return "saved"
 
 
-def fetch_daf(he, sef, slug, daf, cache, refresh):
-    out = os.path.join(cache, slug, str(daf))
-    log = {}
-    for amud in "ab":
-        ref = f"{sef.replace(' ', '_')}.{daf}{amud}"
-        p = os.path.join(out, f"sefaria_he_{amud}.json")
-        if refresh or not os.path.exists(p):
-            j = json.loads(get(f"https://www.sefaria.org/api/texts/{ref}?lang=he&context=0&commentary=0"))
-            seg = [strip_tags(x) for x in j.get("he", [])]
-            log[p] = save(p, json.dumps({"ref": ref, "segments": seg}, ensure_ascii=False, indent=1), True)
-            time.sleep(0.5)
-        # A tractate that ends on amud a (e.g. Bekhorot 61a) has no b: Sefaria's v1 API returns empty
-        # Hebrew for it, while the v3 English call fails outright — so save an empty English file instead.
-        no_amud = amud == "b" and not json.load(open(p, encoding="utf8"))["segments"]
-        for name, book in (("steinsaltz_he", "Steinsaltz_on_"), ("rashi_he", "Rashi_on_")):
-            p = os.path.join(out, f"{name}_{amud}.json")
-            if refresh or not os.path.exists(p):
-                j = json.loads(get(f"https://www.sefaria.org/api/texts/{book}{ref}?lang=he&context=0&pad=0"))
-                seg = [[strip_tags(c) for c in x] if isinstance(x, list) else strip_tags(x or "") for x in j.get("he", [])]
-                log[p] = save(p, json.dumps({"ref": book + ref, "segments": seg}, ensure_ascii=False, indent=1), True)
-                time.sleep(0.5)
-        p = os.path.join(out, f"steinsaltz_en_{amud}.json")
-        if refresh or not os.path.exists(p):
-            j = {} if no_amud else json.loads(get(f"https://www.sefaria.org/api/v3/texts/{ref}?version=english"))
-            vers = j.get("versions") or [{}]
-            txt = vers[0].get("text", [])
-            seg = [strip_tags(x) if isinstance(x, str) else x for x in txt]
-            log[p] = save(p, json.dumps({"ref": ref, "version": vers[0].get("versionTitle"), "segments": seg},
-                                        ensure_ascii=False, indent=1), True)
-            time.sleep(0.5)
+def fetch_aids(slug, daf, cache, refresh=False):
+    """The study aids of one daf: Kollel Iyun Hadaf (points, Hebrew tables) and Daf Spoiler."""
+    out, log = os.path.join(cache, slug, str(daf)), {}
     if slug in DAFYOMI_CO_IL:
         d, pre = DAFYOMI_CO_IL[slug]
         for kind, url in (("points", f"https://www.dafyomi.co.il/{d}/points/{pre}-ps-{daf:03d}.htm"),
@@ -123,6 +99,40 @@ def fetch_daf(he, sef, slug, daf, cache, refresh):
                 log[p] = save(p, f"# https://dafspoiler.com/{ds.get('folder', ds['id'])}/{daf}.pdf\n\n" + txt.strip(), True) if txt.strip() else "skip (no text)"
             except Exception as e:  # host blocked or daf not published yet
                 log[p] = f"skip ({e})"
+    return log
+
+
+def fetch_daf(he, sef, slug, daf, cache, refresh):
+    out = os.path.join(cache, slug, str(daf))
+    log = {}
+    for amud in "ab":
+        ref = f"{sef.replace(' ', '_')}.{daf}{amud}"
+        p = os.path.join(out, f"sefaria_he_{amud}.json")
+        if refresh or not os.path.exists(p):
+            j = json.loads(get(f"https://www.sefaria.org/api/texts/{ref}?lang=he&context=0&commentary=0"))
+            seg = [strip_tags(x) for x in j.get("he", [])]
+            log[p] = save(p, json.dumps({"ref": ref, "segments": seg}, ensure_ascii=False, indent=1), True)
+            time.sleep(0.5)
+        # A tractate that ends on amud a (e.g. Bekhorot 61a) has no b: Sefaria's v1 API returns empty
+        # Hebrew for it, while the v3 English call fails outright — so save an empty English file instead.
+        no_amud = amud == "b" and not json.load(open(p, encoding="utf8"))["segments"]
+        for name, book in (("steinsaltz_he", "Steinsaltz_on_"), ("rashi_he", "Rashi_on_")):
+            p = os.path.join(out, f"{name}_{amud}.json")
+            if refresh or not os.path.exists(p):
+                j = json.loads(get(f"https://www.sefaria.org/api/texts/{book}{ref}?lang=he&context=0&pad=0"))
+                seg = [[strip_tags(c) for c in x] if isinstance(x, list) else strip_tags(x or "") for x in j.get("he", [])]
+                log[p] = save(p, json.dumps({"ref": book + ref, "segments": seg}, ensure_ascii=False, indent=1), True)
+                time.sleep(0.5)
+        p = os.path.join(out, f"steinsaltz_en_{amud}.json")
+        if refresh or not os.path.exists(p):
+            j = {} if no_amud else json.loads(get(f"https://www.sefaria.org/api/v3/texts/{ref}?version=english"))
+            vers = j.get("versions") or [{}]
+            txt = vers[0].get("text", [])
+            seg = [strip_tags(x) if isinstance(x, str) else x for x in txt]
+            log[p] = save(p, json.dumps({"ref": ref, "version": vers[0].get("versionTitle"), "segments": seg},
+                                        ensure_ascii=False, indent=1), True)
+            time.sleep(0.5)
+    log.update(fetch_aids(slug, daf, cache, refresh))
     for amud in "ab":
         p = os.path.join(out, f"yeshiva_{amud}.txt")
         if os.path.exists(p):
