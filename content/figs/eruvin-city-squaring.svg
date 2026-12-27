@@ -1,0 +1,28 @@
+<svg viewBox="0 0 360 314" role="img" aria-label="ארבע צורות של עיר במבט מלמעלה והקו שממנו מודדים את התחום: עגולה, רחבה מצד אחד, בית אחד בולט ושני בתים משתי רוחות">
+<!-- plan, not to scale. Tan: the houses; pale: what is added in the reckoning; dashed: the line from which the 2,000 amot are measured -->
+<rect x="230" y="34" width="90" height="90" style="fill:var(--accent-soft);stroke:none"/>
+<circle cx="275" cy="79" r="45" style="fill:#cdb98f;stroke:#5b4d33;stroke-width:1.2"/>
+<path d="M230,34 H320 V124 H230 Z" style="fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:5 3"/>
+<text x="275" y="22" direction="rtl" style="text-anchor:middle;font-weight:700" data-seg="55a.4">עגולה</text>
+<text x="275" y="142" direction="rtl" style="text-anchor:middle;" data-seg="55a.4">עושין לה זויות</text>
+<rect x="40" y="34" width="100" height="90" style="fill:var(--accent-soft);stroke:none"/>
+<path d="M140,34 V124 L40,99 V59 Z" style="fill:#cdb98f;stroke:#5b4d33;stroke-width:1.2"/>
+<path d="M40,34 H140 V124 H40 Z" style="fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:5 3"/>
+<text x="90" y="22" direction="rtl" style="text-anchor:middle;font-weight:700;font-size:.7rem" data-seg="55a.4">רחבה מצד אחד וקצרה מצד אחר</text>
+<text x="90" y="142" direction="rtl" style="text-anchor:middle;" data-seg="55a.4">כאילו היא שווה</text>
+<rect x="225" y="190" width="100" height="20" style="fill:var(--accent-soft);stroke:none"/>
+<rect x="225" y="210" width="100" height="74" style="fill:#cdb98f;stroke:#5b4d33;stroke-width:1.2"/>
+<rect x="300" y="190" width="18" height="20" style="fill:#cdb98f;stroke:#5b4d33;stroke-width:1.2"/>
+<path d="M225,190 H325" style="fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:5 3"/>
+<text x="275" y="176" direction="rtl" style="text-anchor:middle;font-weight:700" data-seg="55a.5">בית אחד יוצא</text>
+<text x="275" y="303" direction="rtl" style="text-anchor:middle;" data-seg="55a.5">כאילו חוט מתוח</text>
+<rect x="40" y="190" width="100" height="20" style="fill:var(--accent-soft);stroke:none"/>
+<rect x="40" y="264" width="100" height="20" style="fill:var(--accent-soft);stroke:none"/>
+<rect x="40" y="210" width="100" height="54" style="fill:#cdb98f;stroke:#5b4d33;stroke-width:1.2"/>
+<rect x="112" y="190" width="18" height="20" style="fill:#cdb98f;stroke:#5b4d33;stroke-width:1.2"/>
+<rect x="52" y="264" width="18" height="20" style="fill:#cdb98f;stroke:#5b4d33;stroke-width:1.2"/>
+<path d="M40,190 H140" style="fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:5 3"/>
+<path d="M40,284 H140" style="fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:5 3"/>
+<text x="90" y="176" direction="rtl" style="text-anchor:middle;font-weight:700" data-seg="55a.9">שני בתים, משתי רוחות</text>
+<text x="90" y="303" direction="rtl" style="text-anchor:middle;" data-seg="55a.9">חוט מכל צד</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg viewBox="0 0 360 194" role="img" aria-label="עיר העשויה כקשת: כשבין שני ראשיה פחות מארבעת אלפים אמה מודדים מן היתר, ואם לאו מודדים מן הקשת">
+<!-- plan, not to scale. Dashed: the line from which the 2,000 amot are measured -->
+<path d="M212,132 A58,58 0 0 1 328,132 Z" style="fill:var(--accent-soft);stroke:none"/>
+<path d="M212,132 A58,58 0 0 1 328,132 H312 A42,42 0 0 0 228,132 Z" style="fill:#cdb98f;stroke:#5b4d33;stroke-width:1.2"/>
+<path d="M212,132 H328" style="fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:5 3"/>
+<path d="M212,146 L328,146" style="fill:none;stroke:var(--ink);stroke-width:1.2"/><path d="M212,150 L212,142" style="fill:none;stroke:var(--ink);stroke-width:1.2"/><path d="M328,150 L328,142" style="fill:none;stroke:var(--ink);stroke-width:1.2"/>
+<text x="270" y="164" direction="rtl" style="text-anchor:middle;" data-seg="55a.10">פחות מ־4,000 אמה</text>
+<text x="270" y="184" direction="rtl" style="text-anchor:middle;font-weight:700" data-seg="55a.10">מודדים מן היתר</text>
+<text x="270" y="118" direction="rtl" style="text-anchor:middle;" data-seg="55a.10">כאילו מלאה</text>
+<path d="M20,132 A70,70 0 0 1 160,132 H144 A54,54 0 0 0 36,132 Z" style="fill:#cdb98f;stroke:#5b4d33;stroke-width:1.2"/>
+<path d="M36,132 A54,54 0 0 1 144,132" style="fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:5 3"/>
+<path d="M20,146 L160,146" style="fill:none;stroke:var(--ink);stroke-width:1.2"/><path d="M20,150 L20,142" style="fill:none;stroke:var(--ink);stroke-width:1.2"/><path d="M160,150 L160,142" style="fill:none;stroke:var(--ink);stroke-width:1.2"/>
+<text x="90" y="164" direction="rtl" style="text-anchor:middle;" data-seg="55a.10">ואם לאו</text>
+<text x="90" y="184" direction="rtl" style="text-anchor:middle;font-weight:700" data-seg="55a.10">מודדים מן הקשת</text>
+<text x="90" y="118" direction="rtl" style="text-anchor:middle;font-size:.68rem" data-seg="55a.10">החלל מן המידה</text>
+<text x="180" y="30" direction="rtl" style="text-anchor:middle;font-weight:700" data-seg="55a.10">עיר העשויה כקשת (רב הונא)</text>
+</svg>

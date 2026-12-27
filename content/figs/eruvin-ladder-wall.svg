@@ -1,0 +1,70 @@
+<svg viewBox="0 0 360 250" role="img" aria-label="ארבע דעות באורך הסולם לכותל של עשרה טפחים: ארבעה עשר, שלושה עשר ומשהו, אחד עשר ומשהו, ושבעה ומשהו בסולם זקוף">
+<!-- schematic after Rashi 78a: the wall is 10 tefachim, the foot is drawn 4 tefachim from it, and the heads reach the top / less than 1 below it / less than 3 below it. The lengths written are the Gemara's and are not to scale -->
+<rect x="280" y="63" width="12" height="105" style="fill:#cdb98f;stroke:#5b4d33;stroke-width:1.2"/>
+<path d="M331.024,169.176 L289.524,64.1762" style="fill:none;stroke:var(--accent);stroke-width:2.2"/>
+<path d="M336.976,166.824 L295.476,61.8238" style="fill:none;stroke:var(--accent);stroke-width:2.2"/>
+<path d="M326.874,158.676 L332.826,156.324" style="fill:none;stroke:var(--accent);stroke-width:1.4"/>
+<path d="M322.724,148.176 L328.676,145.824" style="fill:none;stroke:var(--accent);stroke-width:1.4"/>
+<path d="M318.574,137.676 L324.526,135.324" style="fill:none;stroke:var(--accent);stroke-width:1.4"/>
+<path d="M314.424,127.176 L320.376,124.824" style="fill:none;stroke:var(--accent);stroke-width:1.4"/>
+<path d="M310.274,116.676 L316.226,114.324" style="fill:none;stroke:var(--accent);stroke-width:1.4"/>
+<path d="M306.124,106.176 L312.076,103.824" style="fill:none;stroke:var(--accent);stroke-width:1.4"/>
+<path d="M301.974,95.6762 L307.926,93.3238" style="fill:none;stroke:var(--accent);stroke-width:1.4"/>
+<path d="M297.824,85.1762 L303.776,82.8238" style="fill:none;stroke:var(--accent);stroke-width:1.4"/>
+<path d="M293.674,74.6762 L299.626,72.3238" style="fill:none;stroke:var(--accent);stroke-width:1.4"/>
+<path d="M292,177 L334,177" style="fill:none;stroke:var(--ink);stroke-width:1.2"/><path d="M292,181 L292,173" style="fill:none;stroke:var(--ink);stroke-width:1.2"/><path d="M334,181 L334,173" style="fill:none;stroke:var(--ink);stroke-width:1.2"/>
+<text x="313" y="192" direction="rtl" style="text-anchor:middle;" data-seg="78a.12">4</text>
+<text x="318" y="212" direction="rtl" style="text-anchor:middle;font-weight:700" data-seg="78a.12">14</text>
+<text x="318" y="228" direction="rtl" style="text-anchor:middle;font-size:.7rem" data-seg="78a.12">שמואל</text>
+<rect x="190" y="63" width="12" height="105" style="fill:#cdb98f;stroke:#5b4d33;stroke-width:1.2"/>
+<path d="M241.065,169.275 L199.565,73.7248" style="fill:none;stroke:var(--accent);stroke-width:2.2"/>
+<path d="M246.935,166.725 L205.435,71.1752" style="fill:none;stroke:var(--accent);stroke-width:2.2"/>
+<path d="M236.454,158.658 L242.324,156.109" style="fill:none;stroke:var(--accent);stroke-width:1.4"/>
+<path d="M231.843,148.041 L237.713,145.492" style="fill:none;stroke:var(--accent);stroke-width:1.4"/>
+<path d="M227.232,137.425 L233.102,134.875" style="fill:none;stroke:var(--accent);stroke-width:1.4"/>
+<path d="M222.62,126.808 L228.491,124.259" style="fill:none;stroke:var(--accent);stroke-width:1.4"/>
+<path d="M218.009,116.191 L223.88,113.642" style="fill:none;stroke:var(--accent);stroke-width:1.4"/>
+<path d="M213.398,105.575 L219.268,103.025" style="fill:none;stroke:var(--accent);stroke-width:1.4"/>
+<path d="M208.787,94.9581 L214.657,92.4085" style="fill:none;stroke:var(--accent);stroke-width:1.4"/>
+<path d="M204.176,84.3415 L210.046,81.7919" style="fill:none;stroke:var(--accent);stroke-width:1.4"/>
+<path d="M202,63 L230,63" style="fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:2 2"/>
+<path d="M208,63 L208,72.45" style="fill:none;stroke:var(--no);stroke-width:2"/>
+<text x="234" y="55" direction="rtl" class="no" style="text-anchor:middle;font-size:.66rem" data-seg="78a.12">פחות מטפח</text>
+<path d="M202,177 L244,177" style="fill:none;stroke:var(--ink);stroke-width:1.2"/><path d="M202,181 L202,173" style="fill:none;stroke:var(--ink);stroke-width:1.2"/><path d="M244,181 L244,173" style="fill:none;stroke:var(--ink);stroke-width:1.2"/>
+<text x="223" y="192" direction="rtl" style="text-anchor:middle;" data-seg="78a.12">4</text>
+<text x="228" y="212" direction="rtl" style="text-anchor:middle;font-weight:700" data-seg="78a.12">13 ומשהו</text>
+<text x="228" y="228" direction="rtl" style="text-anchor:middle;font-size:.7rem" data-seg="78a.12">רב יוסף</text>
+<rect x="100" y="63" width="12" height="105" style="fill:#cdb98f;stroke:#5b4d33;stroke-width:1.2"/>
+<path d="M151.199,169.548 L109.699,94.4731" style="fill:none;stroke:var(--accent);stroke-width:2.2"/>
+<path d="M156.801,166.452 L115.301,91.3769" style="fill:none;stroke:var(--accent);stroke-width:2.2"/>
+<path d="M145.271,158.823 L150.872,155.727" style="fill:none;stroke:var(--accent);stroke-width:1.4"/>
+<path d="M139.342,148.098 L144.943,145.002" style="fill:none;stroke:var(--accent);stroke-width:1.4"/>
+<path d="M133.414,137.373 L139.015,134.277" style="fill:none;stroke:var(--accent);stroke-width:1.4"/>
+<path d="M127.485,126.648 L133.086,123.552" style="fill:none;stroke:var(--accent);stroke-width:1.4"/>
+<path d="M121.557,115.923 L127.158,112.827" style="fill:none;stroke:var(--accent);stroke-width:1.4"/>
+<path d="M115.628,105.198 L121.229,102.102" style="fill:none;stroke:var(--accent);stroke-width:1.4"/>
+<path d="M112,63 L140,63" style="fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:2 2"/>
+<path d="M118,63 L118,92.925" style="fill:none;stroke:var(--no);stroke-width:2"/>
+<text x="144" y="55" direction="rtl" class="no" style="text-anchor:middle;font-size:.66rem" data-seg="78a.13">פחות מ־3</text>
+<path d="M112,177 L154,177" style="fill:none;stroke:var(--ink);stroke-width:1.2"/><path d="M112,181 L112,173" style="fill:none;stroke:var(--ink);stroke-width:1.2"/><path d="M154,181 L154,173" style="fill:none;stroke:var(--ink);stroke-width:1.2"/>
+<text x="133" y="192" direction="rtl" style="text-anchor:middle;" data-seg="78a.12">4</text>
+<text x="138" y="212" direction="rtl" style="text-anchor:middle;font-weight:700" data-seg="78a.13">11 ומשהו</text>
+<text x="138" y="228" direction="rtl" style="text-anchor:middle;font-size:.7rem" data-seg="78a.13">אביי</text>
+<rect x="10" y="63" width="12" height="105" style="fill:#cdb98f;stroke:#5b4d33;stroke-width:1.2"/>
+<path d="M26.1632,168.291 L19.3132,93.2158" style="fill:none;stroke:var(--accent);stroke-width:2.2"/>
+<path d="M32.5368,167.709 L25.6868,92.6342" style="fill:none;stroke:var(--accent);stroke-width:2.2"/>
+<path d="M25.0216,155.778 L31.3951,155.197" style="fill:none;stroke:var(--accent);stroke-width:1.4"/>
+<path d="M23.8799,143.266 L30.2534,142.684" style="fill:none;stroke:var(--accent);stroke-width:1.4"/>
+<path d="M22.7382,130.753 L29.1118,130.172" style="fill:none;stroke:var(--accent);stroke-width:1.4"/>
+<path d="M21.5966,118.241 L27.9701,117.659" style="fill:none;stroke:var(--accent);stroke-width:1.4"/>
+<path d="M20.4549,105.728 L26.8284,105.147" style="fill:none;stroke:var(--accent);stroke-width:1.4"/>
+<path d="M22,63 L50,63" style="fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:2 2"/>
+<path d="M28,63 L28,92.925" style="fill:none;stroke:var(--no);stroke-width:2"/>
+<text x="54" y="55" direction="rtl" class="no" style="text-anchor:middle;font-size:.66rem" data-seg="78a.13">פחות מ־3</text>
+<text x="48" y="192" direction="rtl" style="text-anchor:middle;" data-seg="78a.14">זקוף</text>
+<text x="48" y="212" direction="rtl" style="text-anchor:middle;font-weight:700" data-seg="78a.14">7 ומשהו</text>
+<text x="48" y="228" direction="rtl" style="text-anchor:middle;font-size:.7rem" data-seg="78a.14">רב הונא בריה</text>
+<path d="M4,168 L356,168" style="fill:none;stroke:var(--ink);stroke-width:1.4"/>
+<text x="48" y="243" direction="rtl" style="text-anchor:middle;font-size:.7rem" data-seg="78a.14">דרב יהושע</text>
+<text x="180" y="26" direction="rtl" style="text-anchor:middle;font-weight:700" data-seg="78a.12">כותל עשרה טפחים: כמה אורך הסולם?</text>
+</svg>

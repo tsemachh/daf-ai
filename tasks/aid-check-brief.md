@@ -1,0 +1,30 @@
+# Checking a finished page against study aids collected after it was written
+(Tsemach, 2026-12-27: go over the earlier material so that nothing is inaccurate or missing.)
+
+Input per daf, in `/home/claude/daf-ai-sources/<slug>/<daf>/`: `aidcheck.md` (the page with patch paths, then the aids)
+and `pack.md` (G = Gemara, S = Steinsaltz, R = Rashi, by segment). Read all of aidcheck.md; open pack.md only at the
+segments in question (grep the segment number).
+
+Go through the aids point by point and compare with the page. Look for, in this order:
+1. **Wrong**: a statement given to the wrong sage, a question or proof aimed at the wrong opinion, a wrong conclusion
+   (dismissed / stands / teiku), a case described wrongly (shape, measure, who, where), a halacha turned round.
+2. **Missing**: a question, answer, proof, second version or opinion that is in the Gemara of this daf and not on the page.
+3. **Unclear**: the page states the words but a learner would miss the reason or the case, and the aid (with Rashi) gives it
+   in one clause. Only where it really matters. At most 3 per daf.
+
+An aid is a pointer, not a proof. **Every change must be supported by G, S or R in pack.md.** Where the aid follows Tosafot or
+another Rishon and the page follows Rashi, the page is right: leave it. Never copy an aid's wording. Nothing beyond the
+sources, no graphic content; keep the page's style (Hebrew, short, plain, respectful). Most pages were reviewed already:
+finding nothing is a normal result. Don't polish wording.
+
+Write `/home/claude/daf-ai-sources/<slug>/<daf>/review.aids.json`:
+`{"patches": [{"where","op","severity","why","new"}], "glossary": {}, "manual": []}`
+- `where` = a path as printed in aidcheck.md (`s2.steps[3].body`, `s2.flow`, `quiz[4].e`). `op` = `replace` | `insert_after`
+  (the latter only on `sN.steps[i]`, `new` = a whole step: tag, seg, type "", body, short; copy the shape of its neighbour in
+  `data/<slug>/<daf>.json`). `severity` = `ERROR` (1) | `OMISSION` (2) | `UNCLEAR` (3).
+- `new` = the full final text of the field with its markup: take the current field from `data/<slug>/<daf>.json`, since aidcheck.md
+  drops `<b>`. Gemara quotes are ״<b>…</b>״.
+- `why` must quote ≥3 consecutive words of G/S/R exactly as in pack.md, then a dash and the reason.
+- When a step changes, change the `short`, `flow`, tables, statemap and quiz that repeat the same mistake, as their own patches.
+- An `ERROR` also gets `"slide": true` when the mistake is one a slide of that sugya would repeat.
+Edit nothing else. Never touch git.

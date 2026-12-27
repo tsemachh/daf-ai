@@ -1,0 +1,27 @@
+<svg viewBox="0 0 360 252" role="img" aria-label="מבוי עקום בצורת האות ריש במבט מלמעלה, ושני פתחיו לרשות הרבים: לרב הוא כמפולש וצריך צורת הפתח בעקמומית ולחי בכל פתח; לשמואל הוא כסתום ודי בלחי בכל פתח">
+<!-- plan, not to scale; one bend, both openings to public streets (Rashi 6a). Black: the side posts; green: the form of a doorway. Left: Shmuel; right: Rav -->
+<path d="M214,42 H338 V178 H298 V82 H214 Z" style="fill:var(--accent-soft);stroke:none"/>
+<path d="M214,30 H350 V178 H338 V42 H214 Z" style="fill:#cdb98f;stroke:#5b4d33;stroke-width:1.2"/>
+<path d="M214,82 H298 V178 H286 V94 H214 Z" style="fill:#cdb98f;stroke:#5b4d33;stroke-width:1.2"/>
+<rect x="190" y="30" width="22" height="64" style="fill:var(--muted);fill-opacity:.22;stroke:none"/>
+<rect x="215" y="42" width="9" height="7" style="fill:var(--ink);stroke:none"/>
+<rect x="298" y="168" width="7" height="9" style="fill:var(--ink);stroke:none"/>
+<path d="M200,62.0 H318.0 V196" style="fill:none;stroke:var(--no);stroke-width:1.6;stroke-dasharray:5 4"/>
+<path d="M298,44 L298,80" style="fill:none;stroke:var(--ok);stroke-width:2.6"/>
+<rect x="294" y="42" width="8" height="7" style="fill:var(--ok);stroke:none"/>
+<rect x="294" y="75" width="8" height="7" style="fill:var(--ok);stroke:none"/>
+<text x="276" y="20" direction="rtl" style="text-anchor:middle;font-weight:700" data-seg="6a.5">רב: כמפולש</text>
+<text x="272" y="226" direction="rtl" class="ok" style="text-anchor:middle;" data-seg="6a.5">צורת הפתח בעקמומית</text>
+<text x="272" y="243" direction="rtl" style="text-anchor:middle;font-size:.72rem" data-seg="6a.5">ולחי בכל פתח</text>
+<path d="M34,42 H158 V178 H118 V82 H34 Z" style="fill:var(--accent-soft);stroke:none"/>
+<path d="M34,30 H170 V178 H158 V42 H34 Z" style="fill:#cdb98f;stroke:#5b4d33;stroke-width:1.2"/>
+<path d="M34,82 H118 V178 H106 V94 H34 Z" style="fill:#cdb98f;stroke:#5b4d33;stroke-width:1.2"/>
+<rect x="10" y="30" width="22" height="64" style="fill:var(--muted);fill-opacity:.22;stroke:none"/>
+<rect x="35" y="42" width="9" height="7" style="fill:var(--ink);stroke:none"/>
+<rect x="118" y="168" width="7" height="9" style="fill:var(--ink);stroke:none"/>
+<text x="96" y="20" direction="rtl" style="text-anchor:middle;font-weight:700" data-seg="6a.5">שמואל: כסתום</text>
+<text x="92" y="226" direction="rtl" class="ok" style="text-anchor:middle;" data-seg="6a.5">די בלחי בכל פתח</text>
+<text x="92" y="243" direction="rtl" style="text-anchor:middle;font-size:.72rem" data-seg="6a.5">ובעקמומית אין צריך כלום</text>
+<rect x="0" y="180" width="360" height="26" style="fill:var(--muted);fill-opacity:.22;stroke:none"/>
+<text x="180" y="198" direction="rtl" style="text-anchor:middle;" data-seg="6a.5">רשות הרבים</text>
+</svg>

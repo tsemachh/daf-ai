@@ -1,0 +1,21 @@
+<svg viewBox="0 0 360 250" role="img" aria-label="שלושה חלונות בכותל שבין שתי חצרות: ארבעה על ארבעה שמקצתו בתוך עשרה טפחים, ארבעה על ארבעה שכולו למעלה מעשרה, ושלושה על שלושה">
+<!-- to scale: 1 tefach = 10px. Dashed: 10 tefachim from the ground -->
+<rect x="14" y="46" width="332" height="160" style="fill:#cdb98f;stroke:#5b4d33;stroke-width:1.2"/>
+<path d="M4,206 L356,206" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<rect x="272" y="91" width="40" height="40" style="fill:var(--paper);stroke:var(--ok);stroke-width:2.2"/>
+<rect x="160" y="56" width="40" height="40" style="fill:var(--paper);stroke:var(--no);stroke-width:2.2"/>
+<rect x="55" y="126" width="30" height="30" style="fill:var(--paper);stroke:var(--no);stroke-width:2.2"/>
+<path d="M14,106 L346,106" style="fill:none;stroke:var(--no);stroke-width:1.6;stroke-dasharray:6 4"/>
+<path d="M336,206 L336,106" style="fill:none;stroke:var(--ink);stroke-width:1.2"/><path d="M340,206 L332,206" style="fill:none;stroke:var(--ink);stroke-width:1.2"/><path d="M340,106 L332,106" style="fill:none;stroke:var(--ink);stroke-width:1.2"/>
+<text x="328" y="164" direction="rtl" data-on-img="1" style="fill:#2b2620;text-anchor:start;" data-seg="76a.7">10</text>
+<text x="292" y="124" direction="rtl" style="text-anchor:middle;" data-seg="76a.7">4×4</text>
+<text x="180" y="80" direction="rtl" style="text-anchor:middle;" data-seg="76a.8">4×4</text>
+<text x="70" y="145" direction="rtl" style="text-anchor:middle;font-size:.7rem" data-seg="76a.8">3×3</text>
+<text x="292" y="226" direction="rtl" style="text-anchor:middle;font-size:.7rem" data-seg="76a.12">מקצתו בתוך 10</text>
+<text x="292" y="243" direction="rtl" class="ok" style="text-anchor:middle;font-size:.7rem" data-seg="76a.12">רצו, מערבין אחד</text>
+<text x="180" y="226" direction="rtl" style="text-anchor:middle;font-size:.7rem" data-seg="76a.8">כולו למעלה מ־10</text>
+<text x="180" y="243" direction="rtl" class="no" style="text-anchor:middle;font-size:.7rem" data-seg="76a.8">מערבין שנים</text>
+<text x="66" y="226" direction="rtl" style="text-anchor:middle;font-size:.7rem" data-seg="76a.8">פחות מ־4 על 4</text>
+<text x="66" y="243" direction="rtl" class="no" style="text-anchor:middle;font-size:.7rem" data-seg="76a.8">מערבין שנים</text>
+<text x="180" y="28" direction="rtl" style="text-anchor:middle;font-weight:700" data-seg="76a.7">חלון בכותל שבין שתי חצרות</text>
+</svg>

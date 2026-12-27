@@ -1,0 +1,30 @@
+<svg viewBox="0 0 360 228" role="img" aria-label="מחיצת חבלים ומחיצת קנים בגובה עשרה טפחים; בין חבל לחבל ובין קנה לקנה פחות משלושה טפחים">
+<!-- to scale: 1 tefach = 11px. Three ropes, together a little over 1 tefach thick, three spaces of a little under 3 tefachim: 10 in all (16b.9 and Rashi 16b.8). Reeds under 3 tefachim apart -->
+<path d="M4,192 L356,192" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<rect x="206" y="77" width="5" height="115" style="fill:#8a6a3c;stroke:none"/>
+<rect x="240" y="77" width="5" height="115" style="fill:#8a6a3c;stroke:none"/>
+<rect x="318" y="77" width="5" height="115" style="fill:#8a6a3c;stroke:none"/>
+<path d="M348,192 L348,159.293" style="fill:none;stroke:var(--ink);stroke-width:1.2"/><path d="M352,192 L344,192" style="fill:none;stroke:var(--ink);stroke-width:1.2"/><path d="M352,159.293 L344,159.293" style="fill:none;stroke:var(--ink);stroke-width:1.2"/>
+<rect x="200" y="155.333" width="130" height="3.96" style="fill:#b98a3a;stroke:#5b4d33;stroke-width:.6"/>
+<path d="M348,155.333 L348,122.627" style="fill:none;stroke:var(--ink);stroke-width:1.2"/><path d="M352,155.333 L344,155.333" style="fill:none;stroke:var(--ink);stroke-width:1.2"/><path d="M352,122.627 L344,122.627" style="fill:none;stroke:var(--ink);stroke-width:1.2"/>
+<rect x="200" y="118.667" width="130" height="3.96" style="fill:#b98a3a;stroke:#5b4d33;stroke-width:.6"/>
+<path d="M348,118.667 L348,85.96" style="fill:none;stroke:var(--ink);stroke-width:1.2"/><path d="M352,118.667 L344,118.667" style="fill:none;stroke:var(--ink);stroke-width:1.2"/><path d="M352,85.96 L344,85.96" style="fill:none;stroke:var(--ink);stroke-width:1.2"/>
+<rect x="200" y="82" width="130" height="3.96" style="fill:#b98a3a;stroke:#5b4d33;stroke-width:.6"/>
+<text x="282" y="179.647" direction="rtl" style="text-anchor:middle;" data-seg="16b.8">פחות מ־3</text>
+<text x="282" y="142.98" direction="rtl" style="text-anchor:middle;" data-seg="16b.8">פחות מ־3</text>
+<text x="282" y="106.313" direction="rtl" style="text-anchor:middle;" data-seg="16b.8">פחות מ־3</text>
+<rect x="18" y="82" width="4" height="110" style="fill:#6f8f4a;stroke:#3f5529;stroke-width:.6"/>
+<rect x="49.35" y="82" width="4" height="110" style="fill:#6f8f4a;stroke:#3f5529;stroke-width:.6"/>
+<rect x="80.7" y="82" width="4" height="110" style="fill:#6f8f4a;stroke:#3f5529;stroke-width:.6"/>
+<rect x="112.05" y="82" width="4" height="110" style="fill:#6f8f4a;stroke:#3f5529;stroke-width:.6"/>
+<rect x="143.4" y="82" width="4" height="110" style="fill:#6f8f4a;stroke:#3f5529;stroke-width:.6"/>
+<rect x="174.75" y="82" width="4" height="110" style="fill:#6f8f4a;stroke:#3f5529;stroke-width:.6"/>
+<path d="M22,202 L49.35,202" style="fill:none;stroke:var(--ink);stroke-width:1.2"/><path d="M22,206 L22,198" style="fill:none;stroke:var(--ink);stroke-width:1.2"/><path d="M49.35,206 L49.35,198" style="fill:none;stroke:var(--ink);stroke-width:1.2"/>
+<text x="36" y="219" direction="rtl" style="text-anchor:middle;" data-seg="16b.10">פחות מ־3</text>
+<path d="M189,192 L189,82" style="fill:none;stroke:var(--ink);stroke-width:1.2"/><path d="M193,192 L185,192" style="fill:none;stroke:var(--ink);stroke-width:1.2"/><path d="M193,82 L185,82" style="fill:none;stroke:var(--ink);stroke-width:1.2"/>
+<text x="189" y="72" direction="rtl" style="text-anchor:middle;" data-seg="16b.9">10 טפחים</text>
+<text x="268" y="34" direction="rtl" style="text-anchor:middle;font-weight:700" data-seg="16b.8">חבלים (ערב)</text>
+<text x="268" y="52" direction="rtl" style="text-anchor:middle;" data-seg="16b.8">שלושה, זה למעלה מזה</text>
+<text x="92" y="34" direction="rtl" style="text-anchor:middle;font-weight:700" data-seg="16b.10">קנים (שתי)</text>
+<text x="92" y="52" direction="rtl" style="text-anchor:middle;" data-seg="16b.10">נעוצים ועומדים</text>
+</svg>

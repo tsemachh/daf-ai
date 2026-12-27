@@ -1,0 +1,8 @@
+<svg viewBox="0 0 360 234" role="img" aria-label="קידור בהר: כל שני מודדים מותחים חבל של ארבע אמות, התחתון כנגד ליבו והעליון כנגד מרגלותיו, והמדידה עולה כמדרגות">
+<!-- to scale, rendered from a 3D model: a slope rising 10 tefachim in 4 amot; ropes of exactly 4 amot from the lower man's heart to the upper man's feet; the men are 3 amot tall -->
+<image href="/figs/eruvin-slope-rope.webp" x="0" y="0" width="360" height="234"/>
+<text x="258" y="196" direction="rtl" data-on-img="1" style="text-anchor:middle;fill:#14203a;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round;font-weight:700;" data-seg="58b.10">כל חבל: 4 אמות</text>
+<text x="49" y="99" direction="rtl" data-on-img="1" style="text-anchor:middle;fill:#14203a;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round;font-weight:700;" data-seg="58b.10">כנגד לבו</text>
+<text x="158" y="168" direction="rtl" data-on-img="1" style="text-anchor:middle;fill:#14203a;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round;font-weight:700;" data-seg="58b.10">כנגד מרגלותיו</text>
+<text x="258" y="216" direction="rtl" data-on-img="1" style="text-anchor:middle;fill:#14203a;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round;font-weight:700;font-size:.72rem;" data-seg="58b.7">10 טפחים גובה בכל 4 אמות</text>
+</svg>

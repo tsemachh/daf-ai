@@ -1,0 +1,24 @@
+<svg viewBox="0 0 360 232" role="img" aria-label="לחי במבט מלמעלה: מימין לחי שבולט לתוך רוחב המבוי ושווה עם קצה הכותל מבחוץ; משמאל לחי שנמשך החוצה ושווה עם דופן המבוי מבפנים">
+<!-- plan, not to scale, after Rashi 9b. Green: the post. Dashed: the side on which it is level with the wall, so it is not noticed from there -->
+<rect x="198" y="44" width="34" height="96" style="fill:#cdb98f;stroke:#5b4d33;stroke-width:1.2"/>
+<rect x="308" y="44" width="34" height="96" style="fill:#cdb98f;stroke:#5b4d33;stroke-width:1.2"/>
+<rect x="232" y="112" width="13" height="28" style="fill:var(--ok);stroke:var(--ink);stroke-width:1"/>
+<path d="M198,140 L250,140" style="fill:none;stroke:var(--accent);stroke-width:1.6;stroke-dasharray:4 3"/>
+<text x="270" y="30" direction="rtl" style="text-anchor:middle;font-weight:700;font-size:.72rem" data-seg="9b.5">נראה מבפנים, שווה מבחוץ</text>
+<text x="270" y="76" direction="rtl" style="text-anchor:middle;" data-seg="9b.5">בתוך</text>
+<text x="270" y="92" direction="rtl" style="text-anchor:middle;" data-seg="9b.5">המבוי</text>
+<text x="284" y="162" direction="rtl" class="sm" style="text-anchor:middle;" data-seg="9b.5">חוץ</text>
+<text x="270" y="206" direction="rtl" class="ok" style="text-anchor:middle;" data-seg="9b.5">נידון משום לחי</text>
+<text x="270" y="223" direction="rtl" class="ok" style="text-anchor:middle;" data-seg="9b.5">לדברי הכל</text>
+<rect x="18" y="44" width="34" height="96" style="fill:#cdb98f;stroke:#5b4d33;stroke-width:1.2"/>
+<rect x="128" y="44" width="34" height="96" style="fill:#cdb98f;stroke:#5b4d33;stroke-width:1.2"/>
+<rect x="36" y="140" width="16" height="28" style="fill:var(--ok);stroke:var(--ink);stroke-width:1"/>
+<path d="M52,48 L52,172" style="fill:none;stroke:var(--accent);stroke-width:1.6;stroke-dasharray:4 3"/>
+<text x="90" y="30" direction="rtl" style="text-anchor:middle;font-weight:700;font-size:.72rem" data-seg="9b.5">נראה מבחוץ, שווה מבפנים</text>
+<text x="90" y="76" direction="rtl" style="text-anchor:middle;" data-seg="9b.5">בתוך</text>
+<text x="90" y="92" direction="rtl" style="text-anchor:middle;" data-seg="9b.5">המבוי</text>
+<text x="104" y="162" direction="rtl" class="sm" style="text-anchor:middle;" data-seg="9b.5">חוץ</text>
+<text x="90" y="206" direction="rtl" style="text-anchor:middle;" data-seg="10a.9">מחלוקת. והלכתא:</text>
+<text x="90" y="223" direction="rtl" class="ok" style="text-anchor:middle;" data-seg="10a.9">נידון משום לחי</text>
+<rect x="0" y="176" width="360" height="2" style="fill:var(--line);stroke:none"/>
+</svg>
