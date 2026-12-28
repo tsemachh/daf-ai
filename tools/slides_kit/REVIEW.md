@@ -59,3 +59,5 @@ Rules file: `/home/claude/daf-ai/tasks/slides-brief.md` — read it first, it wi
 - "הלכה כ…" is fine only when the page itself says so.
 - Several reviewers run at once and share the scratchpad: write every working file only inside your own `<W>` folder.
 - The page JSON wins over the slide's own wording; slides are 1344x756 since 15/12 (patch.py takes the size from the image).
+- (28/12) Modesty: only real nudity is held; clothed women are not listed. An invented קשיא / תיקו / הלכה / "פוסק" label is a content error: remove or reword it. A misquoted verse (even one letter) is an error too.
+- (28/12) Write the reply to `<W>/review.txt`; `pub.py` reads its map / drop / hold / replace lines (all replacements on the `replace:` line, `n=/full/path`). The final message is one line per deck: number of fixes, and anything that needs a decision.
