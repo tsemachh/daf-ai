@@ -3,6 +3,10 @@ Two stages (Tsemach, 25/12): SEND = make as many decks as NotebookLM allows unti
 Deck PDFs live in ~/Downloads/Talmud-and-Torah/<Masechet>/NNN <name>.pdf (see runbook 27/12).
 Keep this file current every run: move rows between the sections, oldest first.
 
+## CLAIMED — read first (one session at a time)
+A run takes only rows that nobody has claimed here. Claim = add a line, commit and push BEFORE starting; remove it when done. A claim older than 12 hours is void.
+- 28/12 15:05, day session (Tsemach, in chat; no publish cap today): PROCESS Yoma 32–44, 46–81 and Yoma 20 / Pesachim 86 / 114 when they exist. SEND Yoma 82–88, those three re-sends, then Sukkah 2–19, 30–56 and Beitzah 2–9. Other runs on 28/12: if this line is still here, do nothing on decks and report so.
+
 ## Sources in, no deck sent yet
 - Yoma 82–88 — notebook "סוגיות במסכת יומא" https://notebook.google.com/notebook/507f9375-aa47-4a34-ac60-3ca9b88417c9 (95/300; sources for Yoma 57–88, 88 has only 88a); send queue in tasks/nlm_queue.json (fetch via api.github.com contents with Accept: application/vnd.github.raw — raw.githubusercontent.com served a stale copy right after a push; drop entries once sent)
 - Yoma is then fully in; next masechet after Yoma: none queued yet
