@@ -112,7 +112,7 @@ missing or the API fails, note it in the report and continue with §2.
   (lines `tz-<slug>-<daf><a|b>.pdf <bytes>` + the PDF bytes): if the Mac is reachable, stage the bundle, unpack, and run
   align_pdf + publish for the receiving amud and the giving amud; if it is not, append `<slug>/<daf><amud>` to
   `tasks/tzurat-todo.txt` and move on.
-- **Ahead queue:** then take up to 5 lines from `tasks/ahead.txt` in a run that starts before 12:00 Asia/Jerusalem (the 04:47 run, or a manual morning run); a run from 12:00 on takes none — owner, 2026-12-16: 5 new dapim a night, one daf at a time, committing and pushing each daf as soon as it is verified (`<slug>/<daf>` of the next masechtot,
+- **Ahead queue:** then take up to 20 lines from `tasks/ahead.txt` in a run that starts before 12:00 Asia/Jerusalem (the 04:47 run, or a manual morning run); a run from 12:00 on takes none — owner, 2026-12-28: 20 new dapim a night (was 5), one daf at a time, each with the full §3–§5 process and its §5a review — if the run gets long or a usage limit is near, stop after the daf in hand rather than shorten the checks; the 12:47 run does not make up the rest, and nothing starts after Friday 13:00 — committing and pushing each daf as soon as it is verified (`<slug>/<daf>` of the next masechtot,
   prepared early, top first; skip lines whose JSON exists). Find each daf's Daf Yomi date with
   `python -c "import build; print(build.yomi_date('<slug>', <daf>))"` (the cycle nearest today — may be years ahead, e.g. a masechet
   learned out of order), or `python tools/dafyomi.py <date>` to confirm; fetch its
@@ -120,6 +120,7 @@ missing or the API fails, note it in the report and continue with §2.
   then the same §3–§5 process, with that date in `card.date` / `meta`. Remove the line in the commit that
   adds the daf. The home page only lists dapim within the coming week, so early dapim stay out of sight
   until their time; their masechet page shows them.
+- **Beitzah (owner, 2026-12-28):** the queue holds Beitzah 10–34 and 36–40 (35 exists). The start of daf 10 is already held on the page of 9: daf 10 starts at segment 10a.10. Pages 34 and 36 border the existing 35: read it first, and do not repeat its sugyot. Sources are collected (`beitzah/_sources.json`): Sefaria, Rashi, Steinsaltz and Kollel Iyun Hadaf for every daf; Rav Uri Brilliant and Daf Spoiler have nothing on Beitzah. Run `aid_pack.py` and the aid check for each page.
 - **Queue order (owner, 2026-10-18; Berachot and this cycle are done as of 2026-11-14 — the queue now runs into Shabbat):** finish Berachot, then the rest of this cycle in Shas order — Temurah, Keritot,
   Meilah, Kinnim, Tamid, Middot, Niddah — as listed in `tasks/ahead.txt`. A masechet's first daf may need its perakim
   in `data/perakim.json` (add them from Sefaria's index if missing, e.g. Kinnim, Middot). Kinnim and Middot are Mishnah
