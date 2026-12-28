@@ -1,4 +1,5 @@
-<svg viewBox="0 0 360 320" role="img" aria-label="בית הפרס: שדה שנחרש בה קבר ושתי השדות שבכיוון החרישה — לרבנן ולרבי אליעזר">
+<svg class="fig-bp" viewBox="0 0 360 320" role="img" aria-label="בית הפרס: שדה שנחרש בה קבר ושתי השדות שבכיוון החרישה — לרבנן ולרבי אליעזר">
+  <style>.fig svg.fig-bp text{font-size:.66rem}.fig svg.fig-bp text.sm{font-size:.6rem}</style>
   <g style="fill:#a8b48a;fill-opacity:.4;stroke:#7d7454;stroke-width:1.2">
     <rect x="152" y="28" width="56" height="56"/><rect x="92" y="88" width="56" height="56"/><rect x="152" y="88" width="56" height="56"/><rect x="212" y="88" width="56" height="56"/><rect x="152" y="148" width="56" height="56"/>
   </g>
@@ -17,10 +18,10 @@
     <text x="8" y="122" class="l" data-seg="13a.1">מערב</text>
     <text x="8" y="44" class="l" data-seg="13a.1">שדה שהיה בה הקבר —</text>
     <text x="8" y="58" class="sm l" data-seg="13a.1">כולה בית הפרס</text><path class="ld" d="M80,64 L168,112"/>
-    <text x="148" y="170" data-seg="13a.1">מלא מענה</text>
-    <text x="148" y="184" class="sm" data-seg="13a.1">מאה אמה</text>
-    <text x="212" y="170" class="l" data-seg="13a.1">מלא מענה</text>
-    <text x="212" y="184" class="sm l" data-seg="13a.1">מאה אמה</text>
+    <text x="146" y="172" data-seg="13a.1">מלא מענה</text>
+    <text x="146" y="185" class="sm" data-seg="13a.1">מאה אמה</text>
+    <text x="214" y="172" class="l" data-seg="13a.1">מלא מענה</text>
+    <text x="214" y="185" class="sm l" data-seg="13a.1">מאה אמה</text>
     <text x="8" y="200" class="sm l" data-seg="13a.1">(לא בשיעור)</text>
     <text x="352" y="36" class="sm" data-seg="13a.1">אם דרך לחרוש מזרח ומערב;</text>
     <text x="352" y="50" class="sm" data-seg="13a.1">ואם צפון ודרום —</text>
@@ -34,7 +35,7 @@
   <rect x="44" y="258" width="22" height="22" style="fill:none;stroke:#5e5850;stroke-width:2"/>
   <rect x="51" y="265" width="8" height="6" rx="1" style="fill:#5e5850"/>
   <g class="lb">
-    <text x="100" y="236" class="sm l" data-seg="12b.12">בית הפרס</text><path class="ld" d="M98,240 L62,262"/>
+    <text x="96" y="306" class="sm l" data-seg="12b.12">בית הפרס</text><path class="ld" d="M94,300 L62,276"/>
     <text x="352" y="236" data-seg="12b.12">ר׳ אליעזר: בית הפרס עושה בית הפרס</text>
     <text x="352" y="252" class="sm" data-seg="12b.12">כל ארבע השדות שסביב — אם נחרשו</text>
     <text x="352" y="272" class="sm" data-seg="12b.12">רבנן: אין בית הפרס עושה בית הפרס</text>
