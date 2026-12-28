@@ -92,6 +92,7 @@ window.makeDeckEn = async function (srcs, title, rows, go, extra) {
   if (go) { const g = B(ov, /^Generate/); if (!g || g.disabled) return { err: 'no generate', picked, foot: ov.innerText.slice(-200) }; g.click(); await sleep(2500); }
   return { picked: picked.length, cnt, n, lang, open: !!ov.querySelector('textarea') };
 };
+// studio()/titles() merge identical lines: several "המערכת יוצרת" rows show as one, so count sends by RES, not by the list.
 // titles() → the Studio list, newest first. await om(title,[x,y]) opens that deck's ⋮ menu and returns "title x,y" of its PDF item;
 // then one real click there downloads it (throws if the item is not at the expected spot). Rows in the middle of the list: 162,134.
 window.titles = () => studio().map(x => x.replace(/^עוד לא קראתי /, '').replace(/\s*\d+ מקורות.*/, '').slice(0, 60));

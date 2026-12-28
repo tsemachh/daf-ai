@@ -4,22 +4,19 @@ Deck PDFs live in ~/Downloads/Talmud-and-Torah/<Masechet>/NNN <name>.pdf (see ru
 Keep this file current every run: move rows between the sections, oldest first.
 
 ## CLAIMED — read first (one session at a time)
-A run takes only rows that nobody has claimed here. Claim = add a line, commit and push BEFORE starting; remove it when done. A claim older than 12 hours is void.
-- 28/12 15:05, day session (Tsemach, in chat; no publish cap today): PROCESS Yoma 76–81 and Yoma 20 / Pesachim 86 / 114 when they exist. SEND Yoma 88, those three re-sends, then Sukkah 9–19, 30–56 and Beitzah 2–9. Other runs on 28/12: if this line is still here, do nothing on decks and report so.
+A run takes only rows that nobody has claimed here. Claim = add a line, commit and push BEFORE starting; remove it when done. A claim older than 24 hours is void.
+- 28/12 21:20, chat session (Tsemach: do ALL missing decks, no publish cap): PROCESS everything in Studio (Yoma 20, 76–81, 88, Pesachim 86, 114, Sukkah 9–19) and SEND + PROCESS Sukkah 30–56, Beitzah 2–9. Other runs while this line is here and under 24 hours old: do nothing on decks and report so.
 
 ## Sources in, no deck sent yet
-- Yoma 82–88 — notebook "סוגיות במסכת יומא" https://notebook.google.com/notebook/507f9375-aa47-4a34-ac60-3ca9b88417c9 (95/300; sources for Yoma 57–88, 88 has only 88a); send queue in tasks/nlm_queue.json (fetch via api.github.com contents with Accept: application/vnd.github.raw — raw.githubusercontent.com served a stale copy right after a push; drop entries once sent)
+- Sukkah 30–56, Beitzah 2–9 — tasks/nlm_queue.json (fetch via api.github.com contents with Accept: application/vnd.github.raw)
 
 ## Sent — waiting / ready in Studio (not published)
 Studio titles are invented by NotebookLM — match by daf.
 Notebook "פסחים ב׳" (9ff4d0f4…):
-- Pesachim 86 — no Studio row with its daf found in "פסחים ב׳" on 27/12 night (titles invented — look again; re-send only if truly missing) (84, 85, 87–89 published 27/12 night)
-- Pesachim 114 — no Studio row found by title on 27/12 night (like 86): look again, re-send if missing
-- Yoma 20 — no Studio row (re-send); Yoma 2–19, 21–31 and 45 published 28/12
+- 28/12 21:18 sent direct: Yoma 20, Pesachim 86, Pesachim 114
 Notebook "סוגיות במסכת יומא" (507f9375…):
 - Yoma 76–81 scheduled in Studio 28/12 (after 17:00–19:00)
-- Next send: tasks/nlm_queue.json from Yoma 88 (sent 28/12 16:20 but no Studio row; row 3 reworded), then Sukkah 9; NotebookLM limit resets 28/12 21:14
-- Sources for Sukkah 2–19, 30–56 and Beitzah 2–9 added to "סוגיות במסכת יומא" (507f9375…, 254/300) 28/12; queue: tasks/nlm_queue.json; re-sends (notebook "פסחים ב׳"): tasks/nlm_queue_resend.json
+- 28/12 21:20 sent: Yoma 88, Sukkah 9–16 direct, 17–19 "create later"
 Tip: the PDF item in the ⋮ menu was at y=154 on 25/12 (y=190 saved a .pptx) — always use the rect openMenu returns.
 
 ## Published (latest)
