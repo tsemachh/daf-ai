@@ -17,7 +17,8 @@ Notebook "פסחים ב׳" (9ff4d0f4…):
 - Pesachim 114 — no Studio row found by title on 27/12 night (like 86): look again, re-send if missing
 - Yoma 20 — no Studio row (re-send); Yoma 2–19, 21–31 and 45 published 28/12
 Notebook "סוגיות במסכת יומא" (507f9375…):
-- Yoma 76–81 scheduled in Studio 28/12 (after 17:00–19:00); Yoma 75 has no Studio row — in the queue again
+- Yoma 76–81 scheduled in Studio 28/12 (after 17:00–19:00)
+- 28/12 16:20 sent direct (507f9375…): Yoma 75, 82–88, Sukkah 2–8 — check studio(), do not re-create. Next send: Sukkah 9
 - Sources for Sukkah 2–19, 30–56 and Beitzah 2–9 added to "סוגיות במסכת יומא" (507f9375…, 254/300) 28/12; queue: tasks/nlm_queue.json; re-sends (notebook "פסחים ב׳"): tasks/nlm_queue_resend.json
 Tip: the PDF item in the ⋮ menu was at y=154 on 25/12 (y=190 saved a .pptx) — always use the rect openMenu returns.
 
