@@ -92,3 +92,30 @@ window.makeDeckEn = async function (srcs, title, rows, go, extra) {
   if (go) { const g = B(ov, /^Generate/); if (!g || g.disabled) return { err: 'no generate', picked, foot: ov.innerText.slice(-200) }; g.click(); await sleep(2500); }
   return { picked: picked.length, cnt, n, lang, open: !!ov.querySelector('textarea') };
 };
+// titles() → the Studio list, newest first. await om(title,[x,y]) opens that deck's ⋮ menu and returns "title x,y" of its PDF item;
+// then one real click there downloads it (throws if the item is not at the expected spot). Rows in the middle of the list: 162,134.
+window.titles = () => studio().map(x => x.replace(/^עוד לא קראתי /, '').replace(/\s*\d+ מקורות.*/, '').slice(0, 60));
+window.om = async function (t, exp) {
+  document.querySelector('.cdk-overlay-backdrop')?.click(); await sleep(300);
+  const leaf = [...document.querySelectorAll('*')].find(e => e.children.length === 0 && norm(e.textContent) === t && e.getBoundingClientRect().right < 400 && e.getBoundingClientRect().width);
+  if (!leaf) throw 'no row ' + t; leaf.scrollIntoView({ block: 'center' }); await sleep(400);
+  let e = leaf, b = null; for (let i = 0; i < 9 && !b; i++) { e = e.parentElement; b = [...e.querySelectorAll('button')].find(x => /more_vert/.test(x.innerText) && x.getBoundingClientRect().right < 400); }
+  b.click(); await sleep(900);
+  const r = [...document.querySelectorAll('.cdk-overlay-container [role=menuitem]')].find(x => /PDF/.test(x.innerText)).getBoundingClientRect();
+  const p = [Math.round(r.left + r.width / 2), Math.round(r.top + r.height / 2)];
+  if (exp && (Math.abs(p[0] - exp[0]) > 12 || Math.abs(p[1] - exp[1]) > 10)) { document.querySelector('.cdk-overlay-backdrop')?.click(); throw 'moved ' + t + ' ' + p; }
+  return t + ' ' + p;
+};
+// sendLoop(Q, from): sends the queue rows one by one, results in RES; stops at the limit or when a source is missing. Don't await it; poll RES
+// (keep polling: a background tab is throttled).
+window.RES = [];
+window.sendLoop = async function (Q, from) {
+  window.RUN = true;
+  for (let i = from || 0; i < Q.length; i++) {
+    document.querySelector('.cdk-overlay-backdrop')?.click(); await sleep(600); let r;
+    try { r = await makeDeck(Q[i][1], Q[i][2], Q[i][3], true, Q[i][5]); } catch (e) { r = 'err ' + e; }
+    RES.push([Q[i][0], typeof r === 'string' ? r : r.how + ' ' + r.picked.length]);
+    if (typeof r === 'string' || r.picked.length < Q[i][1].length) break; await sleep(3000);
+  }
+  window.RUN = false;
+};
