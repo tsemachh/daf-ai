@@ -5,7 +5,7 @@ Keep this file current every run: move rows between the sections, oldest first.
 
 ## CLAIMED — read first (one session at a time)
 A run takes only rows that nobody has claimed here. Claim = add a line, commit and push BEFORE starting; remove it when done. A claim older than 24 hours is void.
-- 28/12 21:20, chat session (Tsemach: do ALL missing decks, no publish cap): PROCESS everything in Studio (Yoma 20, 76–81, 88, Pesachim 86, 114, Sukkah 9–19) and SEND + PROCESS Sukkah 30–56, Beitzah 2–9. Other runs while this line is here and under 24 hours old: do nothing on decks and report so.
+- 28/12 21:20, chat session (Tsemach: do ALL missing decks, no publish cap): PROCESS everything in Studio (Yoma 76, 78, 80, Sukkah 17–19) and SEND + PROCESS Sukkah 30–56, Beitzah 2–9. Other runs while this line is here and under 24 hours old: do nothing on decks and report so.
 
 ## Sources in, no deck sent yet
 - Sukkah 30–56, Beitzah 2–9 — tasks/nlm_queue.json (fetch via api.github.com contents with Accept: application/vnd.github.raw)
@@ -13,13 +13,13 @@ A run takes only rows that nobody has claimed here. Claim = add a line, commit a
 ## Sent — waiting / ready in Studio (not published)
 Studio titles are invented by NotebookLM — match by daf.
 Notebook "פסחים ב׳" (9ff4d0f4…):
-- 28/12 21:18 sent direct: Yoma 20, Pesachim 86, Pesachim 114
 Notebook "סוגיות במסכת יומא" (507f9375…):
-- Yoma 76–81 scheduled in Studio 28/12 (after 17:00–19:00)
-- 28/12 21:20 sent: Yoma 88, Sukkah 9–16 direct, 17–19 "create later"
+- Yoma 80 ready in Studio ("יומא דף פ׳"); Yoma 76, 78 scheduled (after 02:00)
+- Sukkah 17–19 "create later" (after 02:00)
 Tip: the PDF item in the ⋮ menu was at y=154 on 25/12 (y=190 saved a .pptx) — always use the rect openMenu returns.
 
 ## Published (latest)
+- 28/12 ~22:00: Yoma 20, 77, 79, 81, 88, Sukkah 9–16, Pesachim 86, 114 (15)
 - 28/12 ~17:10: Yoma 75, 82–87, Sukkah 2–8 (14) — PDFs in ~/Downloads/Talmud-and-Torah/Yoma and /Sukkah. Sukkah 8 is thin: the opening of sugya 1 (R. Yochanan's 24 sitters) is on no slide.
 - 28/12 ~15:30 (day session, Tsemach: work on both now): Yoma 32–44, 46–74 (42) — PDFs in ~/Downloads/Talmud-and-Torah/Yoma/0NN *.pdf
 - 28/12 11:45 run: none (cap for 28/12 already used by the night extra, 30 decks)
