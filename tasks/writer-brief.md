@@ -82,6 +82,8 @@ Ids: `s1`, `s2`, … in order. `kind` is "sugya" for every section. `hideable`: 
    section (״גמ׳ … אימת?״): restate the Mishnah's rule and what hinges on that phrase — readers jump in by amud.
    A sugya whose title names a halachic category the page has not defined yet (אתנן, מחיר כלב, מוקצה, זב) gets an
    `unlock` saying what it is and why it matters in this sugya — reader notes, Bechorot 56, Arachin 3.
+   A sugya that returns to a question or ruling first given on an earlier daf (״בעי רבי אבין״ already asked there) says
+   so in its `unlock` with a link, `<a href="../<daf>/#<slug><daf>-<sid>">בדף …</a>` — reader note, Temurah 13 (#159).
    Every claim in `unlock` must be stated in S or R — background that "everyone knows" but the sources don't say is
    where errors creep in.
 0b. **Do not merge sugyot** (owner, 2026-12-14, Temurah 4: one 27-step section held two). A new statement by an Amora
