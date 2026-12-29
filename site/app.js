@@ -1441,10 +1441,10 @@ document.addEventListener('click',function(e){
     /* end of each sugya */
     art.querySelectorAll('section.sugya[id]').forEach(function(sec){
       var ol=sec.querySelector('ol.steps'); if(!ol) return;
-      var row=sec.querySelector(':scope > .sug-end'); if(!row){ row=document.createElement('div'); row.className='sug-end'; sec.appendChild(row);
-        var nb=btn('sug-t','<span>'+N+'</span><span>הערה</span>','הערה על הסוגיה',function(){ if(window.dafNote) window.dafNote(sidOf(sec),titleOf(sec)); }); row.appendChild(nb); }
-      if(withAsk&&!row.querySelector('.sug-ask')){ var ab=btn('sug-t sug-ask',Q+'<span>שאלה על הסוגיה</span>','שאל על הסוגיה',function(){ window.dafAsk(sidOf(sec),titleOf(sec)); }); row.insertBefore(ab,row.firstChild);
-        var cn=(window.dafAskCounts||{})[sidOf(sec)]; if(cn){ var pb=btn('sug-t sug-prev','<span>💬</span><span>שאלות קודמות ('+cn+')</span>','שאלות קודמות על הסוגיה',function(){ window.dafAsk(sidOf(sec),titleOf(sec),null,true); }); ab.after(pb); } }
+      var row=sec.querySelector(':scope > .sug-end'); if(!row){ row=document.createElement('div'); row.className='sug-end'; sec.appendChild(row); }
+      if(!row.querySelector('.sug-note')){ var nb=btn('sug-t sug-note','<span>'+N+'</span><span>הערה</span>','הערה על הסוגיה',function(){ if(window.dafNote) window.dafNote(sidOf(sec),titleOf(sec)); }); row.appendChild(nb); }
+      if(withAsk&&!row.querySelector('.sug-ask')){ var ab=btn('sug-t sug-ask',Q+'<span>שאלה</span>','שאל על הסוגיה',function(){ window.dafAsk(sidOf(sec),titleOf(sec)); }); row.insertBefore(ab,row.querySelector('.sug-note'));
+        var cn=(window.dafAskCounts||{})[sidOf(sec)]; if(cn){ var pb=btn('sug-t sug-prev','<span>💬</span><span>'+cn+'</span>','שאלות קודמות על הסוגיה',function(){ window.dafAsk(sidOf(sec),titleOf(sec),null,true); }); ab.after(pb); } }
     });
   }
   function go(){ add(!!window.dafAsk); }
@@ -1607,7 +1607,7 @@ document.addEventListener('click',function(e){
       var b=document.createElement('button'); b.type='button'; b.className='sug-t sug-sl sl-btn'; b.dataset.sl=sid;
       var lb=n>1?'שקפי הסוגיה':'שקף הסוגיה';   /* singular for one slide (owner, 2026-12-21) */
       b.setAttribute('aria-label',lb+' — סיכום'); b.title=lb+' — סיכום חזותי';
-      b.innerHTML='<span>📊</span><span>'+lb+(n>1?' ('+n+')':'')+'</span>'; row.appendChild(b);
+      b.innerHTML='<span>📊</span><span>'+(n>1?'שקפים':'שקף')+(n>1?' ('+n+')':'')+'</span>'; row.appendChild(b);
     });
     if(miss&&tries<20) setTimeout(function(){ addEnd(tries+1); },250);
   })(0);

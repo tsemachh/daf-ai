@@ -368,11 +368,11 @@
       lb.onclick=eb.onclick=function(){ var was=E.s[id]; E.s[id]=was==='learned'?'opened':'learned';
         if(E.s[id]==='learned'){ delete S.later[P.k+'#'+id]; markDay(P); } touch(); save(); paint();
         toast(E.s[id]==='learned'?'הסוגיה סומנה כנלמדה':'הסימון ״נלמד״ בוטל',function(){ if(was) E.s[id]=was; else delete E.s[id]; save(); paint(); }); };
-      var h3=sec.querySelector(':scope > h3'); if(h3){ h3.classList.add('has-lrn'); h3.appendChild(lb); } else tl.insertBefore(lb,tl.firstChild);
+      var h3=sec.querySelector(':scope > h3'); if(h3){ h3.classList.add('has-lrn'); var ht=el('span','pg-ht'); while(h3.firstChild) ht.appendChild(h3.firstChild); h3.appendChild(ht);  /* one flex item, or a linked name in the title becomes its own column */ var lw=el('span','pg-lw'); lw.appendChild(lb); h3.appendChild(lw); } else tl.insertBefore(lb,tl.firstChild);
       /* the same mark again where the sugya ends, so there is no need to scroll back up (owner, 2026-12-29) */
-      var er=el('div','pg-end'); er.appendChild(eb); sec.appendChild(er); learnB[id]=[lb,eb];
+      var er=sec.querySelector(':scope > .sug-end'); if(!er){ er=el('div','sug-end'); sec.appendChild(er); } er.insertBefore(eb,er.firstChild); learnB[id]=[lb,eb];
       stepEls[id]=[].slice.call(sec.querySelectorAll('.steps > li[data-k]'));
-      if(stepEls[id].length){ var sc=el('span','pg-stc'); sc.hidden=true; lb.before(sc); stcB[id]=sc; }
+      if(stepEls[id].length){ var sc=el('span','pg-stc'); sc.hidden=true; lb.after(sc); stcB[id]=sc; }
     });
     /* finished the daf: a clear banner after the last sugya, leading to the understanding questions */
     var qsec=document.getElementById(art.id+'-quiz'), dban=null;
@@ -400,9 +400,9 @@
       P.n.forEach(function(id){
         var se=stepEls[id]; if(se&&se.length){ var lrn=E.s[id]==='learned', v=stOf(E,id), nr=0;
           se.forEach(function(li){ var r=lrn||bHas(v,+li.dataset.k); if(r) nr++; if(li.classList.contains('rd')!==r) li.classList.toggle('rd',r); });
-          var sc=stcB[id]; if(sc){ var show=!lrn&&nr>0, tx=nr+'/'+se.length; sc.hidden=!show; if(show&&sc.textContent!==tx){ sc.textContent=tx; sc.title='נקראו '+nr+' מתוך '+se.length+' שלבים'; } } }
+          var sc=stcB[id]; if(sc){ var show=!lrn&&nr>0, tx=nr+' מתוך '+se.length; sc.hidden=!show; if(show&&sc.dataset.t!==tx){ sc.dataset.t=tx; /* drawn by CSS, so the title's own text stays clean */ sc.setAttribute('role','img'); sc.setAttribute('aria-label','נקראו '+tx+' שלבים'); sc.title='נקראו '+nr+' מתוך '+se.length+' שלבים'; } } }
         (learnB[id]||[]).forEach(function(lb,end){ var st=E.s[id], lr=st==='learned', sg=st||'-'; if(lb.dataset.sig===sg) return; lb.dataset.sig=sg; lb.innerHTML='';
-          var tk=ticks(lr?'learned':'opened'); tk.setAttribute('aria-hidden','true'); lb.append(tk,el('span','pg-lrn-t',lr?'נלמד':end?'למדתי את הסוגיה':'למדתי')); lb.classList.toggle('on',lr); lb.setAttribute('aria-pressed',lr);
+          var tk=ticks(lr?'learned':'opened'); tk.setAttribute('aria-hidden','true'); lb.append(tk,el('span','pg-lrn-t')); lb.lastChild.dataset.t=lr?'נלמד':'למדתי'; lb.classList.toggle('on',lr); lb.setAttribute('aria-pressed',lr);
           var tip=lr?'נלמד — הקש לביטול':'סמן את הסוגיה כנלמדה'; lb.setAttribute('aria-label',tip); if(!end) lb.dataset.tip=tip; });
         var on=!!S.later[P.k+'#'+id], b=laterB[id];
         if(b){ b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); b.dataset.tip=on?'סומן ללמוד אחר כך — הקש לביטול':'ללמוד אחר כך'; b.setAttribute('aria-label',b.dataset.tip); }
