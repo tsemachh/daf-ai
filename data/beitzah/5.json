@@ -657,5 +657,28 @@
     ]
    }
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "s1": [
+    "sl-beitzah-5-01-12e37f.webp",
+    "sl-beitzah-5-02-ee0e23.webp"
+   ],
+   "s2": [
+    "sl-beitzah-5-03-bac471.webp",
+    "sl-beitzah-5-04-56371d.webp",
+    "sl-beitzah-5-05-c9d3fe.webp",
+    "sl-beitzah-5-06-ec4824.webp"
+   ],
+   "s3": [
+    "sl-beitzah-5-07-2a59af.webp"
+   ],
+   "end": [
+    "sl-beitzah-5-08-e86472.webp"
+   ]
+  }
  }
 }

@@ -975,5 +975,36 @@
     "דְּמִתְעַכַּל קִטְרַיְיהוּ."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "intro": [
+    "sl-beitzah-10-01-c4faca.webp"
+   ],
+   "s1": [
+    "sl-beitzah-10-02-fb5771.webp",
+    "sl-beitzah-10-03-d17c7c.webp",
+    "sl-beitzah-10-04-fcef10.webp",
+    "sl-beitzah-10-05-3b0075.webp"
+   ],
+   "s2": [
+    "sl-beitzah-10-06-085c1c.webp",
+    "sl-beitzah-10-07-94a7c6.webp"
+   ],
+   "s3": [
+    "sl-beitzah-10-08-b1f6f8.webp"
+   ],
+   "s4": [
+    "sl-beitzah-10-09-df490b.webp",
+    "sl-beitzah-10-10-81f9ac.webp",
+    "sl-beitzah-10-11-b6b391.webp"
+   ],
+   "end": [
+    "sl-beitzah-10-12-0f2ea3.webp"
+   ]
+  }
  }
 }
