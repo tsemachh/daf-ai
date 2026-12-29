@@ -37,7 +37,7 @@ deck dialog shows "שימוש ב-AI": stop when the used part + the estimate wou
 - Review can run in parallel: one subagent per deck with the steps of §3–4 (they must not commit; commit once at the end).
 
 ## 3. Review (every slide — see the brief)
-Spelling (reader note #72, Arachin 5): read every Hebrew word letter by letter — NotebookLM swaps look-alike letters (ז/ח/ד: ״אחוחה״, ״לבזק״) and doubles letters (״ההייקש״, ״הגוי׳יים״); fix by copying the right glyph from the same slide.
+Spelling (reader note #72, Arachin 5): read every Hebrew word letter by letter — NotebookLM swaps look-alike letters (ז/ח/ד: ״אחוחה״, ״לבזק״) and doubles letters (״ההייקש״, ״הגוי׳יים״) and drops one of a doubled pair (״כלא״ for ״כללא״ — notes #160, #163, both slides of one sugya: check every slide carrying the same title); fix by copying the right glyph from the same slide.
 Niqqud (reader note #130, Temurah 3): NotebookLM vocalizes quotes badly (״כַל לא תְעַשֶׂה״) — check every vowel of a vocalized quote against the source; if any is wrong, re-render the line without niqqud.
 Typical misses seen on the first Arachin run: a ריבוי attached to the wrong word of the Mishnah (check every
 arrow/row against our page), duplicated labels, and Roman coins with emperor portraits or idol figures in the
