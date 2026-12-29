@@ -23,7 +23,7 @@ for i, s in enumerate(d["sections"], 1):
         extra[-1] += "; השקף הראשון הוא המשנה כולה: " + " / ".join(m)
 if "--js" in sys.argv:   # sources: Sefaria pages are titled "<Name> 5a | …", our pages "<מסכת> ה׳ · …"
     sef = {"arachin": "Arakhin", "temurah": "Temurah", "keritot": "Keritot", "meilah": "Meilah", "kinnim": "Kinnim", "tamid": "Tamid",
-           "middot": "Middot", "niddah": "Niddah", "berachot": "Berakhot", "sukkah": "Sukkah", "bechorot": "Bekhorot", "beitzah": "Beitzah", "shabbat": "Shabbat", "eruvin": "Eruvin", "pesachim": "Pesachim", "yoma": "Yoma"}[slug]
+           "middot": "Middot", "niddah": "Niddah", "berachot": "Berakhot", "sukkah": "Sukkah", "bechorot": "Bekhorot", "beitzah": "Beitzah", "shabbat": "Shabbat", "eruvin": "Eruvin", "pesachim": "Pesachim", "yoma": "Yoma", "rosh-hashanah": "Rosh Hashanah"}[slug]
     j = lambda x: json.dumps(x, ensure_ascii=False)
     print(f"await makeDeck({j([f'{sef} {daf}a |', f'{sef} {daf}b |', d.get('title', '') + ' ·'])}, {j(d.get('title', ''))}, {j([r.split(': ', 1)[1] for r in rows])}, true, {j(extra)})")
     sys.exit()
