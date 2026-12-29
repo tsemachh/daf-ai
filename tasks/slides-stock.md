@@ -3,6 +3,8 @@ Two stages (Tsemach, 25/12): SEND = make as many decks as NotebookLM allows unti
 Deck PDFs live in ~/Downloads/Talmud-and-Torah/<Masechet>/NNN <name>.pdf (see runbook 27/12).
 Keep this file current every run: move rows between the sections, oldest first.
 
+**PAUSED until 30/12 11:00 (owner, 29/12 08:13: usage at 87%, stop around 90%). The 29/12 11:43 and 22:43 runs end at once: nothing sent, nothing processed. The chat session goes on at 11:07 on 30/12.**
+
 ## CLAIMED — read first (one session at a time)
 A run takes only rows that nobody has claimed here. Claim = add a line, commit and push BEFORE starting; remove it when done. A claim older than 24 hours is void.
 - 28/12 21:20, renewed 29/12 08:00, chat session (Tsemach: do ALL missing decks, no publish cap): PROCESS everything in Studio (Yoma 76, 78, Sukkah 44) and SEND + PROCESS Sukkah 45–56, Beitzah 2–9. Other runs while this line is here and under 24 hours old: do nothing on decks and report so.
