@@ -1066,5 +1066,45 @@
     "מָר סָבַר: גָּזְרִינַן צִיר בָּאֶמְצַע אַטּוּ צִיר מִן הַצַּד, וּמָר סָבַר: לָא גָּזְרִינַן."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "s1": [
+    "sl-beitzah-11-01-6e34c5.webp",
+    "sl-beitzah-11-02-c34617.webp"
+   ],
+   "s2": [
+    "sl-beitzah-11-03-03cdbd.webp"
+   ],
+   "s3": [
+    "sl-beitzah-11-04-6a96c0.webp",
+    "sl-beitzah-11-05-721672.webp"
+   ],
+   "s4": [
+    "sl-beitzah-11-06-1b9c7f.webp"
+   ],
+   "s5": [
+    "sl-beitzah-11-07-93b138.webp",
+    "sl-beitzah-11-08-7fa013.webp"
+   ],
+   "s6": [
+    "sl-beitzah-11-09-68fa7b.webp"
+   ],
+   "s7": [
+    "sl-beitzah-11-10-2559a7.webp",
+    "sl-beitzah-11-11-012e73.webp",
+    "sl-beitzah-11-12-15be46.webp",
+    "sl-beitzah-11-13-984acf.webp"
+   ],
+   "s8": [
+    "sl-beitzah-11-14-7c52a7.webp"
+   ],
+   "end": [
+    "sl-beitzah-11-15-7cd851.webp"
+   ]
+  }
  }
 }

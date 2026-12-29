@@ -1168,5 +1168,50 @@
     "אִי נָמֵי אַדְרָא כִּשְׁמֵיהּ, כִּדְאָמְרִי אִינָשֵׁי: מַאי אַדְרָא — דְּקָיְימָא לְדָרֵי דָּרֵי. תַּנְיָא נָמֵי הָכִי: שָׂדֶה שֶׁיֵּשׁ בָּהּ אֶדֶר אֵינָהּ נִגְזֶלֶת וְאֵינָהּ נֶחְמֶסֶת, וּפֵירוֹתֶיהָ מִשְׁתַּמְּרִין."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "s1": [
+    "sl-beitzah-15-01-609941.webp"
+   ],
+   "s2": [
+    "sl-beitzah-15-02-a3eb55.webp"
+   ],
+   "s3": [
+    "sl-beitzah-15-03-a500d9.webp"
+   ],
+   "s4": [
+    "sl-beitzah-15-04-d96f79.webp"
+   ],
+   "s5": [
+    "sl-beitzah-15-05-fb23d2.webp",
+    "sl-beitzah-15-06-66d26e.webp"
+   ],
+   "s6": [
+    "sl-beitzah-15-07-a82890.webp",
+    "sl-beitzah-15-08-c1bcd2.webp"
+   ],
+   "s7": [
+    "sl-beitzah-15-09-79f728.webp",
+    "sl-beitzah-15-10-d71327.webp"
+   ],
+   "s8": [
+    "sl-beitzah-15-11-1edccb.webp",
+    "sl-beitzah-15-12-2a6bbe.webp",
+    "sl-beitzah-15-13-6b11d7.webp"
+   ],
+   "s9": [
+    "sl-beitzah-15-14-764df2.webp"
+   ],
+   "s10": [
+    "sl-beitzah-15-15-3517f4.webp"
+   ],
+   "end": [
+    "sl-beitzah-15-16-c2f688.webp"
+   ]
+  }
  }
 }

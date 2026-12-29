@@ -28,7 +28,8 @@ Tip: the PDF item in the ⋮ menu was at y=154 on 25/12 (y=190 saved a .pptx) �
 - 29/12 13:15 (owner asked for 10 more decks as a usage test) sent: Beitzah 7–16 direct, 17–22 "create later", Yoma 76 and 78 again with neutral rows (the first two sends failed). Queue: Beitzah 23–24.
 
 ## Published (latest)
-- 29/12 ~13:45: Yoma 76, 78, Sukkah 44, Beitzah 4–10 (10). Yoma and Sukkah are complete. Ready in Studio, not downloaded: Beitzah 11–16; 17–22 scheduled for after 17:00.
+- 29/12 ~14:10: Beitzah 11, 14, 15, 16 (4). Beitzah 12 and 13 failed in NotebookLM; back at the head of the queue (12 reworded).
+- 29/12 ~13:45: Yoma 76, 78, Sukkah 44, Beitzah 4–10 (10). Yoma and Sukkah are complete. 17–22 scheduled for 18:00–19:00.
 - 29/12 ~08:10: Sukkah 45–56, Beitzah 2, 3 (14). Studio still holds, scheduled for after 12:00: Beitzah 4–6, Sukkah 44, maybe Yoma 76, 78.
 - 29/12 ~03:00: Yoma 80, Sukkah 17–19, 30–43 (18). Yoma 80 title slide dropped (outside content). Sukkah 32 slide 15: myrtle redrawn so three leaves leave one point.
 - 28/12 ~22:00: Yoma 20, 77, 79, 81, 88, Sukkah 9–16, Pesachim 86, 114 (15)
