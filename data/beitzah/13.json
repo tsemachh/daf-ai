@@ -944,5 +944,32 @@
     "מַחֲכוּ עֲלַהּ בְּמַעְרְבָא: כֵּיוָן דִּמְשַׁנֵּי — אֲפִילּוּ בְּכוּלַּהּ יְדָא נָמֵי. אֶלָּא אָמַר רַבִּי אֶלְעָזָר: מְנַפֵּחַ בְּיָדוֹ אַחַת, וּבְכָל כֹּחוֹ."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "intro": [
+    "sl-beitzah-13-01-2879eb.webp"
+   ],
+   "s1": [
+    "sl-beitzah-13-02-7ed0a7.webp",
+    "sl-beitzah-13-03-95534c.webp",
+    "sl-beitzah-13-04-a4b716.webp"
+   ],
+   "s2": [
+    "sl-beitzah-13-05-7878e7.webp",
+    "sl-beitzah-13-06-005e9c.webp"
+   ],
+   "s3": [
+    "sl-beitzah-13-07-7aeaf7.webp",
+    "sl-beitzah-13-08-dcc126.webp",
+    "sl-beitzah-13-09-995886.webp"
+   ],
+   "end": [
+    "sl-beitzah-13-10-39cfef.webp"
+   ]
+  }
  }
 }

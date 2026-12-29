@@ -1080,5 +1080,35 @@
     "תַּנְיָא נָמֵי הָכִי: לֹא יֹאמַר אָדָם לַחֲבֵרוֹ הֲרֵינִי עִמְּךָ בְּסֶלַע, הֲרֵינִי עִמְּךָ בִּשְׁתַּיִם, אֲבָל אוֹמֵר לוֹ: הֲרֵינִי עִמְּךָ לְמֶחֱצָה וְלִשְׁלִישׁ וְלִרְבִיעַ."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "s1": [
+    "sl-beitzah-27-01-0b968c.webp",
+    "sl-beitzah-27-02-fef45b.webp"
+   ],
+   "s2": [
+    "sl-beitzah-27-03-051a86.webp",
+    "sl-beitzah-27-04-fc05d0.webp"
+   ],
+   "s3": [
+    "sl-beitzah-27-05-44aa02.webp",
+    "sl-beitzah-27-06-f51204.webp",
+    "sl-beitzah-27-07-1f2726.webp"
+   ],
+   "s4": [
+    "sl-beitzah-27-08-d760b0.webp",
+    "sl-beitzah-27-09-54f6ee.webp"
+   ],
+   "s5": [
+    "sl-beitzah-27-10-a0792e.webp"
+   ],
+   "end": [
+    "sl-beitzah-27-11-662bc5.webp"
+   ]
+  }
  }
 }

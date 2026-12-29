@@ -1226,5 +1226,36 @@
     "אֶלָּא גְּמָרוֹ בִּידֵי אָדָם לָא קָא מִבַּעְיָא לַן. כִּי קָא מִבַּעְיָא לַן גְּמָרוֹ בִּידֵי שָׁמַיִם."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "intro": [
+    "sl-beitzah-26-01-6c1a72.webp"
+   ],
+   "s1": [
+    "sl-beitzah-26-02-17852f.webp",
+    "sl-beitzah-26-03-7edfb7.webp",
+    "sl-beitzah-26-04-9fac3f.webp"
+   ],
+   "s2": [
+    "sl-beitzah-26-05-d93ef5.webp"
+   ],
+   "s3": [
+    "sl-beitzah-26-06-9c29d8.webp",
+    "sl-beitzah-26-07-a9dbf6.webp"
+   ],
+   "s4": [
+    "sl-beitzah-26-08-def4b3.webp",
+    "sl-beitzah-26-09-da8968.webp",
+    "sl-beitzah-26-10-00ed80.webp",
+    "sl-beitzah-26-11-053e20.webp"
+   ],
+   "end": [
+    "sl-beitzah-26-12-d766da.webp"
+   ]
+  }
  }
 }

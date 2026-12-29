@@ -1018,5 +1018,39 @@
     "אַמֵּימָר וּמָר זוּטְרָא מְכַתְּפִי לְהוּ בְּשַׁבְּתָא דְרִגְלָא מִשּׁוּם בִּיעֲתוּתָא, וְאָמְרִי לַהּ מִשּׁוּם דּוּחְקָא דְצִבּוּרָא."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "intro": [
+    "sl-beitzah-25-01-9ab9de.webp"
+   ],
+   "s1": [
+    "sl-beitzah-25-02-0b1a5b.webp",
+    "sl-beitzah-25-03-4c7a6d.webp",
+    "sl-beitzah-25-04-a91653.webp"
+   ],
+   "s2": [
+    "sl-beitzah-25-05-cb6d64.webp"
+   ],
+   "s3": [
+    "sl-beitzah-25-06-424498.webp",
+    "sl-beitzah-25-07-ae2327.webp"
+   ],
+   "s4": [
+    "sl-beitzah-25-08-47e732.webp",
+    "sl-beitzah-25-09-d9da84.webp"
+   ],
+   "s5": [
+    "sl-beitzah-25-10-d3b945.webp",
+    "sl-beitzah-25-11-b56b42.webp",
+    "sl-beitzah-25-12-cd9933.webp"
+   ],
+   "end": [
+    "sl-beitzah-25-13-d02bdb.webp"
+   ]
+  }
  }
 }

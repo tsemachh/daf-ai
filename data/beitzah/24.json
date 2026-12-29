@@ -1112,5 +1112,45 @@
     "חוּץ לַתְּחוּם — אָסוּר. וְהַבָּא בִּשְׁבִיל יִשְׂרָאֵל זֶה — מוּתָּר לְיִשְׂרָאֵל אַחֵר."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "intro": [
+    "sl-beitzah-24-01-fddd9e.webp"
+   ],
+   "s1": [
+    "sl-beitzah-24-02-d5e976.webp"
+   ],
+   "s2": [
+    "sl-beitzah-24-03-9bf0a5.webp",
+    "sl-beitzah-24-04-d0a4dc.webp",
+    "sl-beitzah-24-05-ccd8bc.webp"
+   ],
+   "s3": [
+    "sl-beitzah-24-06-7bd568.webp"
+   ],
+   "s4": [
+    "sl-beitzah-24-07-be6b62.webp",
+    "sl-beitzah-24-08-cb733b.webp"
+   ],
+   "s5": [
+    "sl-beitzah-24-09-145d73.webp"
+   ],
+   "s6": [
+    "sl-beitzah-24-10-e32a42.webp",
+    "sl-beitzah-24-11-a5382f.webp"
+   ],
+   "s7": [
+    "sl-beitzah-24-12-b6c822.webp",
+    "sl-beitzah-24-13-e19fff.webp",
+    "sl-beitzah-24-14-fe97ec.webp"
+   ],
+   "end": [
+    "sl-beitzah-24-15-884a01.webp"
+   ]
+  }
  }
 }

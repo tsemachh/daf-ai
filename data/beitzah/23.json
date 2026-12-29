@@ -1306,5 +1306,42 @@
     "הֲדַרַן עֲלָךְ יוֹם טוֹב"
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "s1": [
+    "sl-beitzah-23-01-5cee8e.webp",
+    "sl-beitzah-23-02-f4d2d3.webp",
+    "sl-beitzah-23-03-f11f5b.webp",
+    "sl-beitzah-23-04-f17cfc.webp"
+   ],
+   "s2": [
+    "sl-beitzah-23-05-849cd3.webp"
+   ],
+   "s3": [
+    "sl-beitzah-23-06-bb0ccb.webp"
+   ],
+   "s4": [
+    "sl-beitzah-23-07-743041.webp"
+   ],
+   "s5": [
+    "sl-beitzah-23-08-0f8652.webp",
+    "sl-beitzah-23-09-20fea9.webp"
+   ],
+   "s6": [
+    "sl-beitzah-23-10-465f09.webp"
+   ],
+   "s7": [
+    "sl-beitzah-23-11-be7e4f.webp",
+    "sl-beitzah-23-12-f6018d.webp",
+    "sl-beitzah-23-13-64dd4c.webp"
+   ],
+   "end": [
+    "sl-beitzah-23-14-e6a9bf.webp"
+   ]
+  }
  }
 }

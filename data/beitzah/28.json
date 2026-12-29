@@ -1322,5 +1322,46 @@
     "רַב פָּפָּא אָמַר: מַתְנִיתִין וּמַתְנִיתָא — רַב מַלְכִּיָּא. שְׁמַעְתָּתָא — רַב מַלְכִּיּוֹ. וְסִימָנָיךְ: מַתְנִיתִין מַלְכְּתָא. מַאי בֵּינַיְיהוּ? אִיכָּא בֵּינַיְיהוּ שְׁפָחוֹת."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "s1": [
+    "sl-beitzah-28-01-ada835.webp",
+    "sl-beitzah-28-02-3cb0bb.webp",
+    "sl-beitzah-28-03-b76b31.webp"
+   ],
+   "s2": [
+    "sl-beitzah-28-04-f6cd09.webp",
+    "sl-beitzah-28-05-e693ed.webp"
+   ],
+   "s3": [
+    "sl-beitzah-28-06-d1adaa.webp",
+    "sl-beitzah-28-07-a487f0.webp",
+    "sl-beitzah-28-08-a4ffee.webp"
+   ],
+   "s4": [
+    "sl-beitzah-28-09-63b9f8.webp",
+    "sl-beitzah-28-10-95e0c6.webp"
+   ],
+   "s5": [
+    "sl-beitzah-28-11-40d875.webp"
+   ],
+   "s6": [
+    "sl-beitzah-28-12-583811.webp",
+    "sl-beitzah-28-13-f698da.webp"
+   ],
+   "s7": [
+    "sl-beitzah-28-14-55e99f.webp"
+   ],
+   "s8": [
+    "sl-beitzah-28-15-a637e0.webp"
+   ],
+   "end": [
+    "sl-beitzah-28-16-b0c747.webp"
+   ]
+  }
  }
 }

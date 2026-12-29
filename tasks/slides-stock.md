@@ -30,6 +30,7 @@ Tip: the PDF item in the ⋮ menu was at y=154 on 25/12 (y=190 saved a .pptx) �
 - 29/12 17:35 (owner: 4% more today, all on slides) sent: Beitzah 12, 13, 23, 24 in "סוגיות במסכת יומא"; 25–29 in "מסכת ביצה" (https://notebook.google.com/notebook/1a6f39fc-bd34-4018-b29f-bed729f1f322, 18/300 — use it for Beitzah 30+ and Rosh Hashanah). Queue empty.
 
 ## Published (latest)
+- 29/12 ~18:10: Beitzah 12, 13, 23–29 (9; Opus reviewers, the Fable limit is used up until 30/12 11:00). Only Beitzah 17–22 are left (scheduled 18:00–19:00 in Studio).
 - 29/12 ~14:10: Beitzah 11, 14, 15, 16 (4). Beitzah 12 and 13 failed in NotebookLM; back at the head of the queue (12 reworded).
 - 29/12 ~13:45: Yoma 76, 78, Sukkah 44, Beitzah 4–10 (10). Yoma and Sukkah are complete. 17–22 scheduled for 18:00–19:00.
 - 29/12 ~08:10: Sukkah 45–56, Beitzah 2, 3 (14). Studio still holds, scheduled for after 12:00: Beitzah 4–6, Sukkah 44, maybe Yoma 76, 78.

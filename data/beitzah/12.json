@@ -1118,5 +1118,38 @@
     "אֶלָּא: מַאי תְּרוּמָה — רוֹב תְּרוּמָה."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "intro": [
+    "sl-beitzah-12-01-ce0b63.webp"
+   ],
+   "s1": [
+    "sl-beitzah-12-02-29f181.webp",
+    "sl-beitzah-12-03-7a3149.webp"
+   ],
+   "s2": [
+    "sl-beitzah-12-04-86a19a.webp"
+   ],
+   "s3": [
+    "sl-beitzah-12-05-67551c.webp",
+    "sl-beitzah-12-06-2c133f.webp"
+   ],
+   "s4": [
+    "sl-beitzah-12-07-e9d468.webp",
+    "sl-beitzah-12-08-fcfb28.webp",
+    "sl-beitzah-12-09-0bb72f.webp"
+   ],
+   "s5": [
+    "sl-beitzah-12-10-d476bf.webp",
+    "sl-beitzah-12-11-d93768.webp"
+   ],
+   "end": [
+    "sl-beitzah-12-12-1b95bd.webp"
+   ]
+  }
  }
 }
