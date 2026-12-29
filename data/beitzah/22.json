@@ -1234,5 +1234,47 @@
     "אֶלָּא, אִי אִתְּמַר הָכִי אִתְּמַר, אָמַר רַב אַסִּי: מַחְלוֹקֶת לְהָרִיחַ, אֲבָל לְגַמֵּר — אָסוּר."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "s1": [
+    "sl-beitzah-22-01-e74acf.webp",
+    "sl-beitzah-22-02-feaad9.webp"
+   ],
+   "s2": [
+    "sl-beitzah-22-03-a1f3f9.webp"
+   ],
+   "s3": [
+    "sl-beitzah-22-04-73b2c3.webp",
+    "sl-beitzah-22-05-069ee4.webp"
+   ],
+   "s4": [
+    "sl-beitzah-22-06-363c09.webp"
+   ],
+   "s5": [
+    "sl-beitzah-22-07-46c9cc.webp"
+   ],
+   "s6": [
+    "sl-beitzah-22-08-9ac8fe.webp"
+   ],
+   "s7": [
+    "sl-beitzah-22-09-7db2a6.webp"
+   ],
+   "s8": [
+    "sl-beitzah-22-10-f1978f.webp",
+    "sl-beitzah-22-11-d21b24.webp",
+    "sl-beitzah-22-12-43b2bd.webp"
+   ],
+   "s9": [
+    "sl-beitzah-22-13-32b6e8.webp",
+    "sl-beitzah-22-14-ed14fd.webp"
+   ],
+   "end": [
+    "sl-beitzah-22-15-6117f4.webp"
+   ]
+  }
  }
 }

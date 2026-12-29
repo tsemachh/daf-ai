@@ -901,5 +901,41 @@
     "וְשָׁוִין שֶׁמַּשִּׁיקִין אֶת הַמַּיִם בִּכְלִי אֶבֶן לְטַהֲרָן, אֲבָל לֹא מַטְבִּילִין. וּמַטְבִּילִין מִגַּב לְגַב וּמֵחֲבוּרָה לַחֲבוּרָה."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "s1": [
+    "sl-beitzah-17-01-02980b.webp"
+   ],
+   "s2": [
+    "sl-beitzah-17-02-085471.webp"
+   ],
+   "s3": [
+    "sl-beitzah-17-03-627c3b.webp"
+   ],
+   "s4": [
+    "sl-beitzah-17-04-b0b14c.webp"
+   ],
+   "s5": [
+    "sl-beitzah-17-05-4a1a75.webp"
+   ],
+   "s6": [
+    "sl-beitzah-17-06-c2ce19.webp",
+    "sl-beitzah-17-07-e593e7.webp",
+    "sl-beitzah-17-08-c6c34a.webp"
+   ],
+   "s7": [
+    "sl-beitzah-17-09-b5eb64.webp"
+   ],
+   "s8": [
+    "sl-beitzah-17-10-423c12.webp"
+   ],
+   "end": [
+    "sl-beitzah-17-11-0c6b1e.webp"
+   ]
+  }
  }
 }

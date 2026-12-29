@@ -49,3 +49,5 @@ Tip: the PDF item in the ⋮ menu was at y=154 on 25/12 (y=190 saved a .pptx) �
 - 27/12: Pesachim 74–83 (10) — PDFs in ~/Downloads/Talmud-and-Torah/Pesachim/074…083 *.pdf
 - 26/12: Pesachim 57–62, 70–73 (10)
 - 25/12: Pesachim 44–56, 63–69 (20; Tsemach approved 10 extra that day)
+
+- 29/12 19:45 published: Beitzah 17, 18, 19, 21, 22 (874 of 875 pages have a deck). Only Beitzah 20 is left: Studio of "סוגיות במסכת יומא" shows it scheduled for after 22:00 — take it at 11:07 on 30/12.

@@ -991,5 +991,40 @@
     "וְאִיבָּעֵית אֵימָא רַבָּנַן, וְכוּלַּהּ מַתְנִיתִין בְּשַׁבָּת."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "intro": [
+    "sl-beitzah-18-01-ece897.webp"
+   ],
+   "s1": [
+    "sl-beitzah-18-02-97f710.webp"
+   ],
+   "s2": [
+    "sl-beitzah-18-03-357216.webp",
+    "sl-beitzah-18-04-379272.webp",
+    "sl-beitzah-18-05-bedff6.webp"
+   ],
+   "s3": [
+    "sl-beitzah-18-06-b41b3a.webp"
+   ],
+   "s4": [
+    "sl-beitzah-18-07-b4bb39.webp",
+    "sl-beitzah-18-08-f5c7e0.webp"
+   ],
+   "s5": [
+    "sl-beitzah-18-09-adca30.webp",
+    "sl-beitzah-18-10-f3d5c1.webp"
+   ],
+   "s6": [
+    "sl-beitzah-18-11-3aaada.webp"
+   ],
+   "end": [
+    "sl-beitzah-18-12-a79bc7.webp"
+   ]
+  }
  }
 }

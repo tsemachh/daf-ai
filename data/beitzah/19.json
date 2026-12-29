@@ -1207,5 +1207,38 @@
    ]
   }
  },
- "to_next": "Beitzah.19b.14-16"
+ "to_next": "Beitzah.19b.14-16",
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "intro": [
+    "sl-beitzah-19-01-8eb75c.webp"
+   ],
+   "s1": [
+    "sl-beitzah-19-02-0b67fa.webp",
+    "sl-beitzah-19-03-879a4e.webp"
+   ],
+   "s2": [
+    "sl-beitzah-19-04-28d045.webp"
+   ],
+   "s3": [
+    "sl-beitzah-19-05-d28bee.webp"
+   ],
+   "s4": [
+    "sl-beitzah-19-06-222ff8.webp",
+    "sl-beitzah-19-07-412c46.webp"
+   ],
+   "s5": [
+    "sl-beitzah-19-08-e7c55c.webp",
+    "sl-beitzah-19-09-8f6b9d.webp",
+    "sl-beitzah-19-10-d3101d.webp",
+    "sl-beitzah-19-11-96c891.webp"
+   ],
+   "end": [
+    "sl-beitzah-19-12-647b18.webp"
+   ]
+  }
+ }
 }
