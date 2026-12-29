@@ -902,6 +902,7 @@ a.dn-d:hover{border-color:var(--accent);background:var(--accent-soft)}
 .stg-b{display:grid;gap:0.125rem;min-width:0;flex:1}
 .stg-c{font-size:0.75rem;color:var(--muted);font-weight:700}
 .stg-q{font-weight:800;color:var(--ink);line-height:1.4}
+.stg-g{font-size:0.875rem;color:var(--muted);line-height:1.45}
 .stg-a{font-size:0.9062rem;color:var(--ink);opacity:.85;line-height:1.45}
 .stg-h.open .stg-a{display:none}
 .stg-x::before{content:"⌄";font-size:1.25rem;color:var(--accent);line-height:1}

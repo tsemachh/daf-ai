@@ -191,6 +191,9 @@ Ids: `s1`, `s2`, … in order. `kind` is "sugya" for every section. `hideable`: 
    question and its answer. `q` ≤10 words ending in ״?״ (״האם ״לא יגאל״ מופנה?״); `a` ≤18 words, what the stage
    concludes — say so when it ends in תיובתא / קשיא / תיקו. A run of parallel בעיות (״ואם תמצא לומר…״) that all end in
    one תיקו is ONE stage, not split by topic (reader note, Bechorot 38).
+   Every stage also gets `g` (its goal, ≤25 words, plain text, starting ״מטרה:״): what this stage sets out to do and how it
+   moves on from the stage before (who now asks what, and why) — e.g. ״מטרה: רב דימי ענה ״סמי נזירות״; עתה הגמרא מנסה להוכיח
+   מפסוק שנזיר כן נידר ונידב״. The first step of a stage names who speaks to whom and what they are reacting to (reader notes, Temurah 14).
    An `a` (and a step's `short`) states the accepted answer's outcome; the reason a simpler answer was rejected is
    marked as a rejection (״נדחה, כי…״) and never reads as the outcome itself (reader note, Bechorot 59).
 9. **Mishnah steps are explained too** (reader note, Bechorot 26): every clause gets its reason or what it

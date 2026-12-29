@@ -1294,7 +1294,7 @@ document.addEventListener('click',function(e){
   });
 })();
 
-/* milestones of a long sugya (section.stgd, data-stages=[{at,q,a}]): a header before each stage ("שלב 2/4" + its
+/* milestones of a long sugya (section.stgd, data-stages=[{at,q,g,a}]; g = the stage's goal: what it seeks and how it moves on from the last stage): a header before each stage ("שלב 2/4" + its
    question) and its answer; stages open by default and fold to question + answer. Inside a stage the tree depth is counted
    from the stage's first step and capped. Steps show in full (the one-line `short` is the תמצית level's). */
 (function(){
@@ -1312,8 +1312,8 @@ document.addEventListener('click',function(e){
         var base=Math.min.apply(null,mine.map(function(li){return +(li.dataset.d||0)}));
         mine.forEach(function(li){ li.dataset.stg=i; var d=Math.min(2,Math.max(0,(+(li.dataset.d||0))-base)); li.style.setProperty('--sd',d); });
         var h=document.createElement('div'); h.className='stg-h'; h.dataset.stg=i; h.setAttribute('role','button'); h.tabIndex=0;
-        h.innerHTML='<span class="stg-n">'+(i+1)+'</span><span class="stg-b"><span class="stg-c">שלב '+(i+1)+' מתוך '+S.length+'</span><span class="stg-q"></span><span class="stg-a"></span></span><span class="stg-x" aria-hidden="true"></span>';
-        h.querySelector('.stg-q').textContent=st.q; h.querySelector('.stg-a').textContent='✓ '+st.a;
+        h.innerHTML='<span class="stg-n">'+(i+1)+'</span><span class="stg-b"><span class="stg-c">שלב '+(i+1)+' מתוך '+S.length+'</span><span class="stg-q"></span>'+(st.g?'<span class="stg-g"></span>':'')+'<span class="stg-a"></span></span><span class="stg-x" aria-hidden="true"></span>';
+        h.querySelector('.stg-q').textContent=st.q; if(st.g) h.querySelector('.stg-g').textContent=st.g; h.querySelector('.stg-a').textContent='✓ '+st.a;
         ol.insertBefore(h,mine[0]);
         var f=document.createElement('div'); f.className='stg-f'; f.dataset.stg=i; f.textContent='✓ '+st.a;
         mine[mine.length-1].after(f);
