@@ -23,6 +23,7 @@ Tip: the PDF item in the ⋮ menu was at y=154 on 25/12 (y=190 saved a .pptx) �
 - 29/12 07:20 sent: Sukkah 45–56, Beitzah 2–6 (last few "create later"); queue is Beitzah 7–24. Notebook "סוגיות במסכת יומא" is full (299): Beitzah 25+ need a new notebook.
 
 ## Published (latest)
+- 29/12 ~08:10: Sukkah 45–56, Beitzah 2, 3 (14). Studio still holds, scheduled for after 12:00: Beitzah 4–6, Sukkah 44, maybe Yoma 76, 78.
 - 29/12 ~03:00: Yoma 80, Sukkah 17–19, 30–43 (18). Yoma 80 title slide dropped (outside content). Sukkah 32 slide 15: myrtle redrawn so three leaves leave one point.
 - 28/12 ~22:00: Yoma 20, 77, 79, 81, 88, Sukkah 9–16, Pesachim 86, 114 (15)
 - 28/12 ~17:10: Yoma 75, 82–87, Sukkah 2–8 (14) — PDFs in ~/Downloads/Talmud-and-Torah/Yoma and /Sukkah. Sukkah 8 is thin: the opening of sugya 1 (R. Yochanan's 24 sitters) is on no slide.
