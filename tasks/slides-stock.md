@@ -5,12 +5,12 @@ Keep this file current every run: move rows between the sections, oldest first.
 
 ## CLAIMED — read first (one session at a time)
 A run takes only rows that nobody has claimed here. Claim = add a line, commit and push BEFORE starting; remove it when done. A claim older than 24 hours is void.
-- 28/12 21:20, renewed 29/12 02:25, chat session (Tsemach: do ALL missing decks, no publish cap): PROCESS everything in Studio (Yoma 76, 78, Sukkah 44) and SEND + PROCESS Sukkah 45–56, Beitzah 2–9. Other runs while this line is here and under 24 hours old: do nothing on decks and report so.
+- 28/12 21:20, renewed 29/12 08:00, chat session (Tsemach: do ALL missing decks, no publish cap): PROCESS everything in Studio (Yoma 76, 78, Sukkah 44) and SEND + PROCESS Sukkah 45–56, Beitzah 2–9. Other runs while this line is here and under 24 hours old: do nothing on decks and report so.
 
 ## Sources in, no deck sent yet
 - Sukkah 45–56, Beitzah 2–9 — tasks/nlm_queue.json (fetch via api.github.com contents with Accept: application/vnd.github.raw)
 
-- Beitzah 10–34, 36–40: pages are being written from 29/12 (20 a night). Add a daf's 3 sources and send it only once its page is live. The chat session has claimed Beitzah 10–15 too (sources in the notebook, in the queue).
+- Beitzah 10–34, 36–40: pages are being written from 29/12 (20 a night). Add a daf's 3 sources and send it only once its page is live. The chat session has claimed Beitzah 10–24 too (sources in the notebook, in the queue).
 
 ## Sent — waiting / ready in Studio (not published)
 Studio titles are invented by NotebookLM — match by daf.
@@ -20,7 +20,7 @@ Notebook "סוגיות במסכת יומא" (507f9375…):
 - 29/12 02:20 sent: Sukkah 44 "create later" (after 7am)
 Tip: the PDF item in the ⋮ menu was at y=154 on 25/12 (y=190 saved a .pptx) — always use the rect openMenu returns.
 
-- 29/12 07:20 sent: Sukkah 45–56, Beitzah 2–6 (last few "create later"); queue now starts at Beitzah 7.
+- 29/12 07:20 sent: Sukkah 45–56, Beitzah 2–6 (last few "create later"); queue is Beitzah 7–24. Notebook "סוגיות במסכת יומא" is full (299): Beitzah 25+ need a new notebook.
 
 ## Published (latest)
 - 29/12 ~03:00: Yoma 80, Sukkah 17–19, 30–43 (18). Yoma 80 title slide dropped (outside content). Sukkah 32 slide 15: myrtle redrawn so three leaves leave one point.
