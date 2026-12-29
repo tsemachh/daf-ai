@@ -5,10 +5,10 @@ Keep this file current every run: move rows between the sections, oldest first.
 
 ## CLAIMED — read first (one session at a time)
 A run takes only rows that nobody has claimed here. Claim = add a line, commit and push BEFORE starting; remove it when done. A claim older than 24 hours is void.
-- 28/12 21:20, chat session (Tsemach: do ALL missing decks, no publish cap): PROCESS everything in Studio (Yoma 76, 78, 80, Sukkah 17–19) and SEND + PROCESS Sukkah 30–56, Beitzah 2–9. Other runs while this line is here and under 24 hours old: do nothing on decks and report so.
+- 28/12 21:20, renewed 29/12 02:25, chat session (Tsemach: do ALL missing decks, no publish cap): PROCESS everything in Studio (Yoma 76, 78, 80, Sukkah 17–19) and SEND + PROCESS Sukkah 30–56, Beitzah 2–9. Other runs while this line is here and under 24 hours old: do nothing on decks and report so.
 
 ## Sources in, no deck sent yet
-- Sukkah 30–56, Beitzah 2–9 — tasks/nlm_queue.json (fetch via api.github.com contents with Accept: application/vnd.github.raw)
+- Sukkah 45–56, Beitzah 2–9 — tasks/nlm_queue.json (fetch via api.github.com contents with Accept: application/vnd.github.raw)
 
 - Beitzah 10–34, 36–40: pages are being written from 29/12 (20 a night). Add a daf's 3 sources and send it only once its page is live. Not part of the chat session's claim above.
 
@@ -18,6 +18,7 @@ Notebook "פסחים ב׳" (9ff4d0f4…):
 Notebook "סוגיות במסכת יומא" (507f9375…):
 - Yoma 80 ready in Studio ("יומא דף פ׳"); Yoma 76, 78 scheduled (after 02:00)
 - Sukkah 17–19 "create later" (after 02:00)
+- 29/12 02:20 sent: Sukkah 30–43 direct, 44 "create later"
 Tip: the PDF item in the ⋮ menu was at y=154 on 25/12 (y=190 saved a .pptx) — always use the rect openMenu returns.
 
 ## Published (latest)
