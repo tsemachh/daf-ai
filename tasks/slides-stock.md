@@ -4,6 +4,7 @@ Deck PDFs live in ~/Downloads/Talmud-and-Torah/<Masechet>/NNN <name>.pdf (see ru
 Keep this file current every run: move rows between the sections, oldest first.
 
 **PAUSED until 30/12 11:00 (owner, 29/12 08:13: usage at 87%, stop around 90%). The 29/12 11:43 and 22:43 runs end at once: nothing sent, nothing processed. The chat session goes on at 11:07 on 30/12.**
+Also on 30/12 (chat session): printed pages for Beitzah 10–34, 36–40 (tools/tzurat/README.md; ids 1210 + 2·(daf−2) + amud b), missing on all the new pages.
 
 ## CLAIMED — read first (one session at a time)
 A run takes only rows that nobody has claimed here. Claim = add a line, commit and push BEFORE starting; remove it when done. A claim older than 24 hours is void.
