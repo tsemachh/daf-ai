@@ -10,7 +10,7 @@ A run takes only rows that nobody has claimed here. Claim = add a line, commit a
 ## Sources in, no deck sent yet
 - Sukkah 45–56, Beitzah 2–9 — tasks/nlm_queue.json (fetch via api.github.com contents with Accept: application/vnd.github.raw)
 
-- Beitzah 10–34, 36–40: pages are being written from 29/12 (20 a night). Add a daf's 3 sources and send it only once its page is live. Not part of the chat session's claim above.
+- Beitzah 10–34, 36–40: pages are being written from 29/12 (20 a night). Add a daf's 3 sources and send it only once its page is live. The chat session has claimed Beitzah 10–15 too (sources in the notebook, in the queue).
 
 ## Sent — waiting / ready in Studio (not published)
 Studio titles are invented by NotebookLM — match by daf.
