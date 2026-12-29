@@ -1462,7 +1462,7 @@ ol.steps>li.gp-hit{background:color-mix(in srgb,var(--gold) 14%,transparent);tra
 @media (min-width:1200px){:root[data-gpv="z"]{--gpw:clamp(30rem,44vw,52rem)}}
 .dn-sg [data-c="0"] i{background:#D2412E}.dn-sg [data-c="1"] i{background:#2878DC}.dn-sg [data-c="2"] i{background:#23894D}.dn-sg [data-c="3"] i{background:#A8720B}.dn-sg [data-c="4"] i{background:#9646BE}
 
-/* "למדתי" on every sugya: a pill at the title with "נקראו n מתוך m" under it (a round ✓ on phones), and again in the one-line row
+/* "למדתי" on every sugya: a pill at the title with the read counter n/m inside (on phones a round ✓ whose ring fills up), and again in the one-line row
    that ends the sugya: למדתי · שאלה · הערה · שקפים (owner, 2026-12-29) */
 .pg-ht{min-width:0}
 .pg-lw{margin-inline-start:auto;flex:none;display:inline-flex;flex-direction:column;align-items:center;gap:0.3125rem;margin-top:0.25rem;font-size:1rem;line-height:1}
@@ -1471,8 +1471,8 @@ ol.steps>li.gp-hit{background:color-mix(in srgb,var(--gold) 14%,transparent);tra
 .pg-lrn .pg-tick.grey{opacity:1;color:inherit}
 .pg-lrn-t{font-family:var(--sans);font-size:0.875rem;font-weight:600;line-height:1;white-space:nowrap}
 .pg-lrn-t::after,.pg-stc::after{content:attr(data-t)}
-.pg-lw>.pg-stc{margin:0;font-size:0.75rem;line-height:1}
-.pg-lw>.pg-stc::before{content:"נקראו "}
+.pg-lrn>.pg-stc{margin:0;font-size:0.8125rem;line-height:1;color:inherit;text-align:center;direction:ltr;font-variant-numeric:tabular-nums}
+.pg-lw .pg-lrn-t{min-width:2.625rem;text-align:center}
 .pg-lrn-end:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .sug-end{container-type:inline-size;flex-wrap:nowrap;align-items:center;gap:0 0.5rem;margin:1.25rem 0 0.25rem}
 .sug-end>.pg-lrn-end{margin-inline-end:auto;flex:none}
@@ -1480,5 +1480,5 @@ ol.steps>li.gp-hit{background:color-mix(in srgb,var(--gold) 14%,transparent);tra
 .sug-end>.sug-t>span:has(svg){display:inline-flex}
 @container (max-width:26rem){.sug-end>.sug-t.sug-sl{padding-inline:0.5rem}.sug-end>.sug-t>:is(svg,span:first-child:has(svg)){display:none}}
 @container (max-width:20rem){.sug-end>.sug-sl>span:first-child{display:none}}
-@media (max-width:40rem){.pg-lw>.pg-lrn{padding:0;width:2.125rem}.pg-lw>.pg-lrn .pg-lrn-t{display:none}.pg-lw>.pg-stc::before{content:none}.sug-end{gap:0 0.125rem}}
+@media (max-width:40rem){.pg-lw>.pg-lrn{padding:0;width:2.125rem}.pg-lw>.pg-lrn .pg-lrn-t{display:none}.pg-lw>.pg-lrn>.pg-stc{display:none}.pg-lw>.pg-lrn:not(.on){border-color:transparent;background:linear-gradient(var(--card),var(--card)) padding-box,conic-gradient(var(--accent) var(--rd,0%),color-mix(in srgb,var(--accent) 35%,var(--card)) 0) border-box;border-width:2.5px}.sug-end{gap:0 0.125rem}}
 @media print{.pg-lrn-end{display:none}}
