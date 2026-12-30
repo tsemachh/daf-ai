@@ -1934,3 +1934,7 @@ function tzFlat(t){ if(t.flat) return t.flat; var A=[], K=Object.keys(t.r), F={}
   addEventListener('keydown',function(e){ if(e.key==='Escape'&&!box.hidden){ e.stopPropagation(); close(true); } },true);
   addEventListener('beforeprint',function(){ close(false); });
 })();
+
+/* a slide or printed page that failed to load (a passing refusal of the image store) is asked for once more */
+document.addEventListener('error',function(e){ var t=e.target; if(!t||t.tagName!=='IMG'||!/\/(sl|tz)-[^/]+$/.test(t.src)||t.dataset.again===t.src) return;
+  var u=t.src; t.dataset.again=u; setTimeout(function(){ if(t.src===u) t.src=u; },1500); },true);

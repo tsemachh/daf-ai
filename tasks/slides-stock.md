@@ -5,6 +5,8 @@ Keep this file current every run: move rows between the sections, oldest first.
 
 Printed pages: done 30/12 for every live page of Beitzah, Rosh Hashanah, Taanit, Megillah, Moed Katan. New Rosh Hashanah pages (26+): run tools/tzurat/run.py again (ids in its README).
 
+**Images are in R2 since 30/12 20:30 (bucket daf-img), not in git.** After slides_publish.py / slide_swap.py / tzurat/publish.py run `python3 tools/img_push.py` BEFORE pushing the page data. Never commit sl-* or tz-* files.
+
 ## CLAIMED — read first (one session at a time)
 - 30/12 19:20: Taanit 6–9, 11–14, 17, 18, 22–24 PUBLISHED. Taanit 10 failed → back in the queue. Scheduled decks (Rosh Hashanah 6, 12, 13, 14, Taanit 5, 27) slipped to after 23:00; do NOT send again. Next send 23:17: tasks/nlm-queue.json, then nlm-queue-2.json (notebook "מסכת מגילה", all sources in).
 A run takes only rows that nobody has claimed here. Claim = add a line, commit and push BEFORE starting; remove it when done. A claim older than 24 hours is void.
