@@ -83,7 +83,8 @@ Update body: `{"id":12,"status":"fixed","reply":"…","commit_sha":"abc1234","no
 
 ### Setup (once, Cloudflare dashboard)
 1. **D1** → Create database `daf-ai-feedback` → Console → paste `db/schema.sql` → Execute.
-2. **Pages → daf-ai → Settings → Bindings** → D1 database, variable name `DB` → `daf-ai-feedback`.
+2. **Pages → daf-ai → Settings → Bindings** → D1 database, variable name `DB` → `daf-ai-feedback`; R2 bucket, variable name `IMG` → `daf-img`
+   (slide images `sl-*` and printed pages `tz-*`; new ones go there with `tools/img_push.py`, never into git).
 3. **Turnstile** → Add widget (hostnames `daf.tsemach.dev` and `daf-ai.pages.dev`, Managed). In Pages → Variables and
    Secrets add `TURNSTILE_SITEKEY` (text) and `TURNSTILE_SECRET` (secret). Optional: `IP_SALT` (secret).
 4. **Zero Trust → Access → Applications** → Self-hosted, domains `daf.tsemach.dev` and `daf-ai.pages.dev`, path `admin`,

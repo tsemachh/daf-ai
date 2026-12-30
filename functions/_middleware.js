@@ -5,17 +5,16 @@
 const OLD = "daf-ai.pages.dev";
 const NEW = "https://daf.tsemach.dev";
 
-// Slide images (sl-*) and printed pages (tz-*) live in the R2 bucket bound as IMG. The address stays the site's own:
-// readers behind Rimon / NetFree would lose the pictures if they came from another host. A file that is not in the
-// bucket (or no binding yet) is served from the deployed files as before.
+// Slide images (sl-*) and printed pages (tz-*) live in the R2 bucket "daf-img", bound as IMG. The address stays the
+// site's own: readers behind Rimon / NetFree would lose the pictures if they came from another host.
 const IMG = /^\/((?:sl|tz)-[\w.-]+\.(webp|png))$/;
-// Not in the bucket yet: copy it in, from the deployed files or from the public branch "img" (new pictures are pushed
-// there, never to main; the branch can be emptied once they are in the bucket). No key or upload job is needed.
-const INBOX = "https://raw.githubusercontent.com/tsemachh/daf-ai/img/";
+// Not in the bucket yet: copy it in from GitHub — the branch "img", where tools/img_push.py puts new pictures, or
+// site/static in main if someone committed one there. No key or upload job is needed.
+const SRC = "https://raw.githubusercontent.com/tsemachh/daf-ai/";
 async function adopt(ctx, key, ext) {
   const type = ext === "png" ? "image/png" : "image/webp";
-  for (const get of [() => ctx.env.ASSETS.fetch(new Request(new URL("/" + key, ctx.request.url))), () => fetch(INBOX + key)]) {
-    const r = await get(); if (!r.ok || (r.status !== 200)) continue;
+  for (const at of ["img/", "main/site/static/"]) {
+    const r = await fetch(SRC + at + key); if (r.status !== 200) continue;
     const b = await r.arrayBuffer(), h = new Uint8Array(b, 0, Math.min(12, b.byteLength));
     const ok = ext === "png" ? h[0] === 0x89 && h[1] === 0x50 : h[0] === 0x52 && h[8] === 0x57;   // a real picture, not a 404 page
     if (!ok) continue;
