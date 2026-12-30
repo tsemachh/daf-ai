@@ -28,8 +28,14 @@ async function image(ctx, key, ext) {
   const bare = r => request.method === "HEAD" ? new Response(null, r) : r;
   const fresh = r => { const t = request.headers.get("if-none-match"), e = r.headers.get("etag"); return t && e && t.replace(/^W\//, "") === e.replace(/^W\//, "") ? new Response(null, { status: 304, headers: r.headers }) : bare(r); };
   const hit = await cache.match(id); if (hit) return fresh(hit);
-  const o = await env.IMG.get(key) || await adopt(ctx, key, ext); if (!o) return null;
-  const h = new Headers({ "Content-Type": ext === "png" ? "image/png" : "image/webp", "Cache-Control": "public, max-age=604800", ETag: o.httpEtag, "Content-Length": String(o.size), "X-Img": "r2" });
+  let o, err, src = "r2";   // the bucket sometimes refuses a read under load: try again before giving up
+  for (let i = 0; i < 4; i++) {
+    try { o = await env.IMG.get(key); err = null; break; } catch (e) { err = e; await new Promise(r => setTimeout(r, 80 * (i + 1) ** 2)); }
+  }
+  if (err) throw err;
+  if (!o) { o = await adopt(ctx, key, ext); src = "r2; new"; }
+  if (!o) return null;
+  const h = new Headers({ "Content-Type": ext === "png" ? "image/png" : "image/webp", "Cache-Control": "public, max-age=604800", ETag: o.httpEtag, "Content-Length": String(o.size), "X-Img": src });
   const r = new Response(o.body, { headers: h });
   ctx.waitUntil(cache.put(id, r.clone()));
   return fresh(r);
@@ -42,7 +48,10 @@ export async function onRequest(ctx) {
     return Response.redirect(NEW + url.pathname + url.search, 301);
   }
   const m = env.IMG && (request.method === "GET" || request.method === "HEAD") && IMG.exec(url.pathname);
-  if (m) { try { const r = await image(ctx, m[1], m[2]); if (r) return r; } catch (e) { console.log("img", m[1], String(e)); } }
+  if (m) { try { const r = await image(ctx, m[1], m[2]); if (r) return r; } catch (e) {
+    console.log("img", m[1], String(e));   // not a 404: the picture exists, so browsers and caches must not remember it as missing
+    return new Response("image temporarily unavailable", { status: 503, headers: { "Cache-Control": "no-store", "Retry-After": "2", "X-Err": String(e).slice(0, 120) } });
+  } }
   const res = await next();
   // Pages change every night. "public" let filtering ISPs (Rimon, NetFree…) keep a shared copy and serve it
   // after we published a fix; pages are private to the browser and always revalidated.

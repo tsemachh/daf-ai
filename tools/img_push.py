@@ -14,7 +14,7 @@ def ok(f):
     try:
         q = urllib.request.Request(SITE + os.path.basename(f) + f"?t={int(time.time())}", headers={"User-Agent": "daf-img-push"})
         r = urllib.request.urlopen(q, timeout=40)
-        return r.headers.get("x-img") == "r2" and r.read() == open(f, "rb").read()
+        return (r.headers.get("x-img") or "").startswith("r2") and r.read() == open(f, "rb").read()
     except Exception:
         return False
 left = files(); total = len(left)
