@@ -7,7 +7,7 @@ Also on 30/12 (chat session): printed pages for Beitzah 10–34, 36–40 (tools/
 
 ## CLAIMED — read first (one session at a time)
 A run takes only rows that nobody has claimed here. Claim = add a line, commit and push BEFORE starting; remove it when done. A claim older than 24 hours is void.
-- 30/12 09:35, chat session (Tsemach: "do another 10 slides until 11:00"): the PAGES of Beitzah 30–34, 36–39 (tasks/ahead.txt lines are removed as each is published) and their decks, plus the deck of Beitzah 20. Other runs: send and process them if Chrome is reachable and this chat has not marked them done below (30/12 11:10: Chrome is not reachable from the chat).
+- 30/12 13:50, chat session: publish decks Rosh Hashanah 4, 6; send 7–9; printed pages (צורת הדף) for Beitzah 10–34, 36–40.
 
 ## Sources in, no deck sent yet
 - none (30/12 11:45: every live page has a deck sent or published; queue empty). Next: Rosh Hashanah 7+ once their pages are live — sources go in "מסכת ביצה" (1a6f39fc…, 64/300).
