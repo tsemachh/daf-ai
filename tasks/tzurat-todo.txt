@@ -126,3 +126,5 @@ sukkah/23b
 sukkah/24a
 sukkah/30a
 sukkah/29b
+beitzah/35b
+beitzah/36a
