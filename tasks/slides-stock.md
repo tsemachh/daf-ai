@@ -54,3 +54,4 @@ Tip: the PDF item in the ⋮ menu was at y=154 on 25/12 (y=190 saved a .pptx) �
 
 - 30/12 10:00: Beitzah 20 published (875 of 875). Pages Beitzah 30–33 written, reviewed and pushed. Notebook "מסכת ביצה" has the Sefaria sources for 30–34, 36–39; still to do there: add https://daf.tsemach.dev/beitzah/<daf>/ for 30–33 and send their 4 decks (`slides_prompt.py beitzah <daf> --js`).
 - Pages next: 34 (opens with 33b.12, `to_next` of 33; ends at 34b.1, before the existing 35), 36 (starts at 36a.8), 37–40, then Rosh Hashanah.
+- 30/12 10:20 sent: Beitzah 30, 31, 32, 33 in "מסכת ביצה" (direct). Do not re-create.
