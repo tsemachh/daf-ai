@@ -55,3 +55,6 @@ Tip: the PDF item in the ⋮ menu was at y=154 on 25/12 (y=190 saved a .pptx) �
 - 30/12 10:00: Beitzah 20 published (875 of 875). Pages Beitzah 30–33 written, reviewed and pushed. Notebook "מסכת ביצה" has the Sefaria sources for 30–34, 36–39; still to do there: add https://daf.tsemach.dev/beitzah/<daf>/ for 30–33 and send their 4 decks (`slides_prompt.py beitzah <daf> --js`).
 - Pages next: 34 (opens with 33b.12, `to_next` of 33; ends at 34b.1, before the existing 35), 36 (starts at 36a.8), 37–40, then Rosh Hashanah.
 - 30/12 10:20 sent: Beitzah 30, 31, 32, 33 in "מסכת ביצה" (direct). Do not re-create.
+
+- 30/12 10:48: pages Beitzah 34, 36–40 pushed too: all of Beitzah is written. NEXT to send, in "מסכת ביצה" (Sefaria sources for 34, 36–39 are in; still add Sefaria Beitzah.40a, 40b and our pages https://daf.tsemach.dev/beitzah/<daf>/ for 34, 36–40): decks Beitzah 34, 36, 37, 38, 39, 40. 30–33 were sent at 10:15 and are ready to download. Chrome was disconnected from 10:30.
+- The chat session is writing Rosh Hashanah from daf 2 on (30/12 morning); take the first line of tasks/ahead.txt that has no JSON.
