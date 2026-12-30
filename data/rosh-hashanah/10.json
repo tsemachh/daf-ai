@@ -770,5 +770,26 @@
     "מִכְּלַל דְּתַרְוַיְיהוּ סְבִירָא לְהוּ בְּנִיסָן נִבְרָא הָעוֹלָם."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "s1": [
+    "sl-rosh-hashanah-10-01-1eaefb.webp"
+   ],
+   "s2": [
+    "sl-rosh-hashanah-10-02-f41cd7.webp",
+    "sl-rosh-hashanah-10-03-362ea6.webp",
+    "sl-rosh-hashanah-10-04-65a360.webp"
+   ],
+   "s3": [
+    "sl-rosh-hashanah-10-05-6aab87.webp"
+   ],
+   "end": [
+    "sl-rosh-hashanah-10-06-084071.webp"
+   ]
+  }
  }
 }
