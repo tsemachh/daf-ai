@@ -1,0 +1,34 @@
+# Uploads slide images and printed pages to the R2 bucket "daf-img".
+# all:   run by hand once — everything in site/static (sl-*, tz-*).
+# inbox: a push to a branch img-inbox/<name> uploads that branch's sl-*/tz-* files, then deletes the branch,
+#        so new pictures never enter the history of main.
+name: images to R2
+on:
+  workflow_dispatch:
+  push:
+    branches: ['img-inbox/**']
+permissions:
+  contents: write
+concurrency: { group: images-to-r2 }
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: upload and compare
+        env:
+          RCLONE_CONFIG_R2_TYPE: s3
+          RCLONE_CONFIG_R2_PROVIDER: Cloudflare
+          RCLONE_CONFIG_R2_NO_CHECK_BUCKET: 'true'
+          RCLONE_CONFIG_R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          RCLONE_CONFIG_R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          RCLONE_CONFIG_R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+        run: |
+          sudo apt-get install -y -qq rclone > /dev/null
+          SRC=site/static; [ -d "$SRC" ] || SRC=.
+          F="--include /sl-*.webp --include /tz-*.png"
+          rclone copy "$SRC" r2:daf-img $F --checksum --transfers 32 --checkers 32 --stats 30s --stats-one-line -v 2>&1 | grep -v ': Copied' | tail -20
+          rclone check "$SRC" r2:daf-img $F --one-way 2>&1 | tail -3
+      - name: delete the inbox branch
+        if: github.event_name == 'push'
+        run: git push origin --delete "${GITHUB_REF_NAME}"
