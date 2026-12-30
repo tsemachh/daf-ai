@@ -3,12 +3,11 @@ Two stages (Tsemach, 25/12): SEND = make as many decks as NotebookLM allows unti
 Deck PDFs live in ~/Downloads/Talmud-and-Torah/<Masechet>/NNN <name>.pdf (see runbook 27/12).
 Keep this file current every run: move rows between the sections, oldest first.
 
-**PAUSED until 30/12 11:00 (owner, 29/12 08:13: usage at 87%, stop around 90%). The 29/12 11:43 and 22:43 runs end at once: nothing sent, nothing processed. The chat session goes on at 11:07 on 30/12.**
 Also on 30/12 (chat session): printed pages for Beitzah 10–34, 36–40 (tools/tzurat/README.md; ids 1210 + 2·(daf−2) + amud b), missing on all the new pages.
 
 ## CLAIMED — read first (one session at a time)
 A run takes only rows that nobody has claimed here. Claim = add a line, commit and push BEFORE starting; remove it when done. A claim older than 24 hours is void.
-- 30/12 09:35, chat session (Tsemach: "do another 10 slides until 11:00"): the PAGES of Beitzah 30–34, 36–39 (tasks/ahead.txt lines are removed as each is published) and their decks, plus the deck of Beitzah 20. Other runs: leave these alone until 13:00 on 30/12.
+- 30/12 09:35, chat session (Tsemach: "do another 10 slides until 11:00"): the PAGES of Beitzah 30–34, 36–39 (tasks/ahead.txt lines are removed as each is published) and their decks, plus the deck of Beitzah 20. Other runs: send and process them if Chrome is reachable and this chat has not marked them done below (30/12 11:10: Chrome is not reachable from the chat).
 
 ## Sources in, no deck sent yet
 - Sukkah 45–56, Beitzah 2–9 — tasks/nlm_queue.json (fetch via api.github.com contents with Accept: application/vnd.github.raw)
