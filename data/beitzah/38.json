@@ -921,5 +921,31 @@
     "וְרַב אָשֵׁי אָמַר: מִשּׁוּם דְּהָוֵי לֵיהּ דָּבָר שֶׁיֵּשׁ לוֹ מַתִּירִין, וְכׇל דָּבָר שֶׁיֵּשׁ לוֹ מַתִּירִין — אֲפִילּוּ בְּאֶלֶף לֹא בָּטֵיל."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "intro": [
+    "sl-beitzah-38-01-6f88fe.webp"
+   ],
+   "s1": [
+    "sl-beitzah-38-02-b42c18.webp"
+   ],
+   "s2": [
+    "sl-beitzah-38-03-2bc284.webp",
+    "sl-beitzah-38-04-1141a1.webp"
+   ],
+   "s3": [
+    "sl-beitzah-38-05-871180.webp",
+    "sl-beitzah-38-06-49db03.webp",
+    "sl-beitzah-38-07-5ee558.webp",
+    "sl-beitzah-38-08-6c0820.webp"
+   ],
+   "end": [
+    "sl-beitzah-38-09-bb0744.webp"
+   ]
+  }
  }
 }

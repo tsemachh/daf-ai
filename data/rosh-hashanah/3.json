@@ -880,5 +880,27 @@
     "מִכׇּל מָקוֹם קַשְׁיָא! אָמַר רַבִּי יִצְחָק, לָא קַשְׁיָא: כָּאן קוֹדֶם שֶׁהֶחְמִיץ, כָּאן לְאַחַר שֶׁהֶחְמִיץ."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "s1": [
+    "sl-rosh-hashanah-3-01-d90023.webp",
+    "sl-rosh-hashanah-3-02-815136.webp",
+    "sl-rosh-hashanah-3-03-c55a39.webp",
+    "sl-rosh-hashanah-3-04-c25209.webp"
+   ],
+   "s2": [
+    "sl-rosh-hashanah-3-05-2a3744.webp",
+    "sl-rosh-hashanah-3-06-f6174c.webp",
+    "sl-rosh-hashanah-3-07-843c74.webp",
+    "sl-rosh-hashanah-3-08-9d0089.webp"
+   ],
+   "end": [
+    "sl-rosh-hashanah-3-09-54c408.webp"
+   ]
+  }
  }
 }

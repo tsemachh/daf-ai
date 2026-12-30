@@ -1290,5 +1290,47 @@
     "וְכֵן בֵּיעֲתָא, וְכֵן קְדֵרָה, וְכֵן פּוּרְיָא, וְכֵן חָבִיתָא."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "s1": [
+    "sl-beitzah-32-01-8023d9.webp",
+    "sl-beitzah-32-02-550c77.webp",
+    "sl-beitzah-32-03-afac10.webp"
+   ],
+   "s2": [
+    "sl-beitzah-32-04-083def.webp",
+    "sl-beitzah-32-05-ae1622.webp",
+    "sl-beitzah-32-06-762ffd.webp",
+    "sl-beitzah-32-07-7c69f4.webp"
+   ],
+   "s3": [
+    "sl-beitzah-32-08-76c577.webp"
+   ],
+   "s4": [
+    "sl-beitzah-32-09-439bda.webp",
+    "sl-beitzah-32-10-bf6605.webp"
+   ],
+   "s5": [
+    "sl-beitzah-32-11-89a709.webp",
+    "sl-beitzah-32-12-0b68f9.webp"
+   ],
+   "s6": [
+    "sl-beitzah-32-13-7a49f6.webp",
+    "sl-beitzah-32-14-4b03f3.webp",
+    "sl-beitzah-32-15-f1b7c3.webp",
+    "sl-beitzah-32-16-b4f9d1.webp"
+   ],
+   "s7": [
+    "sl-beitzah-32-17-ce2fc4.webp",
+    "sl-beitzah-32-18-bd1a60.webp"
+   ],
+   "end": [
+    "sl-beitzah-32-19-897c6e.webp"
+   ]
+  }
  }
 }

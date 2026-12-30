@@ -855,5 +855,36 @@
     "הֲדַרַן עֲלָךְ מַשִּׁילִין פֵּירוֹת וּסְלִיקָא מַסֶּכֶת בֵּיצָה"
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "intro": [
+    "sl-beitzah-40-01-56c63e.webp"
+   ],
+   "s1": [
+    "sl-beitzah-40-02-c2d3ce.webp"
+   ],
+   "s2": [
+    "sl-beitzah-40-03-685996.webp",
+    "sl-beitzah-40-04-38f34f.webp"
+   ],
+   "s3": [
+    "sl-beitzah-40-05-17d01e.webp",
+    "sl-beitzah-40-06-44191c.webp"
+   ],
+   "s4": [
+    "sl-beitzah-40-07-6b54ef.webp"
+   ],
+   "s5": [
+    "sl-beitzah-40-08-38fedb.webp",
+    "sl-beitzah-40-09-ec28aa.webp"
+   ],
+   "end": [
+    "sl-beitzah-40-10-92f643.webp"
+   ]
+  }
  }
 }

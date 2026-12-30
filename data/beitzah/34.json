@@ -615,5 +615,35 @@
     "עֶרֶב שַׁבָּת בַּשְּׁבִיעִית, וְאוֹמֵר: מִכָּאן אֲנִי אוֹכֵל לְמָחָר. וַחֲכָמִים אוֹמְרִים: עַד שֶׁיִּרְשׁוֹם וְיֹאמַר מִכָּאן וְעַד כָּאן."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "intro": [
+    "sl-beitzah-34-01-a48df1.webp"
+   ],
+   "s1": [
+    "sl-beitzah-34-02-9c61e2.webp"
+   ],
+   "s2": [
+    "sl-beitzah-34-03-49db2e.webp"
+   ],
+   "s3": [
+    "sl-beitzah-34-04-88529c.webp"
+   ],
+   "s4": [
+    "sl-beitzah-34-05-b7d9fd.webp",
+    "sl-beitzah-34-06-418c5d.webp",
+    "sl-beitzah-34-07-01fd81.webp"
+   ],
+   "s5": [
+    "sl-beitzah-34-08-d00f44.webp"
+   ],
+   "end": [
+    "sl-beitzah-34-09-d1b627.webp"
+   ]
+  }
  }
 }

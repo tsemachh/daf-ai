@@ -10,11 +10,10 @@ A run takes only rows that nobody has claimed here. Claim = add a line, commit a
 - 30/12 09:35, chat session (Tsemach: "do another 10 slides until 11:00"): the PAGES of Beitzah 30–34, 36–39 (tasks/ahead.txt lines are removed as each is published) and their decks, plus the deck of Beitzah 20. Other runs: send and process them if Chrome is reachable and this chat has not marked them done below (30/12 11:10: Chrome is not reachable from the chat).
 
 ## Sources in, no deck sent yet
-- Sukkah 45–56, Beitzah 2–9 — tasks/nlm_queue.json (fetch via api.github.com contents with Accept: application/vnd.github.raw)
-
-- Beitzah 10–34, 36–40: pages are being written from 29/12 (20 a night). Add a daf's 3 sources and send it only once its page is live. The chat session has claimed Beitzah 10–24 too (sources in the notebook, in the queue).
+- none (30/12 11:45: every live page has a deck sent or published; queue empty). Next: Rosh Hashanah 7+ once their pages are live — sources go in "מסכת ביצה" (1a6f39fc…, 64/300).
 
 ## Sent — waiting / ready in Studio (not published)
+- 30/12 11:50, notebook "מסכת ביצה": Rosh Hashanah 4 (re-sent 12:15 direct; the 11:50 send left no row), Rosh Hashanah 6 ("create later"). Then the next run can publish them (5 left of the 30/12 cap).
 Studio titles are invented by NotebookLM — match by daf.
 Notebook "פסחים ב׳" (9ff4d0f4…):
 Notebook "סוגיות במסכת יומא" (507f9375…):
@@ -29,6 +28,7 @@ Tip: the PDF item in the ⋮ menu was at y=154 on 25/12 (y=190 saved a .pptx) �
 - 29/12 17:35 (owner: 4% more today, all on slides) sent: Beitzah 12, 13, 23, 24 in "סוגיות במסכת יומא"; 25–29 in "מסכת ביצה" (https://notebook.google.com/notebook/1a6f39fc-bd34-4018-b29f-bed729f1f322, 18/300 — use it for Beitzah 30+ and Rosh Hashanah). Queue empty.
 
 ## Published (latest)
+- 30/12 ~12:15 run: Beitzah 30–34, 36–40, Rosh Hashanah 2, 3, 5 (13; Fable reviewers; 15 today with Beitzah 20 + Temurah 17). Beitzah 39 slide 10 dropped (answer "במכונסין" credited to Rav Nachman, page leaves it unnamed) — s6 has no slide. RH 3 slide 9: a cross on the kings' crown erased. No modesty questions. Studio "ראש השנה למלכים" = RH 3. PDFs in ~/Downloads/Talmud-and-Torah/Beitza and /Rosh-Hashanah.
 - 29/12 ~18:10: Beitzah 12, 13, 23–29 (9; Opus reviewers, the Fable limit is used up until 30/12 11:00). Only Beitzah 17–22 are left (scheduled 18:00–19:00 in Studio).
 - 29/12 ~14:10: Beitzah 11, 14, 15, 16 (4). Beitzah 12 and 13 failed in NotebookLM; back at the head of the queue (12 reworded).
 - 29/12 ~13:45: Yoma 76, 78, Sukkah 44, Beitzah 4–10 (10). Yoma and Sukkah are complete. 17–22 scheduled for 18:00–19:00.

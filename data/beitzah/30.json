@@ -1198,5 +1198,40 @@
     "הָתָם, דְּמַפְסְקוּ לֵילוֹת מִיָּמִים — כׇּל חַד וְחַד יוֹמָא מִצְוָה בְּאַפֵּי נַפְשֵׁיהּ הוּא. הָכָא, דְּלָא מַפְסְקוּ לֵילוֹת מִיָּמִים — כּוּלְּהוּ יוֹמֵי כַּחֲדָא יוֹמָא אֲרִיכְתָּא דָּמֵי."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "intro": [
+    "sl-beitzah-30-01-e8cc04.webp"
+   ],
+   "s1": [
+    "sl-beitzah-30-02-d67de5.webp"
+   ],
+   "s2": [
+    "sl-beitzah-30-03-d6c28e.webp",
+    "sl-beitzah-30-04-e4f605.webp"
+   ],
+   "s3": [
+    "sl-beitzah-30-05-59da36.webp"
+   ],
+   "s4": [
+    "sl-beitzah-30-06-eb5c99.webp",
+    "sl-beitzah-30-07-75b4fc.webp"
+   ],
+   "s5": [
+    "sl-beitzah-30-08-a18ac6.webp",
+    "sl-beitzah-30-09-93ac6c.webp"
+   ],
+   "s6": [
+    "sl-beitzah-30-10-b84a60.webp",
+    "sl-beitzah-30-11-eab8bd.webp"
+   ],
+   "end": [
+    "sl-beitzah-30-12-3c5685.webp"
+   ]
+  }
  }
 }

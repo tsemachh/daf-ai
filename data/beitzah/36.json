@@ -1243,5 +1243,41 @@
     "וְלֹא מְטַפְּחִין וְלֹא מְסַפְּקִין וְלֹא מְרַקְּדִין — גְּזֵרָה שֶׁמָּא יְתַקֵּן כְּלֵי שִׁיר."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "intro": [
+    "sl-beitzah-36-01-d329f4.webp"
+   ],
+   "s1": [
+    "sl-beitzah-36-02-fb70b1.webp",
+    "sl-beitzah-36-03-5a843d.webp"
+   ],
+   "s2": [
+    "sl-beitzah-36-04-45a9a8.webp",
+    "sl-beitzah-36-05-8d4f1b.webp",
+    "sl-beitzah-36-06-e40fa9.webp",
+    "sl-beitzah-36-07-5cc1a9.webp"
+   ],
+   "s3": [
+    "sl-beitzah-36-08-020157.webp"
+   ],
+   "s4": [
+    "sl-beitzah-36-09-39bc40.webp"
+   ],
+   "s5": [
+    "sl-beitzah-36-10-bba563.webp",
+    "sl-beitzah-36-11-a6f237.webp"
+   ],
+   "s6": [
+    "sl-beitzah-36-12-9e7207.webp"
+   ],
+   "end": [
+    "sl-beitzah-36-13-5101e7.webp"
+   ]
+  }
  }
 }
