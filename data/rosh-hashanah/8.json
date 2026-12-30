@@ -1061,5 +1061,39 @@
     "וְרַבָּנַן? שְׁנַת חֲמִשִּׁים אַתָּה מוֹנֶה, וְאִי אַתָּה מוֹנֶה שְׁנַת חֲמִשִּׁים וְאַחַת — לְאַפּוֹקֵי מִדְּרַבִּי יְהוּדָה, דְּאָמַר: שְׁנַת חֲמִשִּׁים עוֹלָה לְכָאן וּלְכָאן, קָא מַשְׁמַע לַן דְּלָא."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "intro": [
+    "sl-rosh-hashanah-8-01-fbefff.webp"
+   ],
+   "s1": [
+    "sl-rosh-hashanah-8-02-26dc1b.webp",
+    "sl-rosh-hashanah-8-03-407b38.webp"
+   ],
+   "s2": [
+    "sl-rosh-hashanah-8-04-952cb0.webp",
+    "sl-rosh-hashanah-8-05-3b8088.webp",
+    "sl-rosh-hashanah-8-06-e290f0.webp"
+   ],
+   "s3": [
+    "sl-rosh-hashanah-8-07-137b63.webp",
+    "sl-rosh-hashanah-8-08-7f1514.webp"
+   ],
+   "s4": [
+    "sl-rosh-hashanah-8-09-fd991b.webp"
+   ],
+   "s5": [
+    "sl-rosh-hashanah-8-10-2397e8.webp",
+    "sl-rosh-hashanah-8-11-a928a0.webp",
+    "sl-rosh-hashanah-8-12-fff4ce.webp"
+   ],
+   "end": [
+    "sl-rosh-hashanah-8-13-dbf77b.webp"
+   ]
+  }
  }
 }

@@ -1412,5 +1412,38 @@
     "בְּאֶחָד בִּשְׁבָט — כְּבֵית שַׁמַּאי? הָכִי קָאָמַר: שְׁלֹשָׁה לְדִבְרֵי הַכֹּל, בְּאֶחָד בִּשְׁבָט — מַחְלוֹקֶת בֵּית שַׁמַּאי וּבֵית הִלֵּל."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "s1": [
+    "sl-rosh-hashanah-7-01-9d8b0e.webp",
+    "sl-rosh-hashanah-7-02-8f3396.webp",
+    "sl-rosh-hashanah-7-03-aa64a2.webp",
+    "sl-rosh-hashanah-7-04-f35dc0.webp"
+   ],
+   "s2": [
+    "sl-rosh-hashanah-7-05-90c3d9.webp",
+    "sl-rosh-hashanah-7-06-cad04a.webp"
+   ],
+   "s3": [
+    "sl-rosh-hashanah-7-07-fbaea8.webp",
+    "sl-rosh-hashanah-7-08-d6d142.webp"
+   ],
+   "s4": [
+    "sl-rosh-hashanah-7-09-eb4fb9.webp"
+   ],
+   "s5": [
+    "sl-rosh-hashanah-7-10-cea1f1.webp",
+    "sl-rosh-hashanah-7-11-3b0da2.webp",
+    "sl-rosh-hashanah-7-12-48d66a.webp",
+    "sl-rosh-hashanah-7-13-aef565.webp"
+   ],
+   "end": [
+    "sl-rosh-hashanah-7-14-b23f06.webp"
+   ]
+  }
  }
 }
