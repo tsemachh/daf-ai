@@ -1160,5 +1160,37 @@
     "אֵימָא עֲצֶרֶת חַד יוֹמָא? אָמַר רָבָא: אַטּוּ עֲצֶרֶת יוֹמֵי מָנִינַן, שָׁבוּעֵי לָא מָנִינַן? וְהָאָמַר מָר: מִצְוָה לְמִימְנֵי יוֹמֵי, וּמִצְוָה לְמִימְנֵי שָׁבוּעֵי. וְעוֹד: ״חַג שָׁבוּעוֹת״ כְּתִיב."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "s1": [
+    "sl-rosh-hashanah-4-01-135e33.webp",
+    "sl-rosh-hashanah-4-02-c8ec78.webp"
+   ],
+   "s2": [
+    "sl-rosh-hashanah-4-03-e9a2a6.webp",
+    "sl-rosh-hashanah-4-04-a5714a.webp",
+    "sl-rosh-hashanah-4-05-a1ae39.webp"
+   ],
+   "s3": [
+    "sl-rosh-hashanah-4-06-97b0ce.webp"
+   ],
+   "s4": [
+    "sl-rosh-hashanah-4-07-1e21e1.webp",
+    "sl-rosh-hashanah-4-08-816ad4.webp",
+    "sl-rosh-hashanah-4-09-e27279.webp"
+   ],
+   "s5": [
+    "sl-rosh-hashanah-4-10-2d130f.webp",
+    "sl-rosh-hashanah-4-11-9561b3.webp",
+    "sl-rosh-hashanah-4-12-0ddfe6.webp"
+   ],
+   "end": [
+    "sl-rosh-hashanah-4-13-921e11.webp"
+   ]
+  }
  }
 }
