@@ -613,12 +613,13 @@ def render_cards(cards):
 
 def render_statemap(m):
     """Sticky state map for a sugya that holds several axes at once.
-    {"title", "cols": [corner…, data col…], "lead": n columns that are row labels (default 2),
+    {"title", "cols": [corner…, data col…], "lead": n columns that are row labels (default: columns with no data cell),
      "rows": [[label…], …],
      "states": [{"at": step index, "cells": [[text per data col], …], "hl": ["r,c"], "bad": ["r,c"],
                  "z": the running line (what is being claimed now), "note": one-line gloss}]}
     A step with no state keeps the last one. Rendered client-side (app.js) with a fixed height so the page never jumps."""
-    lead = m.get("lead", 2)
+    # columns that hold no data are labels: a missing "lead" used to hide the last data column of a 3-column map
+    lead = m.get("lead") or max(1, len(m["cols"]) - max(len(r) for st in m["states"] for r in st["cells"]))
     head = "".join(f"<th>{c}</th>" for c in m["cols"])
     rows = "".join("<tr>" + "".join(f'<td class="sm-l">{x}</td>' for x in r[:lead])
                    + "".join(f'<td data-rc="{i},{j}"></td>' for j in range(len(m["cols"]) - lead)) + "</tr>" for i, r in enumerate(m["rows"]))
