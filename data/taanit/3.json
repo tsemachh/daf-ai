@@ -1108,5 +1108,40 @@
     "עוּרְפִּילָא — אֲפִילּוּ לְפַרְצִידָא דְּתוּתֵי קָלָא מַהְנְיָא לֵיהּ. מַאי עוּרְפִּילָא — עוּרוּ פִּילֵי. וְאָמַר רָבָא: הַאי צוּרְבָּא מֵרַבָּנַן דָּמֵי לְפַרְצִידָא דְּתוּתֵי קָלָא, דְּכֵיוָן דִּנְבַט — נְבַט."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "s1": [
+    "sl-taanit-3-01-7e7d2a.webp",
+    "sl-taanit-3-02-3af183.webp",
+    "sl-taanit-3-03-b87103.webp"
+   ],
+   "s2": [
+    "sl-taanit-3-04-e4017c.webp"
+   ],
+   "s3": [
+    "sl-taanit-3-05-85e50f.webp"
+   ],
+   "s4": [
+    "sl-taanit-3-06-d7b2a5.webp",
+    "sl-taanit-3-07-9a91e4.webp",
+    "sl-taanit-3-08-aae9b7.webp"
+   ],
+   "s5": [
+    "sl-taanit-3-09-8dfdfd.webp",
+    "sl-taanit-3-10-84fb46.webp",
+    "sl-taanit-3-11-403f13.webp"
+   ],
+   "s6": [
+    "sl-taanit-3-12-6e742f.webp",
+    "sl-taanit-3-13-27f8fd.webp"
+   ],
+   "end": [
+    "sl-taanit-3-14-5ccf9e.webp"
+   ]
+  }
  }
 }

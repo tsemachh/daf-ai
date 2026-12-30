@@ -1005,5 +1005,46 @@
     "מִשּׁוּם דִּנְפִישִׁי בְּנֵי חֵילָא דְּמָחוֹזָא."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "intro": [
+    "sl-taanit-20-01-a02306.webp"
+   ],
+   "s1": [
+    "sl-taanit-20-02-29eee6.webp",
+    "sl-taanit-20-03-1be833.webp",
+    "sl-taanit-20-04-0534bd.webp"
+   ],
+   "s2": [
+    "sl-taanit-20-05-d5d478.webp"
+   ],
+   "s3": [
+    "sl-taanit-20-06-55d998.webp",
+    "sl-taanit-20-07-80f90c.webp"
+   ],
+   "s4": [
+    "sl-taanit-20-08-51e78b.webp",
+    "sl-taanit-20-09-bd1ce1.webp"
+   ],
+   "s5": [
+    "sl-taanit-20-10-f65173.webp"
+   ],
+   "s6": [
+    "sl-taanit-20-11-3a40d2.webp",
+    "sl-taanit-20-12-7838b7.webp"
+   ],
+   "s7": [
+    "sl-taanit-20-13-532c04.webp",
+    "sl-taanit-20-14-f6525d.webp",
+    "sl-taanit-20-15-920b69.webp"
+   ],
+   "end": [
+    "sl-taanit-20-16-083a61.webp"
+   ]
+  }
  }
 }
