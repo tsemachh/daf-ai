@@ -5,7 +5,7 @@
   var KEY='dafProgress', C={pages:[],mas:{}};
   try{C=JSON.parse(document.getElementById('catalog').textContent)}catch(e){}
   if(!C.pages) return;
-  function blank(){return {v:1,pages:{},days:[],review:[],later:{},pre:{},asked:{},pace:{mode:'yomi'},last:null,first:null,tip:{d:'',k:0}}}
+  function blank(){return {v:1,pages:{},days:[],review:[],later:{},pre:{},asked:{},pace:{mode:'yomi'},last:null,first:null,tip:{d:'',k:0},siyum:{}}}
   function norm(s){if(!s||s.v!==1)return blank(); var b=blank(); for(var k in b) if(s[k]==null) s[k]=b[k]; return s}
   var S; try{S=norm(JSON.parse(localStorage.getItem(KEY)||'null'))}catch(e){S=blank()}
   function store(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -156,6 +156,7 @@
     if(o.pace&&o.pace.mode==='plan'&&S.pace.mode!=='plan') S.pace=o.pace;
     Object.keys(o.later||{}).forEach(function(k){ if(!S.later[k]) S.later[k]=o.later[k]; });
     Object.keys(o.pre||{}).forEach(function(k){ S.pre[k]=Math.max(S.pre[k]||0,o.pre[k]); });
+    Object.keys(o.siyum||{}).forEach(function(k){ if(!S.siyum[k]) S.siyum[k]=o.siyum[k]; });
     if(o.tip) S.tip={d:o.tip.d>S.tip.d?o.tip.d:S.tip.d, k:Math.max(S.tip.k||0,o.tip.k||0)};   /* one tip a day per learner, not per device */
   }
 
@@ -426,8 +427,33 @@
       if(nx){ var na=el('a','btn','לדף הבא ←'); na.href=nx.href; row.appendChild(na); }
       dban.appendChild(row); qsec.before(dban);
     }
+    /* finished the whole masechet (every daf learned): a card under the banner, fireworks once at that moment, and an
+       invitation to share (owner, 2026-12-30). S.siyum[slug]={d:date,p:the daf it was finished on}, synced. */
+    function masFull(){ var m=C.mas[P.s]; if(!m||nLearned(P)<P.n.length) return false;
+      for(var d=m.first; d<=m.last; d++) if(dafState(P.s,d,byKey(P.s+'/'+d))!=='learned') return false; return true; }
+    var wasFull=masFull(), syEl=null;
+    function siyum(){
+      var full=masFull(), sy=S.siyum[P.s], now=full&&!wasFull&&!sy;
+      if(now){ sy=S.siyum[P.s]={d:today(),p:P.k}; save(); }
+      else if(!full&&sy&&sy.p===P.k&&sy.d===today()){ delete S.siyum[P.s]; save(); sy=null; }   /* the last mark was undone */
+      wasFull=full;
+      var on=full&&sy&&sy.p===P.k; if(!on){ if(syEl){ syEl.remove(); syEl=null; } return; } if(syEl||!qsec) return;
+      var m=C.mas[P.s], k=0; for(var d=m.first; d<=m.last; d++) k++;
+      syEl=el('section','mil'); syEl.setAttribute('role','status');
+      syEl.append(el('b','mil-n','🎉'),el('b','mil-h','הדרן עלך מסכת '+m.he),el('p',null,'סיימת את כל '+k+' הדפים של המסכת. יישר כוח! מכירים מישהו שיצטרף אליך למסכת הבאה?'));
+      var row=el('div','mil-b'), sh=el('button','btn mil-s','📤 שתפו את הסיום'); sh.type='button';
+      sh.onclick=function(){ var u=location.origin+'/'+P.s+'/?s=share', t='🎉 סיימתי את מסכת '+m.he+'! לומדים איתי? דפי לימוד וחזרה לדף היומי, סוגיה אחר סוגיה, בחינם:';
+        if(navigator.share) navigator.share({title:'דף צמח',text:t,url:u}).catch(function(){}); else window.open('https://wa.me/?text='+encodeURIComponent(t+' '+u),'_blank','noopener'); };
+      row.append(sh);
+      var ly=(byKey(P.s+'/'+m.last)||P).y, nx=ly&&L.filter(function(p){return p.y>ly&&p.s!==P.s})[0];
+      if(nx&&C.mas[nx.s]){ var a=el('a','btn','למסכת '+C.mas[nx.s].he+' ←'); a.href='/'+nx.s+'/'; row.append(a); }
+      syEl.append(row); qsec.before(syEl);
+      if(now) fireworks();
+    }
+    function fireworks(){ if(window.dafFireworks) return window.dafFireworks(4500);
+      var o=document.querySelector('script[src*="progress.js"]'), sc=document.createElement('script'); sc.src='/celebrate.js'+(o&&o.src.indexOf('?')>0?o.src.slice(o.src.indexOf('?')):''); sc.onload=function(){window.dafFireworks(4500)}; document.head.appendChild(sc); }
     function paint(){
-      banner();
+      banner(); siyum();
       var ab=art.querySelector('.controls [data-role="learned"]');
       if(ab&&ab.dataset.all!==String(nLearned(P)===P.n.length)){ var all=nLearned(P)===P.n.length; ab.dataset.all=String(all); ab.setAttribute('aria-pressed',all); ab.innerHTML=''; if(all) ab.appendChild(ticks('learned')); ab.appendChild(document.createTextNode((all?' ':'')+'למדתי'));
         ab.title=all?'כל הסוגיות סומנו כנלמדו — הקש לביטול':'סמן את כל הסוגיות בדף כנלמדו'; }
