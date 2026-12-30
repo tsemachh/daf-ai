@@ -3,7 +3,7 @@ Two stages (Tsemach, 25/12): SEND = make as many decks as NotebookLM allows unti
 Deck PDFs live in ~/Downloads/Talmud-and-Torah/<Masechet>/NNN <name>.pdf (see runbook 27/12).
 Keep this file current every run: move rows between the sections, oldest first.
 
-Also on 30/12 (chat session): printed pages for Beitzah 10–34, 36–40 (tools/tzurat/README.md; ids 1210 + 2·(daf−2) + amud b), missing on all the new pages.
+Printed pages: done 30/12 for every live page of Beitzah, Rosh Hashanah, Taanit, Megillah, Moed Katan. New Rosh Hashanah pages (26+): run tools/tzurat/run.py again (ids in its README).
 
 ## CLAIMED — read first (one session at a time)
 A run takes only rows that nobody has claimed here. Claim = add a line, commit and push BEFORE starting; remove it when done. A claim older than 24 hours is void.
