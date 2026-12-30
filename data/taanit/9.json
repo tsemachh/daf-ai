@@ -919,5 +919,39 @@
     ]
    }
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "intro": [
+    "sl-taanit-9-01-1f5788.webp"
+   ],
+   "s1": [
+    "sl-taanit-9-02-57ca1d.webp",
+    "sl-taanit-9-03-0c70a5.webp"
+   ],
+   "s2": [
+    "sl-taanit-9-04-b99aac.webp"
+   ],
+   "s3": [
+    "sl-taanit-9-05-991755.webp",
+    "sl-taanit-9-06-885557.webp"
+   ],
+   "s4": [
+    "sl-taanit-9-07-629bcd.webp"
+   ],
+   "s5": [
+    "sl-taanit-9-08-c8132b.webp"
+   ],
+   "s6": [
+    "sl-taanit-9-09-615f8a.webp",
+    "sl-taanit-9-10-8221c4.webp"
+   ],
+   "end": [
+    "sl-taanit-9-11-4a7f8a.webp"
+   ]
+  }
  }
 }
