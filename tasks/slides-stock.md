@@ -7,7 +7,8 @@ Also on 30/12 (chat session): printed pages for Beitzah 10–34, 36–40 (tools/
 
 ## CLAIMED — read first (one session at a time)
 A run takes only rows that nobody has claimed here. Claim = add a line, commit and push BEFORE starting; remove it when done. A claim older than 24 hours is void.
-- 30/12 13:50, chat session: publish decks Rosh Hashanah 4, 6; send 7–9; printed pages (צורת הדף) for Beitzah 10–34, 36–40.
+- 30/12 14:00, chat session, MAXIMUM MODE until 31/12 night (Tsemach 13:48: "do as many notebook llms as possible until end of year, for this you may need to process many pages ... I will follow and tell you if we over doing"): this chat writes the PAGES of Taanit (then Megillah, Moed Katan, Chagigah) and sends their decks; the running page run keeps Rosh Hashanah 10–35. Slides runs: SEND every live page without a deck and PUBLISH all that are ready, no daily cap on 30–31/12; check this file first so nothing is sent twice.
+- Sent 30/12 13:48: Rosh Hashanah 7, 8, 9 (direct); 6 is scheduled after 16:00; 4 published.
 
 ## Sources in, no deck sent yet
 - none (30/12 11:45: every live page has a deck sent or published; queue empty). Next: Rosh Hashanah 7+ once their pages are live — sources go in "מסכת ביצה" (1a6f39fc…, 64/300).
