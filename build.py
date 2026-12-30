@@ -363,7 +363,7 @@ def page(title, body, desc="", depth=0, og="site.png", canonical="", ld=""):
 <link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#F3F4EF" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#12161E" media="(prefers-color-scheme: dark)"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/assistant-hebrew.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/frank-hebrew.woff2" as="font" type="font/woff2" crossorigin>
-<script>try{{var f=localStorage.getItem("fs"),m=localStorage.getItem("theme");if(f)document.documentElement.style.setProperty("--fs",f);if(m){{document.documentElement.dataset.theme=m;document.querySelectorAll("meta[name=theme-color]").forEach(function(x){{x.content=m=="dark"?"#12161E":"#F3F4EF"}})}}}}catch(e){{}}</script>
+<script>if(location.hostname==="daf-ai.pages.dev")location.replace("https://daf.tsemach.dev"+location.pathname+location.search+location.hash);try{{var f=localStorage.getItem("fs"),m=localStorage.getItem("theme");if(f)document.documentElement.style.setProperty("--fs",f);if(m){{document.documentElement.dataset.theme=m;document.querySelectorAll("meta[name=theme-color]").forEach(function(x){{x.content=m=="dark"?"#12161E":"#F3F4EF"}})}}}}catch(e){{}}</script>
 <style>{CSS}</style>
 </head><body>
 {body}
@@ -1664,8 +1664,7 @@ def main():
     if os.path.isdir(os.path.join(ROOT, "site", "og")):
         shutil.copytree(os.path.join(ROOT, "site", "og"), os.path.join(DIST, "og"))
     for f in glob.glob(os.path.join(ROOT, "site", "static", "*")):
-        if os.path.basename(f)[:3] not in ("sl-", "tz-"):   # slide images and printed pages are in R2 (tools/img_push.py)
-            shutil.copy(f, DIST)
+        shutil.copy(f, DIST)   # with _routes.json: only the listed paths run a Function (100,000 a day on the free plan); everything else is a free static file
     if os.path.isdir(os.path.join(ROOT, "content", "figs", "img")):   # background images under our drawings (labels stay in the SVG)
         shutil.copytree(os.path.join(ROOT, "content", "figs", "img"), os.path.join(DIST, "figs"))
     glossary = json.load(open(os.path.join(ROOT, "data", "glossary.json"), encoding="utf8"))

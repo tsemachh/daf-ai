@@ -39,5 +39,4 @@ d["slides"] = {"src": "NotebookLM", "w": Image.open(imgs[0]).width, "h": Image.o
 txt = json.dumps(d, ensure_ascii=False, indent=1)
 txt = re.sub(r"\[\s+(-?[\d.]+),\s+(-?[\d.]+),\s+(-?[\d.]+),\s+(-?[\d.]+)\s+\]", r"[\1,\2,\3,\4]", txt)
 open(dp, "w", encoding="utf8").write(txt + "\n")
-print("NEXT: python3 tools/img_push.py (images go to R2, not to git)")
 print(len(imgs), "slides;", {k: len(v) for k, v in groups.items()}, "size", sum(os.path.getsize(os.path.join(ROOT, "site", "static", v)) for v in files.values()) // 1024, "KB")
