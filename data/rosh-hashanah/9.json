@@ -838,5 +838,35 @@
     "וְלִיגְמַר ״שָׁנָה״ ״שָׁנָה״ מִנִּיסָן, דִּכְתִיב: ״רִאשׁוֹן הוּא לָכֶם לְחׇדְשֵׁי הַשָּׁנָה״?! דָּנִין שָׁנָה שֶׁאֵין עִמָּהּ חֳדָשִׁים מִשָּׁנָה שֶׁאֵין עִמָּהּ חֳדָשִׁים, וְאֵין דָּנִין שָׁנָה שֶׁאֵין עִמָּהּ חֳדָשִׁים מִשָּׁנָה שֶׁיֵּשׁ עִמָּהּ חֳדָשִׁים."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "intro": [
+    "sl-rosh-hashanah-9-01-2af132.webp"
+   ],
+   "s1": [
+    "sl-rosh-hashanah-9-02-4bb1e0.webp",
+    "sl-rosh-hashanah-9-03-8cd7ca.webp",
+    "sl-rosh-hashanah-9-04-d6caac.webp",
+    "sl-rosh-hashanah-9-05-340478.webp"
+   ],
+   "s2": [
+    "sl-rosh-hashanah-9-06-c8dab9.webp",
+    "sl-rosh-hashanah-9-07-372de9.webp",
+    "sl-rosh-hashanah-9-08-235b63.webp"
+   ],
+   "s3": [
+    "sl-rosh-hashanah-9-09-2efdaa.webp"
+   ],
+   "s4": [
+    "sl-rosh-hashanah-9-10-a5203f.webp"
+   ],
+   "end": [
+    "sl-rosh-hashanah-9-11-6b9b09.webp"
+   ]
+  }
  }
 }
