@@ -8,7 +8,7 @@ Also on 30/12 (chat session): printed pages for Beitzah 10–34, 36–40 (tools/
 
 ## CLAIMED — read first (one session at a time)
 A run takes only rows that nobody has claimed here. Claim = add a line, commit and push BEFORE starting; remove it when done. A claim older than 24 hours is void.
-- 28/12 21:20, renewed 29/12 08:00, chat session (Tsemach: do ALL missing decks, no publish cap): PROCESS everything in Studio (Yoma 76, 78, Sukkah 44) and SEND + PROCESS Sukkah 45–56, Beitzah 2–9. Other runs while this line is here and under 24 hours old: do nothing on decks and report so.
+- 30/12 09:35, chat session (Tsemach: "do another 10 slides until 11:00"): the PAGES of Beitzah 30–34, 36–39 (tasks/ahead.txt lines are removed as each is published) and their decks, plus the deck of Beitzah 20. Other runs: leave these alone until 13:00 on 30/12.
 
 ## Sources in, no deck sent yet
 - Sukkah 45–56, Beitzah 2–9 — tasks/nlm_queue.json (fetch via api.github.com contents with Accept: application/vnd.github.raw)
