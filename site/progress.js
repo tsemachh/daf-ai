@@ -8,7 +8,9 @@
   function blank(){return {v:1,pages:{},days:[],review:[],later:{},pre:{},asked:{},pace:{mode:'yomi'},last:null,first:null,tip:{d:'',k:0}}}
   function norm(s){if(!s||s.v!==1)return blank(); var b=blank(); for(var k in b) if(s[k]==null) s[k]=b[k]; return s}
   var S; try{S=norm(JSON.parse(localStorage.getItem(KEY)||'null'))}catch(e){S=blank()}
-  function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} if(SY.user) SY.push()}
+  function store(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+  function save(){ try{localStorage.removeItem(SKEY)}catch(e){} store(); chg++; if(SY.user) SY.push(); }
+  var SKEY='dafProgress-synced', chg=0;   /* SKEY present = this browser holds nothing the account lacks */
   var SY={user:null,push:function(){}};
   window.dafUser=function(){return SY.user};   // the note form (app.js) pre-fills name + email when signed in
 
@@ -162,14 +164,46 @@
   /* ---------- sign-in + sync ---------- */
   var syncEls=[], bkEls=[], pushT=null, gsi=null;
   function api(u,o){return fetch(u,Object.assign({credentials:'same-origin'},o||{})).then(function(r){return r.json().catch(function(){return {}})})}
-  SY.push=function(){clearTimeout(pushT); pushT=setTimeout(function(){
-    api('/api/progress',{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify({data:S})}).then(function(j){ if(j&&j.error==='signed_out'){SY.user=null;paintSync()} });
-  },2500)};
-  function pull(){ return api('/api/progress').then(function(j){
-    if(j&&j.ok&&j.data&&j.data.v===1){ merge(norm(j.data)); try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} refresh(); }
-    if(j&&j.ok) SY.push();
+  /* The server keeps a version (updated_at). Every save names the version it is based on; if another device saved in
+     between, the server answers "conflict" with its copy, we merge and send again — no device overwrites another. */
+  var base, pulled=false, busy=false, again=false, since=0, lastPull=0, syncedAt=0;
+  function clean(){try{return !!localStorage.getItem(SKEY)}catch(e){return false}}
+  function setClean(){syncedAt=Date.now(); try{localStorage.setItem(SKEY,'1')}catch(e){}}
+  function reread(){ try{var v=localStorage.getItem(KEY); if(v){S=norm(JSON.parse(v)); if(P) E=entry(P.k);}}catch(e){} }   /* another tab may have saved while this one slept */
+  SY.push=function(){ var n=Date.now(); if(!since) since=n; clearTimeout(pushT); pushT=setTimeout(send,Math.max(0,Math.min(2500,since+8000-n))); };   /* steady reading still saves every 8s */
+  function send(leaving){
+    clearTimeout(pushT); if(!SY.user) return; if(!pulled){ pull(); return; }
+    if(busy&&leaving!==true){ again=true; return; }
+    busy=true; again=false; since=0;
+    var at=chg, body=JSON.stringify({data:S,base:base});
+    return api('/api/progress',{method:'PUT',keepalive:leaving===true&&body.length<60000,headers:{'content-type':'application/json'},body:body}).then(function(j){
+      busy=false;
+      if(j&&j.ok){ base=j.updated_at; if(at===chg) setClean(); else again=true; }
+      else if(j&&j.error==='conflict'){ base=j.updated_at; if(j.data&&j.data.v===1) merge(norm(j.data)); store(); refresh(); send(leaving); return; }
+      else if(j&&j.error==='signed_out'){ SY.user=null; paintSync(); return; }
+      else return retry();
+      if(again) SY.push();
+    }).catch(function(){ busy=false; retry(); });
+  }
+  function retry(){ clearTimeout(pushT); pushT=setTimeout(send,20000); }
+  function pull(){ lastPull=Date.now(); return api('/api/progress').then(function(j){
+    if(!j||!j.ok){ if(j&&j.error==='signed_out'){SY.user=null; paintSync()} return; }
+    if(base&&j.updated_at<base) return;   /* a save of ours finished while this answer was on its way */
+    base=j.updated_at; pulled=true;
+    if(j.data&&j.data.v===1){
+      if(clean()){ S=norm(j.data); if(P) E=entry(P.k); store(); setClean(); }   /* nothing of our own to add: take the account's copy as it is */
+      else { merge(norm(j.data)); store(); SY.push(); }
+      refresh();
+    } else SY.push();
     revSync();
-  }); }
+  }).catch(function(){ if(!pulled) retry(); }); }
+  /* leaving (screen off, app switched, page closed): send what is waiting now. Coming back: fetch what other devices saved. */
+  function leave(){ if(SY.user&&pulled&&!clean()) send(true); }
+  function back(){ if(!SY.user||Date.now()-lastPull<3000) return; reread(); pull(); }
+  document.addEventListener('visibilitychange',function(){ document.hidden?leave():back(); });
+  window.addEventListener('pagehide',leave);
+  window.addEventListener('pageshow',function(e){ if(e.persisted) back(); });
+  window.addEventListener('online',back); window.addEventListener('focus',back);
   /* reviewer: every daf the reviewer finished is marked ״נבדק על ידי אדם״ — and in a masechet, every daf from the first one
      they finished up to today (they learn the daf daily). Sent once per page; the server keeps the first date. */
   function revSync(){
@@ -204,7 +238,7 @@
       if(!ok) return 'noload';
       google.accounts.id.initialize({client_id:c.google, ux_mode:'popup', auto_select:false, callback:function(r){
         api('/api/auth/google',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({credential:r.credential})}).then(function(j){
-          if(j&&j.ok){SY.user=j.user; paintSync(); pull()} else toast('הכניסה נכשלה. נסו שוב.');
+          if(j&&j.ok){SY.user=j.user; try{localStorage.removeItem(SKEY)}catch(e){} paintSync(); pull()} else toast('הכניסה נכשלה. נסו שוב.');
         });
       }});
       return 'ok';
@@ -264,7 +298,7 @@
       menu.innerHTML='';
       if(SY.user){
         if(SY.user.email) menu.append(el('p','acct-mail',SY.user.email));
-        menu.append(el('p','pg-hint','ההתקדמות נשמרת בחשבון ומסתנכרנת בין המכשירים.'));
+        var hm=new Date(syncedAt||Date.now()); menu.append(el('p','pg-hint','ההתקדמות נשמרת בחשבון ומסתנכרנת בין המכשירים.'+(syncedAt?' סונכרן לאחרונה: '+hm.getHours()+':'+('0'+hm.getMinutes()).slice(-2):'')));
         var out=el('button','btn','התנתקות'); out.type='button'; out.onclick=logout; menu.append(out);
       } else {
         menu.append(el('p','acct-h','המשיכו מאותה נקודה בכל מכשיר'));
