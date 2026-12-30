@@ -405,5 +405,27 @@
     ]
    }
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "intro": [
+    "sl-taanit-31-01-52278e.webp"
+   ],
+   "s1": [
+    "sl-taanit-31-02-29b3a7.webp"
+   ],
+   "s2": [
+    "sl-taanit-31-03-d76660.webp"
+   ],
+   "s3": [
+    "sl-taanit-31-04-ed6d02.webp"
+   ],
+   "end": [
+    "sl-taanit-31-05-b6f39c.webp"
+   ]
+  }
  }
 }
