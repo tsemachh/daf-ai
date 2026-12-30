@@ -120,3 +120,13 @@ window.sendLoop = async function (Q, from) {
   }
   window.RUN = false;
 };
+// addSrc([url…]) adds website sources (≤ 60 at a time; they load for up to a minute); srcs() → the labels of all sources; cnt([label…]) → how many sources match each
+window.addSrc = async function (urls) {
+  const dlg = () => [...document.querySelectorAll('.cdk-overlay-container')].pop();
+  [...document.querySelectorAll('button')].find(b => /הוספת מקורות/.test((b.innerText || '') + (b.getAttribute('aria-label') || '')))?.click(); await sleep(1800);
+  [...dlg().querySelectorAll('button')].find(b => /אתרים/.test(b.innerText)).click(); await sleep(1300);
+  const ta = dlg().querySelector('textarea:not([placeholder*="חיפוש"])'); Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set.call(ta, urls.join('\n')); ta.dispatchEvent(new Event('input', { bubbles: true })); await sleep(700);
+  const ins = [...dlg().querySelectorAll('button')].find(b => /^הוספה/.test(norm(b.innerText))); if (!ins || ins.disabled) return 'no add'; ins.click(); await sleep(15000); return 'added';
+};
+window.srcs = () => [...document.querySelectorAll('input[type=checkbox]')].map(rowLabel);
+window.cnt = ls => ls.map(l => srcs().filter(x => x.includes(l)).length).join(',');
