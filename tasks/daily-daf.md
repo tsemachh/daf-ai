@@ -51,7 +51,7 @@ missing or the API fails, note it in the report and continue with §2.
      (response field `owner.sent`). Add a `data/changelog.json` item for every site change.
    - **`page: "site"` (kind `contact`) = a message from ״צור קשר״** — it was already emailed to the owner when sent,
      and the owner answers it himself. Do NOT reply, change its status or act on it, unless it is plainly a site bug or a
-     content correction (then handle it like any note, but never quote the sender's text publicly).
+     content correction (then handle it like any note, but never quote the sender's text publicly). When the owner gives a reply, send it with a final status: the server emails it to the sender with the owner in bcc and as reply-to (`sendContactReply`), and only when `reply` is set.
    - **מה חדש (`data/changelog.json`) — every fix a reader will notice goes there**, including a content fix to one
      daf after a note (e.g. "בכורות כ״ח: נוספה טבלת סיכום לשיטות ר׳ יהודה ור׳ מאיר (בעקבות הערת קורא)"): one short Hebrew
      line under today's date (newest entry first; create the date entry if missing). New dapim and new decks are NOT written there: build.py adds those lines itself from `data/created.json` (it records the day a page or deck first appears) — commit `data/created.json` together with the page.

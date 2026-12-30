@@ -14,7 +14,8 @@ export function noteLink(n) {
 }
 
 export async function sendNoteUpdate(env, n) {
-  if (!env.RESEND_API_KEY || !n.email || !FINAL[n.status] || n.page === "site") return { sent: false };   // contact messages: the owner answers by email
+  if (n.page === "site") return sendContactReply(env, n);   // "צור קשר": a personal reply, the owner in bcc
+  if (!env.RESEND_API_KEY || !n.email || !FINAL[n.status]) return { sent: false };
   const link = noteLink(n);
   const where = n.section_title ? ` — ${n.section_title}` : "";
   const html = `<div dir="rtl" style="font-family:Arial,sans-serif;font-size:16px;line-height:1.6;color:#1C2230">
@@ -74,6 +75,25 @@ ${n.email ? `<p style="color:#5B6272;font-size:14px">אפשר להשיב ישי�
     method: "POST",
     headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, "content-type": "application/json" },
     body: JSON.stringify(body),
+  }).catch(() => null);
+  return { sent: !!(r && r.ok), status: r ? r.status : 0 };
+}
+
+// Reply to a "צור קשר" message (page "site"): the reply text as written, the message quoted below it, the owner in
+// bcc and as reply-to, so the sender can answer him directly. Sent once, on the first final status, only with a reply.
+export async function sendContactReply(env, n) {
+  const owner = env.OWNER_EMAIL || "me@tsemach.dev";
+  if (!env.RESEND_API_KEY || !n.email || !FINAL[n.status] || !n.reply) return { sent: false };
+  const html = `<div dir="rtl" style="font-family:Arial,sans-serif;font-size:16px;line-height:1.6;color:#1C2230">
+<p style="white-space:pre-wrap">${esc(n.reply)}</p>
+<p style="color:#5B6272;font-size:14px;border-top:1px solid #DDD;padding-top:8px;white-space:pre-wrap">ההודעה שלך: ״${esc(String(n.text).slice(0, 1500))}״</p>
+<p style="color:#5B6272;font-size:13px"><a href="${SITE}/">דפי חזרה ולימוד · daf.tsemach.dev</a> · אפשר להשיב ישירות למייל הזה.</p>
+</div>`;
+  const text = `${n.reply}\n\n---\nההודעה שלך: ${String(n.text).slice(0, 1500)}\n${SITE}/`;
+  const r = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, "content-type": "application/json" },
+    body: JSON.stringify({ from: FROM, to: [n.email], bcc: [owner], reply_to: owner, subject: "תשובה להודעתך — דפי חזרה ולימוד", html, text }),
   }).catch(() => null);
   return { sent: !!(r && r.ok), status: r ? r.status : 0 };
 }
