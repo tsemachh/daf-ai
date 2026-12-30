@@ -126,6 +126,8 @@ def main():
             if any(not SAGE.match(m.group(1)) for m in BARE.finditer(raw)):
                 errs.append(f'{s["id"]} step {i}: Gemara phrase in <b> without ״…״ — write ״<b>…</b>״ (or run with --fix-quotes)')
             t = TAG.sub('', raw)
+            if 'הדרן עלך' in t and not re.search(r'הדרן עלך\s+(?:פרק\s+)?[^״<.,\s)]', t):   # the perek divider reads the name (note #171)
+                warn.append(f'{s["id"]} step {i}: write ״הדרן עלך <name of the perek>״ in full — build.py draws the end-of-perek divider from it')
             body += len(t)
             quoted += sum(len(q) for q in re.findall(r'״([^״]{2,})״', t))
     if not a.no_seg:

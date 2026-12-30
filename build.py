@@ -1070,10 +1070,19 @@ def perakim(eyebrow):
 def perek_breaks(d):
     """{section index: (ended chapter name, next chapter (ord, name) or None, end of masechet)} for each section holding a הדרן."""
     secs, per, out = d.get("sections", []), perakim(d.get("eyebrow", "")), {}
-    same = lambda a, b: bool(a and b) and (a.startswith(b) or b.startswith(a))
+    same = lambda a, b: bool(a and b) and (a in b or b in a)
+    if not any(n for o, n in per):   # eyebrow names no chapter: use the masechet's list in data/perakim.json
+        try: per = [("", x["he"]) for x in json.load(open(os.path.join(ROOT, "data", "perakim.json"), encoding="utf8")).get(d.get("slug", ""), [])]
+        except (OSError, ValueError): pass
     for i, s in enumerate(secs):
-        for st in s.get("steps") or []:
-            m = HADRAN_RE.search(re.sub(r"<[^>]+>", "", st.get("body", "")))
+        bodies = [re.sub(r"<[^>]+>", "", st.get("body", "")) for st in s.get("steps") or []]
+        if not any(HADRAN_RE.search(b) for b in bodies):   # the step may say only "הדרן עלך": take the name from the Gemara text (note #171)
+            src = (d.get("srctext") or {}).get(s.get("ref", ""))
+            flat = lambda v: v if isinstance(v, str) else " ".join(map(flat, v.values() if isinstance(v, dict) else v)) if isinstance(v, (dict, list)) else ""
+            src = flat(src)
+            bodies.append(re.sub(r"[\u0591-\u05BD\u05BF-\u05C7]", "", src))
+        for b in bodies:
+            m = HADRAN_RE.search(b)
             if not m: continue
             name = m.group(1).strip().strip("״()").strip()
             fin = "סליקא" in name
@@ -1083,6 +1092,11 @@ def perek_breaks(d):
                 nxt = per[j + 1] if j + 1 < len(per) else None
             else:
                 nxt = next(((o, n) for o, n in per if n and not same(n, name)), None)
+            if nxt is None:   # next chapter not on this page's eyebrow: take it from data/perakim.json
+                try: allp = [x["he"] for x in json.load(open(os.path.join(ROOT, "data", "perakim.json"), encoding="utf8")).get(d.get("slug", ""), [])]
+                except (OSError, ValueError): allp = []
+                k = next((x for x, n in enumerate(allp) if same(n, name)), None)
+                if k is not None and k + 1 < len(allp): nxt = ("", allp[k + 1])
             fin = fin or ("סוף המסכת" in d.get("eyebrow", "") and nxt is None and i == len(secs) - 1)
             out[i] = (name, nxt, fin)
             break

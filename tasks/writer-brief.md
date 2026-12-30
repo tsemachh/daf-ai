@@ -178,6 +178,7 @@ Ids: `s1`, `s2`, … in order. `kind` is "sugya" for every section. `hideable`: 
    ״במערבא״ / ״אמרי במערבא״ = בארץ ישראל — write ״בארץ ישראל״, never ״במערב״ (reader note, Bechorot 38).
    Exception: a word a first reading gets wrong (פסח ועור = צולע ועיוור, not Pesach) gets niqqud once, in
    `<span class="nogl">…</span>`; also wrap in `nogl` a word the glossary would mislink (״בציר״ ≠ ציר).
+   The verb ״to include by a ריבוי״ is written ״ריבה״ (״הפסוק ריבה״), never ״רבה״ — that is read and linked as the Amora Rabba (note #167, Temurah 17).
    `nogl` only in HTML fields (`body`, `pre`/`post`, tables); `short`, `stages` and the quiz are plain text — there
    reword instead (״ר׳ אלעזר״ for the tanna; ״תופסת״ for the verb ״חלה״).
 7. **`short` on every step** (the תמצית reading level shows it instead of `body`): the move in one line, ≤12 words,
