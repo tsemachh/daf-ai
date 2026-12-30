@@ -851,5 +851,48 @@
     "לְמִתְבַּיֵּישׁ מֵאֲחֵרִים. וְהֵיכָא מַנַּח לְהוּ? אָמַר רַבִּי יִצְחָק: בִּמְקוֹם תְּפִילִּין. שֶׁנֶּאֱמַר: ״לָשׂוּם לַאֲבֵלֵי צִיּוֹן לָתֵת לָהֶם פְּאֵר תַּחַת אֵפֶר״."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "intro": [
+    "sl-taanit-15-01-a5d1bf.webp"
+   ],
+   "s1": [
+    "sl-taanit-15-02-2ed4ca.webp",
+    "sl-taanit-15-03-1c4f7f.webp"
+   ],
+   "s2": [
+    "sl-taanit-15-04-2c9e4f.webp",
+    "sl-taanit-15-05-24a0d7.webp",
+    "sl-taanit-15-06-433a53.webp"
+   ],
+   "s3": [
+    "sl-taanit-15-07-1be455.webp"
+   ],
+   "s4": [
+    "sl-taanit-15-08-c3aee9.webp"
+   ],
+   "s5": [
+    "sl-taanit-15-09-77eeae.webp"
+   ],
+   "s6": [
+    "sl-taanit-15-10-cbb4fd.webp"
+   ],
+   "s7": [
+    "sl-taanit-15-11-a7a655.webp"
+   ],
+   "s8": [
+    "sl-taanit-15-12-8b8b23.webp"
+   ],
+   "s9": [
+    "sl-taanit-15-13-d2069e.webp"
+   ],
+   "end": [
+    "sl-taanit-15-14-95130e.webp"
+   ]
+  }
  }
 }

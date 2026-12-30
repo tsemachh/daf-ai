@@ -1188,5 +1188,47 @@
     "הֲוָה קָא חָלְשָׁא דַּעְתֵּיהּ דְּרָבָא מִשּׁוּם דְּאַבָּיֵי, אֲמַרוּ לֵיהּ: מִסָּתְיָיךְ דְּקָא מַגְּנַיתְּ אַכּוּלֵּהּ כַּרְכָא."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "intro": [
+    "sl-taanit-21-01-8d059c.webp"
+   ],
+   "s1": [
+    "sl-taanit-21-02-6a2f23.webp",
+    "sl-taanit-21-03-a7defc.webp"
+   ],
+   "s2": [
+    "sl-taanit-21-04-336c1b.webp"
+   ],
+   "s3": [
+    "sl-taanit-21-05-850575.webp",
+    "sl-taanit-21-06-52a339.webp"
+   ],
+   "s4": [
+    "sl-taanit-21-07-f59ee1.webp"
+   ],
+   "s5": [
+    "sl-taanit-21-08-aa5cf9.webp"
+   ],
+   "s6": [
+    "sl-taanit-21-09-20bd52.webp"
+   ],
+   "s7": [
+    "sl-taanit-21-10-cf56c1.webp",
+    "sl-taanit-21-11-7b4eae.webp"
+   ],
+   "s8": [
+    "sl-taanit-21-12-8ce488.webp",
+    "sl-taanit-21-13-9caa2d.webp",
+    "sl-taanit-21-14-54e0c0.webp"
+   ],
+   "end": [
+    "sl-taanit-21-15-546c59.webp"
+   ]
+  }
  }
 }

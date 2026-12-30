@@ -1089,5 +1089,49 @@
     "וּמַאי חָזֵית דְּמַקְּשַׁתְּ לְקוּלָּא? אַקֵּישׁ לְחוּמְרָא! אַסְמַכְתָּא נִינְהוּ מִדְּרַבָּנַן, וּלְקוּלָּא."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "s1": [
+    "sl-taanit-26-01-edf424.webp",
+    "sl-taanit-26-02-a93d63.webp"
+   ],
+   "s2": [
+    "sl-taanit-26-03-6f6a1b.webp",
+    "sl-taanit-26-04-7726ef.webp"
+   ],
+   "s3": [
+    "sl-taanit-26-05-a4d63a.webp"
+   ],
+   "s4": [
+    "sl-taanit-26-06-557c7f.webp"
+   ],
+   "s5": [
+    "sl-taanit-26-07-482541.webp"
+   ],
+   "s6": [
+    "sl-taanit-26-08-20335b.webp"
+   ],
+   "s7": [
+    "sl-taanit-26-09-489da3.webp"
+   ],
+   "s8": [
+    "sl-taanit-26-10-f8c4df.webp",
+    "sl-taanit-26-11-d4b7b6.webp"
+   ],
+   "s9": [
+    "sl-taanit-26-12-b3d73f.webp"
+   ],
+   "s10": [
+    "sl-taanit-26-13-281f14.webp",
+    "sl-taanit-26-14-deed1e.webp"
+   ],
+   "end": [
+    "sl-taanit-26-15-30f005.webp"
+   ]
+  }
  }
 }
