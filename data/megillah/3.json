@@ -1326,5 +1326,48 @@
     ]
    }
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "s1": [
+    "sl-megillah-3-01-3b275f.webp"
+   ],
+   "s2": [
+    "sl-megillah-3-02-48faa5.webp",
+    "sl-megillah-3-03-8e8c87.webp"
+   ],
+   "s3": [
+    "sl-megillah-3-04-e5fdb6.webp",
+    "sl-megillah-3-05-df34ce.webp"
+   ],
+   "s4": [
+    "sl-megillah-3-06-6c5984.webp",
+    "sl-megillah-3-07-83164f.webp",
+    "sl-megillah-3-08-378a6e.webp",
+    "sl-megillah-3-09-2bf14c.webp"
+   ],
+   "s5": [
+    "sl-megillah-3-10-146fbb.webp",
+    "sl-megillah-3-11-49eb77.webp"
+   ],
+   "s6": [
+    "sl-megillah-3-12-566459.webp"
+   ],
+   "s7": [
+    "sl-megillah-3-13-237a47.webp"
+   ],
+   "s8": [
+    "sl-megillah-3-14-dca9e9.webp"
+   ],
+   "s9": [
+    "sl-megillah-3-15-ff14f0.webp"
+   ],
+   "end": [
+    "sl-megillah-3-16-dd06e2.webp"
+   ]
+  }
  }
 }
