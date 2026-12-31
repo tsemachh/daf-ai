@@ -98,6 +98,8 @@ Ids: `s1`, `s2`, … in order. `kind` is "sugya" for every section. `hideable`: 
    - a word, ruling or derivation re-read 2+ times with a different meaning (״זוהי״ in Temurah 3);
    - 3+ cases whose rulings are set, attacked and revised as the sugya goes;
    - a dispute from elsewhere that enters mid-sugya.
+   - a chain of ״למה לי קרא? והא הילכתא גמירי לה״ that gives the verse a new role 3+ times — rows = the cases, columns =
+     the halacha and each verse (reader note, Temurah 18 #173).
    Build it as: rows = the cases or the sides, 1–3 data columns = the axes (rulings, versions, sources); one state per
    step that changes something; `hl` = the cell just set, `bad` = the cell a question attacks, `z` = the running claim,
    `dim` = columns not yet in play. Cell texts ≤5 words — the map floats over the page on a phone. Skip it only for a
