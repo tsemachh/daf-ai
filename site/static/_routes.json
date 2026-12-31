@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "include": ["/api/*", "/admin", "/admin/*", "/today", "/today/", "/daf.ics"],
+  "include": ["/api/*", "/admin", "/admin/*", "/today", "/today/", "/daf.ics", "/sl-*", "/tz-*"],
   "exclude": []
 }
