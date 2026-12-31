@@ -4,7 +4,7 @@ Q = await (await fetch('https://raw.githubusercontent.com/tsemachh/daf-ai/<commi
 (raw.githubusercontent.com is readable from the notebook page; use the commit hash, since main is cached for 5 minutes)"""
 import json, subprocess, sys
 S, rows = sys.argv[1], []
-ENDS_A = {'taanit': '31', 'moed-katan': '29'}   # the masechet ends on amud a: there is no b source
+ENDS_A = {'taanit': '31', 'moed-katan': '29', 'megillah': '32'}   # the masechet ends on amud a: there is no b source
 for d in sys.argv[2:]:
     o = subprocess.run([sys.executable, 'tools/slides_prompt.py', S, d, '--js'], capture_output=True, text=True, check=True).stdout.strip()
     row = [f'{S}-{d}'] + json.loads('[' + o[o.index('(')+1:o.rindex(')')] + ']')
