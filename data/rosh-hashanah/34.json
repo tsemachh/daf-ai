@@ -1139,5 +1139,42 @@
     "תַּלְמוּד לוֹמַר: ״תִּקְעוּ בַחֹדֶשׁ שׁוֹפָר בַּכֵּסֶה לְיוֹם חַגֵּנוּ״, אֵי זֶהוּ חַג שֶׁהַחֹדֶשׁ מִתְכַּסֶּה בּוֹ? הֱוֵי אוֹמֵר זֶה רֹאשׁ הַשָּׁנָה, וְקָאָמַר רַחֲמָנָא: ״שׁוֹפָר״."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "s1": [
+    "sl-rosh-hashanah-34-01-b467f4.webp",
+    "sl-rosh-hashanah-34-02-02a53c.webp"
+   ],
+   "s2": [
+    "sl-rosh-hashanah-34-03-51ad1a.webp",
+    "sl-rosh-hashanah-34-04-89ae1e.webp",
+    "sl-rosh-hashanah-34-05-a67f93.webp",
+    "sl-rosh-hashanah-34-06-b1a4a5.webp"
+   ],
+   "s4": [
+    "sl-rosh-hashanah-34-07-e8c20c.webp",
+    "sl-rosh-hashanah-34-08-6287cd.webp"
+   ],
+   "s5": [
+    "sl-rosh-hashanah-34-09-764185.webp",
+    "sl-rosh-hashanah-34-10-48f46f.webp"
+   ],
+   "s6": [
+    "sl-rosh-hashanah-34-11-414bb6.webp"
+   ],
+   "s7": [
+    "sl-rosh-hashanah-34-12-71dfd5.webp"
+   ],
+   "s8": [
+    "sl-rosh-hashanah-34-13-ce327c.webp"
+   ],
+   "end": [
+    "sl-rosh-hashanah-34-14-d758c2.webp"
+   ]
+  }
  }
 }

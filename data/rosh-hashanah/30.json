@@ -1280,5 +1280,47 @@
     "שָׁאנֵי הָתָם, דְּשִׁירָה דְּיוֹמֵיהּ הִיא."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "intro": [
+    "sl-rosh-hashanah-30-01-5c9e9d.webp"
+   ],
+   "s1": [
+    "sl-rosh-hashanah-30-02-af63ea.webp",
+    "sl-rosh-hashanah-30-03-08cd83.webp"
+   ],
+   "s2": [
+    "sl-rosh-hashanah-30-04-0564fc.webp",
+    "sl-rosh-hashanah-30-05-54d634.webp",
+    "sl-rosh-hashanah-30-06-599a59.webp"
+   ],
+   "s3": [
+    "sl-rosh-hashanah-30-07-50b3f3.webp"
+   ],
+   "s4": [
+    "sl-rosh-hashanah-30-08-a34d5c.webp"
+   ],
+   "s5": [
+    "sl-rosh-hashanah-30-09-8e117d.webp"
+   ],
+   "s6": [
+    "sl-rosh-hashanah-30-10-828916.webp",
+    "sl-rosh-hashanah-30-11-7a1295.webp"
+   ],
+   "s7": [
+    "sl-rosh-hashanah-30-12-e6d1b5.webp"
+   ],
+   "s8": [
+    "sl-rosh-hashanah-30-13-3569be.webp",
+    "sl-rosh-hashanah-30-14-cb0887.webp"
+   ],
+   "end": [
+    "sl-rosh-hashanah-30-15-f7ddb4.webp"
+   ]
+  }
  }
 }

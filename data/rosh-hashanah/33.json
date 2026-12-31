@@ -872,5 +872,44 @@
     "אָמַר אַבָּיֵי: בְּהָא וַדַּאי פְּלִיגִי, דִּכְתִיב: ״יוֹם תְּרוּעָה יִהְיֶה לָכֶם״, וּמְתַרְגְּמִינַן: ״יוֹם יַבָּבָא יְהֵא לְכוֹן״. וּכְתִיב בְּאִימֵּיהּ דְּסִיסְרָא: ״בְּעַד הַחַלּוֹן נִשְׁקְפָה וַתְּיַבֵּב אֵם סִיסְרָא״. מָר סָבַר גַּנּוֹחֵי גַּנַּח. וּמָר סָבַר יַלּוֹלֵי יַלֵּיל."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "intro": [
+    "sl-rosh-hashanah-33-01-f72d56.webp"
+   ],
+   "s1": [
+    "sl-rosh-hashanah-33-02-763a4d.webp"
+   ],
+   "s2": [
+    "sl-rosh-hashanah-33-03-b47631.webp"
+   ],
+   "s3": [
+    "sl-rosh-hashanah-33-04-58bf8d.webp"
+   ],
+   "s4": [
+    "sl-rosh-hashanah-33-05-74d1ce.webp"
+   ],
+   "s5": [
+    "sl-rosh-hashanah-33-06-5a34be.webp"
+   ],
+   "s6": [
+    "sl-rosh-hashanah-33-07-4401de.webp",
+    "sl-rosh-hashanah-33-08-987d6b.webp"
+   ],
+   "s7": [
+    "sl-rosh-hashanah-33-09-3457da.webp"
+   ],
+   "s8": [
+    "sl-rosh-hashanah-33-10-c8d51b.webp",
+    "sl-rosh-hashanah-33-11-c6ee27.webp"
+   ],
+   "end": [
+    "sl-rosh-hashanah-33-12-393160.webp"
+   ]
+  }
  }
 }

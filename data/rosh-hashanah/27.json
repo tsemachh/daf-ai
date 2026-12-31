@@ -1266,5 +1266,52 @@
     "אִיכָּא דְּרָמֵי לְהוּ מִירְמֵא. תְּנַן: הַתּוֹקֵעַ לְתוֹךְ הַבּוֹר אוֹ לְתוֹךְ הַדּוּת — לֹא יָצָא. וְהָתַנְיָא: יָצָא! אָמַר רַב הוּנָא: לָא קַשְׁיָא, כָּאן — לְאוֹתָן הָעוֹמְדִין עַל שְׂפַת הַבּוֹר, כָּאן — לְאוֹתָן הָעוֹמְדִין בַּבּוֹר."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "s1": [
+    "sl-rosh-hashanah-27-01-06fca4.webp"
+   ],
+   "s2": [
+    "sl-rosh-hashanah-27-02-b71426.webp",
+    "sl-rosh-hashanah-27-03-714a6e.webp"
+   ],
+   "s3": [
+    "sl-rosh-hashanah-27-04-5f21b4.webp"
+   ],
+   "s4": [
+    "sl-rosh-hashanah-27-05-374f26.webp"
+   ],
+   "s5": [
+    "sl-rosh-hashanah-27-06-333eb5.webp"
+   ],
+   "s6": [
+    "sl-rosh-hashanah-27-07-eae062.webp",
+    "sl-rosh-hashanah-27-08-5c0758.webp"
+   ],
+   "s7": [
+    "sl-rosh-hashanah-27-09-fde650.webp",
+    "sl-rosh-hashanah-27-10-a74565.webp"
+   ],
+   "s8": [
+    "sl-rosh-hashanah-27-11-68ce35.webp",
+    "sl-rosh-hashanah-27-12-4fa091.webp"
+   ],
+   "s9": [
+    "sl-rosh-hashanah-27-13-27589a.webp"
+   ],
+   "s10": [
+    "sl-rosh-hashanah-27-14-94d52d.webp"
+   ],
+   "s11": [
+    "sl-rosh-hashanah-27-15-5bc6d4.webp"
+   ],
+   "end": [
+    "sl-rosh-hashanah-27-16-cce1db.webp"
+   ]
+  }
  }
 }

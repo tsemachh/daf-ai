@@ -846,5 +846,45 @@
     "אִיכָּא בֵּינַיְיהוּ בֵּי דִינָא דְּאַקְרַאי."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "s1": [
+    "sl-rosh-hashanah-29-01-efa03f.webp"
+   ],
+   "s2": [
+    "sl-rosh-hashanah-29-02-e81b71.webp",
+    "sl-rosh-hashanah-29-03-08d9d6.webp"
+   ],
+   "s3": [
+    "sl-rosh-hashanah-29-04-35cf03.webp"
+   ],
+   "s4": [
+    "sl-rosh-hashanah-29-05-05609c.webp"
+   ],
+   "s5": [
+    "sl-rosh-hashanah-29-06-a21801.webp",
+    "sl-rosh-hashanah-29-07-31c311.webp"
+   ],
+   "s6": [
+    "sl-rosh-hashanah-29-08-d54fab.webp"
+   ],
+   "s7": [
+    "sl-rosh-hashanah-29-09-f473ff.webp",
+    "sl-rosh-hashanah-29-10-31cc95.webp"
+   ],
+   "s8": [
+    "sl-rosh-hashanah-29-11-e26ea2.webp"
+   ],
+   "s9": [
+    "sl-rosh-hashanah-29-12-0a7da8.webp"
+   ],
+   "end": [
+    "sl-rosh-hashanah-29-13-638bf3.webp"
+   ]
+  }
  }
 }

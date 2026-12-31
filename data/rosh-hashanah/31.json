@@ -1182,5 +1182,39 @@
     "וְקַבְעֵיהּ רַבֵּיהּ בִּשְׁמֵיהּ."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "intro": [
+    "sl-rosh-hashanah-31-01-b1ffc8.webp"
+   ],
+   "s1": [
+    "sl-rosh-hashanah-31-02-6a53d9.webp",
+    "sl-rosh-hashanah-31-03-f590df.webp"
+   ],
+   "s2": [
+    "sl-rosh-hashanah-31-04-034cbf.webp",
+    "sl-rosh-hashanah-31-05-d468c4.webp"
+   ],
+   "s3": [
+    "sl-rosh-hashanah-31-06-a2eae1.webp",
+    "sl-rosh-hashanah-31-07-6cbf85.webp"
+   ],
+   "s4": [
+    "sl-rosh-hashanah-31-08-820480.webp"
+   ],
+   "s5": [
+    "sl-rosh-hashanah-31-09-f28ecc.webp",
+    "sl-rosh-hashanah-31-10-38880d.webp",
+    "sl-rosh-hashanah-31-11-e25111.webp",
+    "sl-rosh-hashanah-31-12-ff15b7.webp"
+   ],
+   "end": [
+    "sl-rosh-hashanah-31-13-2a9cf0.webp"
+   ]
+  }
  }
 }

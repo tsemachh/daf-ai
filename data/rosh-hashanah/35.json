@@ -710,5 +710,30 @@
     "מַאי שְׁנָא הָנֵי? אִילֵּימָא מִשּׁוּם דִּנְפִישִׁי קְרָאֵי — וְהָאָמַר רַב חֲנַנְאֵל אָמַר רַב: כֵּיוָן שֶׁאָמַר ״וּבְתוֹרָתְךָ כָּתוּב לֵאמֹר״ שׁוּב אֵינוֹ צָרִיךְ! אֶלָּא מִשּׁוּם דְּאָוְושִׁי בְּרָכוֹת."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "s2": [
+    "sl-rosh-hashanah-35-01-b6dfb8.webp",
+    "sl-rosh-hashanah-35-02-8add8d.webp",
+    "sl-rosh-hashanah-35-03-417897.webp",
+    "sl-rosh-hashanah-35-04-0a1cf7.webp"
+   ],
+   "s3": [
+    "sl-rosh-hashanah-35-05-9b93d7.webp"
+   ],
+   "s4": [
+    "sl-rosh-hashanah-35-06-7ed8f9.webp"
+   ],
+   "s5": [
+    "sl-rosh-hashanah-35-07-d28efb.webp"
+   ],
+   "end": [
+    "sl-rosh-hashanah-35-08-c29166.webp"
+   ]
+  }
  }
 }

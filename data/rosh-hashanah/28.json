@@ -1091,5 +1091,45 @@
     "וְהָא מַתַּן דָּמִים לְרַבִּי יְהוֹשֻׁעַ, דְּלַעֲבוֹר וְלָא בָּעֵי כַּוָּונָה! אֶלָּא אָמַר רָבָא: לָצֵאת — לָא בָּעֵי כַּוָּונָה. לַעֲבוֹר, בִּזְמַנּוֹ — לָא בָּעֵי כַּוָּונָה, שֶׁלֹּא בִּזְמַנּוֹ — בָּעֵי כַּוָּונָה."
    ]
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "intro": [
+    "sl-rosh-hashanah-28-01-94660a.webp"
+   ],
+   "s1": [
+    "sl-rosh-hashanah-28-02-390691.webp",
+    "sl-rosh-hashanah-28-03-3a8301.webp"
+   ],
+   "s2": [
+    "sl-rosh-hashanah-28-04-ce41fd.webp"
+   ],
+   "s3": [
+    "sl-rosh-hashanah-28-05-2a693a.webp"
+   ],
+   "s4": [
+    "sl-rosh-hashanah-28-06-8b7924.webp"
+   ],
+   "s5": [
+    "sl-rosh-hashanah-28-07-a2174b.webp",
+    "sl-rosh-hashanah-28-08-12fab4.webp"
+   ],
+   "s6": [
+    "sl-rosh-hashanah-28-09-223b52.webp",
+    "sl-rosh-hashanah-28-10-552a6d.webp"
+   ],
+   "s7": [
+    "sl-rosh-hashanah-28-11-5e0930.webp",
+    "sl-rosh-hashanah-28-12-4fdf3e.webp",
+    "sl-rosh-hashanah-28-13-9a9fc0.webp",
+    "sl-rosh-hashanah-28-14-86e54f.webp"
+   ],
+   "end": [
+    "sl-rosh-hashanah-28-15-5718c6.webp"
+   ]
+  }
  }
 }
