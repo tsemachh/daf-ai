@@ -1664,7 +1664,8 @@ def main():
     if os.path.isdir(os.path.join(ROOT, "site", "og")):
         shutil.copytree(os.path.join(ROOT, "site", "og"), os.path.join(DIST, "og"))
     for f in glob.glob(os.path.join(ROOT, "site", "static", "*")):
-        shutil.copy(f, DIST)   # with _routes.json: only the listed paths run a Function (100,000 a day on the free plan); everything else is a free static file
+        if os.path.basename(f)[:3] not in ("sl-", "tz-"):   # slide images and printed pages are in R2 (tools/img_push.py)
+            shutil.copy(f, DIST)   # _routes.json: only the listed paths run a Function (100,000 a day, free plan); the rest are free static files
     if os.path.isdir(os.path.join(ROOT, "content", "figs", "img")):   # background images under our drawings (labels stay in the SVG)
         shutil.copytree(os.path.join(ROOT, "content", "figs", "img"), os.path.join(DIST, "figs"))
     glossary = json.load(open(os.path.join(ROOT, "data", "glossary.json"), encoding="utf8"))

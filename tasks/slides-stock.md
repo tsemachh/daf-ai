@@ -5,7 +5,7 @@ Keep this file current every run: move rows between the sections, oldest first.
 
 Printed pages: done 30/12 for every live page of Beitzah, Rosh Hashanah, Taanit, Megillah, Moed Katan. New Rosh Hashanah pages (26+): run tools/tzurat/run.py again (ids in its README).
 
-**Images, 30/12 21:00: back in site/static and git for now** (serving them from R2 costs one Function request each, and the free plan allows 100,000 a day). Commit new sl-/tz- files as before; do NOT run tools/img_push.py until this line changes. All images up to 30/12 are also in the R2 bucket daf-img.
+**Images are in R2 (bucket daf-img), not in git, since 31/12 08:50.** After slides_publish.py / slide_swap.py / tzurat/publish.py run `python3 tools/img_push.py` BEFORE pushing the page data; commit only the data. Never commit sl-* / tz-* files. Never fetch all images through the site: each fetch counts toward 100,000 Function requests a day.
 
 ## CLAIMED — read first (one session at a time)
 - 31/12 05:25, chat session: PUBLISHED Rosh Hashanah 6, 14, 23–25, Taanit 27, Megillah 2–11. SCHEDULED for after 09:00, do NOT send again: Rosh Hashanah 12, Taanit 5 ("מסכת ביצה"), Megillah 13–16 ("מסכת מגילה"). Megillah 12 never came out: this chat checks it at 09:17. Limit until 09:14; next: nlm-queue-2.json from Megillah 17 (this chat, 09:17).
