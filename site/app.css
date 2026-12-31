@@ -41,6 +41,7 @@ nav.map{margin:1.75rem 0 0.5rem}
 nav.map h2,.sec-h{font-family:var(--serif);font-size:1.625rem;margin:0 0 0.75rem}
 .map ol{list-style:none;padding:0;margin:0;display:grid;gap:0.375rem}
 .map a{display:flex;gap:0.75rem;align-items:baseline;color:var(--ink);text-decoration:none;padding:0.375rem 0.625rem;border-radius:0.5rem}
+.map a>.ttl{flex:1;min-width:0}
 .map a:hover{background:var(--accent-soft)}
 .map .amud{font-size:0.8125rem;color:var(--gold);font-weight:700;min-width:3.375rem}
 

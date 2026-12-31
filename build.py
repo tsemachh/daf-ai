@@ -741,7 +741,8 @@ def render_aids(alld):
     for d in alld:
         for s in d["sections"]:
             href = f'../{d["slug"]}/{d["daf"]}/#{d["key"]}-{s["id"]}-aids'
-            where = f'{d["title"]} · {s.get("title", "")}'
+            stitle = re.sub(r'<[^>]+>', '', s.get("title", ""))   # a title may carry markup (nogl)
+            where = f'{d["title"]} · {stitle}'
             def add(kind, title, html):
                 items.append({"k": kind, "m": d["slug"], "mh": d["tractate_he"], "t": title, "h": html, "links": [(href, where)]})
             for f in s.get("fig") or []:
@@ -1145,7 +1146,7 @@ def render_daf(d, prev, nxt, glossary, sources):
     eyebrow = " · ".join(rest)
     mins = esc(mins[0].replace("דקות לימוד", "דק׳").replace("דקות", "דק׳")) if mins else ""
     num = {s["id"]: f' data-n="{i + 1}" data-c="{i % 5}"' for i, s in enumerate(d["sections"])} if d.get("tzurat") else {}
-    nav = "\n".join(f'    <li><a href="#{key}-{n["id"]}"{num.get(n["id"], "")}><span class="amud">{n["amud"]}</span>{n["title"]}</a></li>' for n in d["nav"])
+    nav = "\n".join(f'    <li><a href="#{key}-{n["id"]}"{num.get(n["id"], "")}><span class="amud">{n["amud"]}</span><span class="ttl">{n["title"]}</span></a></li>' for n in d["nav"])
     story = (f'<details class="storyline"><summary class="sl-h">הקדמה — הסיפור של הדף</summary>{"".join(f"<p>{x}</p>" for x in split_paras(d["storyline"], 160))}</details>'
              if d.get("storyline") else "")
     brk = perek_breaks(d)
