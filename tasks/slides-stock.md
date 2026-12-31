@@ -8,6 +8,7 @@ Printed pages: done 30/12 for every live page of Beitzah, Rosh Hashanah, Taanit,
 **Images are in R2 (bucket daf-img), not in git, since 31/12 08:50.** After slides_publish.py / slide_swap.py / tzurat/publish.py run `python3 tools/img_push.py` BEFORE pushing the page data; commit only the data. Never commit sl-* / tz-* files. Never fetch all images through the site: each fetch counts toward 100,000 Function requests a day.
 
 ## CLAIMED — read first (one session at a time)
+- 31/12 14:18, chat session: SENDING nlm-queue-2.json (Megillah 12, 21–32, Moed Katan 2+) in "מסכת מגילה" until the limit. Other sessions: do not send.
 - 31/12 10:15, chat session: Rosh Hashanah 26–35 and Megillah 17–20 PUBLISHED. Megillah 12 never came out (twice): back at the head of nlm-queue-2.json, for 14:17 (this chat).
 - 31/12 09:25, chat session: SENT Rosh Hashanah 26–35 ("מסכת ביצה"), Megillah 12, 17–20 ("מסכת מגילה"). Scheduled (slipping): Rosh Hashanah 12, Taanit 5, Megillah 13–16. This chat downloads, reviews and publishes all of these (10:10). Limit until 14:14; next: nlm-queue-2.json from Megillah 21 (this chat, 14:17).
 - 31/12 05:25, chat session: PUBLISHED Rosh Hashanah 6, 14, 23–25, Taanit 27, Megillah 2–11. SCHEDULED for after 09:00, do NOT send again: Rosh Hashanah 12, Taanit 5 ("מסכת ביצה"), Megillah 13–16 ("מסכת מגילה"). Megillah 12 never came out: this chat checks it at 09:17. Limit until 09:14; next: nlm-queue-2.json from Megillah 17 (this chat, 09:17).
