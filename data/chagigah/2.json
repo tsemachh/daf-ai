@@ -617,5 +617,29 @@
     ]
    }
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "intro": [
+    "sl-chagigah-2-01-104d95.webp"
+   ],
+   "s1": [
+    "sl-chagigah-2-02-f00615.webp"
+   ],
+   "s2": [
+    "sl-chagigah-2-03-efb64b.webp",
+    "sl-chagigah-2-04-69bdbf.webp",
+    "sl-chagigah-2-05-a8c23d.webp"
+   ],
+   "s3": [
+    "sl-chagigah-2-06-b10d0b.webp"
+   ],
+   "end": [
+    "sl-chagigah-2-07-525ec9.webp"
+   ]
+  }
  }
 }
