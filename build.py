@@ -616,7 +616,8 @@ def render_statemap(m):
     {"title", "cols": [corner…, data col…], "lead": n columns that are row labels (default: columns with no data cell),
      "rows": [[label…], …],
      "states": [{"at": step index, "cells": [[text per data col], …], "hl": ["r,c"], "bad": ["r,c"],
-                 "z": the running line (what is being claimed now), "note": one-line gloss}]}
+                 "z": the running line (what is being claimed now), "note": one-line gloss}],
+     "until": step index where the map leaves the screen (a last stage its rows do not cover; reader note #174)}
     A step with no state keeps the last one. Rendered client-side (app.js) with a fixed height so the page never jumps."""
     # columns that hold no data are labels: a missing "lead" used to hide the last data column of a 3-column map
     lead = m.get("lead") or max(1, len(m["cols"]) - max(len(r) for st in m["states"] for r in st["cells"]))
@@ -626,7 +627,8 @@ def render_statemap(m):
     data = json.dumps(m["states"], ensure_ascii=False).replace("&", "&amp;").replace("'", "&#39;")
     title = f'<div class="sm-t">{m["title"]}</div>' if m.get("title") else ""
     cg = "<colgroup>" + "".join(f'<col style="width:{x}">' for x in m["w"]) + "</colgroup>" if m.get("w") else ""
-    return (f"  <div class=\"sm\" data-sm='{data}'>{title}<table>{cg}<thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table>"
+    until = f' data-until="{int(m["until"])}"' if m.get("until") is not None else ""   # map leaves before a stage it does not cover
+    return (f"  <div class=\"sm\" data-sm='{data}'{until}>{title}<table>{cg}<thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table>"
             '<div class="sm-z"></div><div class="sm-n"></div></div>')
 
 

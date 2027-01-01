@@ -102,7 +102,9 @@ Ids: `s1`, `s2`, … in order. `kind` is "sugya" for every section. `hideable`: 
      the halacha and each verse (reader note, Temurah 18 #173).
    Build it as: rows = the cases or the sides, 1–3 data columns = the axes (rulings, versions, sources); one state per
    step that changes something; `hl` = the cell just set, `bad` = the cell a question attacks, `z` = the running claim,
-   `dim` = columns not yet in play. Cell texts ≤5 words — the map floats over the page on a phone. Skip it only for a
+   `dim` = columns not yet in play. Cell texts ≤5 words — the map floats over the page on a phone. A last stage that its
+   rows do not cover (e.g. comparing the two baraitot after the map's cases are settled) gets `"until": <its first step>`,
+   so the map leaves the screen there instead of hanging over unrelated steps (reader note, Temurah 18 #174). Skip it only for a
    sugya that runs in one straight line (one statement, one proof, no shifting positions); there a plain `table` or
    nothing is right.
 0b. **Do not merge sugyot** (owner, 2026-12-14, Temurah 4: one 27-step section held two). A new statement by an Amora

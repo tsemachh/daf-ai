@@ -1678,6 +1678,7 @@ document.addEventListener('click',function(e){
       var tds=[].slice.call(sm.querySelectorAll('td[data-rc]')), heads=[].slice.call(sm.querySelectorAll('thead th'));
       var lead=heads.length-(tds.length?(+tds[tds.length-1].dataset.rc.split(',')[1]+1):0);
       var z=sm.querySelector('.sm-z'), n=sm.querySelector('.sm-n'), cur=null, curLi=null;
+      var until=sm.dataset.until!=null?+sm.dataset.until:-1;   /* the map's last stage ends here ("until"): it leaves before the next stage */
       function natural(){ var h0=sm.style.height; sm.style.height='auto'; var h=sm.scrollHeight; sm.style.height=h0; return h; }
       function paint(st,instant){
         tds.forEach(function(td){
@@ -1697,8 +1698,9 @@ document.addEventListener('click',function(e){
         cur=null; pick(true);
       }
       function pick(force){
-        /* the map leaves the screen with the last step of its sugya; it does not hang over the heading of the next one */
-        var mb=wrap.getBoundingClientRect().top+sm.offsetHeight, up=Math.min(0,Math.round(ol.getBoundingClientRect().bottom-mb)); sm.style.transform=up?'translateY('+up+'px)':'';
+        /* the map leaves the screen with the last step of its sugya (or at its "until" step); it does not hang over the heading of the next one */
+        var endLi=until>=0?lis.filter(function(e){return +e.dataset.k===until&&e.offsetParent})[0]:null, end=endLi?endLi.getBoundingClientRect().top-12:ol.getBoundingClientRect().bottom;
+        var mb=wrap.getBoundingClientRect().top+sm.offsetHeight, up=Math.min(0,Math.round(end-mb)); sm.style.transform=up?'translateY('+up+'px)':'';
         var y=mb+24, k=0, li=null;
         for(var i=0;i<lis.length;i++){ var e=lis[i]; if(!e.offsetParent) continue; if(e.getBoundingClientRect().top<y){k=+e.dataset.k; li=e;} else break; }
         var st=stateAt(k); if(st!==cur||force){ cur=st; paint(st); }
