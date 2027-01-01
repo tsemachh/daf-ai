@@ -908,5 +908,37 @@
     ]
    }
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "intro": [
+    "sl-rosh-hashanah-12-01-ad1d46.webp"
+   ],
+   "s1": [
+    "sl-rosh-hashanah-12-02-a6752c.webp",
+    "sl-rosh-hashanah-12-03-d5e69b.webp"
+   ],
+   "s2": [
+    "sl-rosh-hashanah-12-04-f37ad1.webp",
+    "sl-rosh-hashanah-12-05-9c770a.webp",
+    "sl-rosh-hashanah-12-06-d9af76.webp"
+   ],
+   "s3": [
+    "sl-rosh-hashanah-12-07-b44ec3.webp"
+   ],
+   "s4": [
+    "sl-rosh-hashanah-12-08-d61164.webp",
+    "sl-rosh-hashanah-12-09-04323d.webp"
+   ],
+   "s5": [
+    "sl-rosh-hashanah-12-10-a9c37b.webp"
+   ],
+   "end": [
+    "sl-rosh-hashanah-12-11-b9bd3a.webp"
+   ]
+  }
  }
 }

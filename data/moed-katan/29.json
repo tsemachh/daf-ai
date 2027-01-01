@@ -284,5 +284,24 @@
     ]
    }
   }
+ },
+ "slides": {
+  "src": "NotebookLM",
+  "w": 1344,
+  "h": 756,
+  "g": {
+   "intro": [
+    "sl-moed-katan-29-01-d0f4b5.webp"
+   ],
+   "s1": [
+    "sl-moed-katan-29-02-c231b0.webp"
+   ],
+   "s2": [
+    "sl-moed-katan-29-03-ed621e.webp"
+   ],
+   "end": [
+    "sl-moed-katan-29-04-23ea51.webp"
+   ]
+  }
  }
 }
