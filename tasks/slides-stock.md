@@ -8,6 +8,7 @@ Printed pages: done 30/12 for every live page of Beitzah, Rosh Hashanah, Taanit,
 **Images are in R2 (bucket daf-img), not in git, since 31/12 08:50.** After slides_publish.py / slide_swap.py / tzurat/publish.py run `python3 tools/img_push.py` BEFORE pushing the page data; commit only the data. Never commit sl-* / tz-* files. Never fetch all images through the site: each fetch counts toward 100,000 Function requests a day.
 
 ## CLAIMED — read first (one session at a time)
+- 01/01 10:18, chat session: SENDING nlm-queue-2.json (Megillah 13–16) in "מסכת מגילה". Other sessions: do not send.
 - 01/01 06:10, chat session: Moed Katan 17, 25–29, Taanit 5, Rosh Hashanah 12 PUBLISHED. Megillah 13–16 FAILED while scheduled: nlm-queue-2.json, this chat sends them at 10:17.
 - 01/01 05:24, chat session: SENT 6: Moed Katan 26–29 ("מסכת מגילה"), Taanit 5 and Rosh Hashanah 12 ("מסכת ביצה"; both had failed while scheduled). This chat downloads at 06:05, reviews, publishes. nlm-queue-2.json = the six still showing "scheduled" (Megillah 13–16, Moed Katan 17, 25): this chat sends them directly at 10:17 unless Google has made them by then. Lesson: "יצירה בהמשך" is not reliable, better to send right after the reset.
 - 01/01 00:22, chat session: SENT 7 in "מסכת מגילה": Moed Katan 6, 8, 20–24: PUBLISHED 01:20. Scheduled at Google, do NOT send again: Moed Katan 17, 25, Megillah 13–16, Rosh Hashanah 12. Limit until 05:14; next, this chat at 05:17: nlm-queue-2.json (Moed Katan 26–29) and nlm-queue.json (Taanit 5, notebook "מסכת ביצה").
