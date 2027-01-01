@@ -138,4 +138,4 @@ and stage it FROM THAT PATH for prep.sh (record the path in tasks/slides-stock.m
 31/12 11:45 run: nothing done — NotebookLM limit until 14:14, and the chat session has claimed the 14:17 send and the scheduled decks (RH 12, Taanit 5, Megillah 13–16, 12). Chrome not opened.
 31/12 22:44 evening run: nothing done — the chat session claims tonight (NotebookLM limit until 00:14, its send at 00:17; Megillah 13–16, RH 12, MK 17 scheduled; MK 6, 8, Taanit 5 queued). Chrome not opened.
 01/01 11:45 run: nothing to do — every live page has a deck (chat session 11:10), all three queues empty, nothing in Studio. Chrome not opened. From 01/01 SEND only what the next days need: new decks wait for new pages (new notebook per masechet, PLUS account: 100 sources).
-01/01 13:40 (chat): see slides-stock.md, first lines under CLAIMED. SEND next: tasks/nlm-queue.json (Chagigah 4–21, notebook "מסכת חגיגה", sources in), then publish.
+01/01 14:00 (chat): see slides-stock.md, first line under CLAIMED. SEND next: tasks/nlm-queue.json (Chagigah 4–27, notebook "מסכת חגיגה", sources in), then publish.
