@@ -1752,8 +1752,11 @@ function tzFlat(t){ if(t.flat) return t.flat; var A=[], K=Object.keys(t.r), F={}
     var d=+m[1], a=m[2], i=+m[3], d2=m[4]?+m[4]:d, a2=m[5]||a, j=m[6]?+m[6]:i, out=[], k, gap=(d2-d)*2+(a2==='b')-(a==='b');
     if(gap===0){ for(k=i;k<=j;k++) out.push(d+a+'.'+k); }
     else if(gap===1){ for(k=0;k<n-j;k++) out.push(d+a+'.'+(i+k)); for(k=1;k<=j;k++) out.push(d2+a2+'.'+k); }
+    else if(gap>1){ var q=d*2+(a==='b'), am;   /* three amudim or more: the steps on the page tell how long each one before the last is */
+      for(;gap>0;gap--,q++){ am=(q>>1)+'ab'[q%2]; for(k=am===d+a?i:1;k<=(amLen[am]||0);k++) out.push(am+'.'+k); }
+      for(k=1;k<=j;k++) out.push(d2+a2+'.'+k); }
     return out.length===n?out:[]; }
-  var list=[];
+  var list=[], amLen={}; art.querySelectorAll('ol.steps > li[data-seg]').forEach(function(li){ var m=/^(\d+[ab])\.(\d+)$/.exec(li.dataset.seg); if(m) amLen[m[1]]=Math.max(amLen[m[1]]||0,+m[2]); });
   secs.forEach(function(sec,si){ var am=sec.querySelector('.amud[data-ref]'), ref=am&&am.dataset.ref, it=ref&&S[ref]; if(!it||!it.p) return;
     var g=ids(ref,it.p.length); it.p.forEach(function(t,i){ list.push({sec:sec,si:si,seg:g[i]||'',t:t}); }); });
   if(!list.length) return;
@@ -1807,8 +1810,11 @@ function tzFlat(t){ if(t.flat) return t.flat; var A=[], K=Object.keys(t.r), F={}
     for(i=0;i<secs.length;i++){ var r=secs[i].getBoundingClientRect(); if(r.top<=y+40) best=secs[i]; }
     if(!best){ mark(0); return; }
     var li=null; best.querySelectorAll('ol.steps > li[data-seg]').forEach(function(n){ if(n.offsetParent&&n.getBoundingClientRect().top<=y+4) li=n; });
-    for(i=0;i<list.length;i++) if(list[i].sec===best&&(!li||list[i].seg===li.dataset.seg||!list[i].seg)) return mark(i);
-    for(i=0;i<list.length;i++) if(list[i].sec===best) return mark(i); }
+    var f=-1, n=0; for(i=0;i<list.length;i++) if(list[i].sec===best){ if(f<0) f=i; n++; if(li&&list[i].seg===li.dataset.seg) return mark(i); }
+    if(f<0) return; if(!li||list[f].seg) return mark(f);
+    /* lines that could not be numbered: keep pace with the steps instead of staying on the first line */
+    var u=[]; best.querySelectorAll('ol.steps > li[data-seg]').forEach(function(x){ if(u.indexOf(x.dataset.seg)<0) u.push(x.dataset.seg); });
+    mark(f+(u.length>1?Math.round(u.indexOf(li.dataset.seg)*(n-1)/(u.length-1)):0)); }
   var raf=0; addEventListener('scroll',function(){ if(!raf) raf=requestAnimationFrame(function(){ raf=0; track(); }); },{passive:true});
   document.addEventListener('scrollend',function(){ if(P&&!P.hidden){ hold=Math.min(hold,Date.now()); } });
 
