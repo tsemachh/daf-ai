@@ -1743,6 +1743,7 @@ function tzFlat(t){ if(t.flat) return t.flat; var A=[], K=Object.keys(t.r), F={}
    the segment of the step at the reading line is marked, and tapping a segment goes to its step. */
 (function(){
   var art=document.querySelector('article.daf'); if(!art||document.documentElement.classList.contains('lab')) return;
+  var RMB=art.dataset.kind==='rambam', GM=RMB?'רמב״ם':'גמרא', GMH='ה'+GM;   /* Rambam chapter pages: the pane shows the Rambam, so it is named so */
   var S=window.__SRC||{}, secs=[].slice.call(art.querySelectorAll('section.sugya[id]')), pre=art.id+'-';
   function el(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }
   function get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
@@ -1766,11 +1767,11 @@ function tzFlat(t){ if(t.flat) return t.flat; var A=[], K=Object.keys(t.r), F={}
   /* phone (owner, 2026-12-24): the pane's own buttons live in the ☰ sheet, in a part of their own; only × stays on the pane */
   var ctl=el('div','gp-ctl'); window.dafCtl=function(){ return P&&!P.hidden&&!wide.matches?ctl:null; };
   function build(){
-    P=el('aside','gp'); P.setAttribute('aria-label','הגמרא לצד הביאור');
+    P=el('aside','gp'); P.setAttribute('aria-label',(GMH+' לצד הביאור'));
     var h=el('header','gp-h'), grip=el('button','gp-grip'); grip.type='button'; grip.setAttribute('aria-label','שינוי גובה החלונית'); grip.appendChild(el('span'));
-    var ti=el('b','gp-t','הגמרא'), x=el('button','gp-x','×'); x.type='button'; x.setAttribute('aria-label','סגור את הגמרא'); x.onclick=function(){ hold4(function(){ close(true); }); };
+    var ti=el('b','gp-t',(GMH)), x=el('button','gp-x','×'); x.type='button'; x.setAttribute('aria-label',('סגור את '+GMH)); x.onclick=function(){ hold4(function(){ close(true); }); };
     tabs=el('span','gp-tabs'); tabs.setAttribute('role','tablist');
-    [['g','גמרא'],['z','צורת הדף']].forEach(function(z){ if(z[0]==='z'&&!TZ) return; var b=el('button','st-tog',z[1]); b.type='button'; b.dataset.v=z[0]; b.setAttribute('role','tab'); b.onclick=function(){ view(z[0]); }; tabs.appendChild(b); });
+    [['g',(GM)],['z','צורת הדף']].forEach(function(z){ if(z[0]==='z'&&!TZ) return; var b=el('button','st-tog',z[1]); b.type='button'; b.dataset.v=z[0]; b.setAttribute('role','tab'); b.onclick=function(){ view(z[0]); }; tabs.appendChild(b); });
     var fl=el('button','st-tog gp-fl','⇄'); fl.type='button'; fl.onclick=function(){ if(wide.matches) side(get('gp-side')==='r'?'l':'r'); else flip(); };
     h.append(ti,tabs,fl,x); P.fl=fl; P.h=h; body=el('div','gp-b'); body.tabIndex=0; tz=el('div','gp-z'); P.append(grip,h,body,tz);
     var last='', ls=-1;
@@ -1796,11 +1797,11 @@ function tzFlat(t){ if(t.flat) return t.flat; var A=[], K=Object.keys(t.r), F={}
     if(scrollY>200) for(var i=0;i<L.length;i++){ var r=L[i].getBoundingClientRect(); if(r.height&&r.bottom>y+20){ m=L[i]; t=r.top-y; break; } }
     fn(); room(); if(!m) return; hold=Date.now()+300; var y2=!P.hidden&&atTop()?P.offsetHeight+8:60;
     (function fix(){ var d=m.getBoundingClientRect().top-(y2+t); if(Math.abs(d)>2) scrollBy({top:d,behavior:'instant'}); if(++n<6) requestAnimationFrame(fix); else { hold=0; track(); } })(); }
-  function barAt(){ if(!P) return; var br=P.am2, w=wide.matches; tabs.firstChild.textContent=w?'גמרא':'טקסט'; var cr=tz.querySelector('.gp-cr'), vw=tz.querySelector('.gp-vw');
+  function barAt(){ if(!P) return; var br=P.am2, w=wide.matches; tabs.firstChild.textContent=w?(GM):'טקסט'; var cr=tz.querySelector('.gp-cr'), vw=tz.querySelector('.gp-vw');
     if(w){ P.h.insertBefore(tabs,P.h.lastChild); P.h.insertBefore(P.fl,P.h.lastChild); if(br) tz.prepend(br); } else { ctl.append(tabs); if(br) ctl.append(br); ctl.append(P.fl); }
     if(cr) (w?tz:vw).appendChild(cr); }   /* phone: the credit comes at the end of the page itself */
   function place(){ where(); barAt(); var R=document.documentElement, t=atTop(); R.classList.toggle('gp-top',t); if(!P) return; var f=P.fl, w=wide.matches;
-    f.textContent=w?'⇄':'⇅'; f.title=w?'החלפת צדדים: הגמרא מימין או משמאל':t?'העבר את הגמרא למטה':'העבר את הגמרא למעלה'; f.setAttribute('aria-label',f.title); }
+    f.textContent=w?'⇄':'⇅'; f.title=w?('החלפת צדדים: '+GMH+' מימין או משמאל'):t?('העבר את '+GMH+' למטה'):('העבר את '+GMH+' למעלה'); f.setAttribute('aria-label',f.title); }
   function flip(){ hold4(function(){ put('gp-tb',atTop()?'b':'t'); place(); }); refit(); }
   function mark(i,scroll){ if(cur===i) return; cur=i; var q=list[i];
     body.querySelectorAll('.on').forEach(function(n){ n.classList.remove('on'); }); sync(); if(!q) return; q.el.classList.add('on');
@@ -1840,7 +1841,7 @@ function tzFlat(t){ if(t.flat) return t.flat; var A=[], K=Object.keys(t.r), F={}
     var ws=rs.map(function(q){ return q[2]; }).sort(function(a,b){ return a-b; }), nar=ws.length?Math.min(ws[ws.length>>1],34)*1.15:0, all=0, wd=0;
     rs.forEach(function(q){ all+=q[3]; if(q[2]>nar) wd+=q[3]; }); if(wd<all*.34) rs=rs.filter(function(q){ return q[2]<=nar; });
     rs.forEach(function(q){ x0=Math.min(x0,q[0]); x1=Math.max(x1,q[0]+q[2]); y0=Math.min(y0,q[1]); });
-    var k=z&&x1>x0?Math.max(1,Math.min(3.2,95/(x1-x0))):1, W=vw.clientWidth*k; pg.style.width=k*100+'%'; zb.title=z?'כל הדף':'הגדל לגמרא'; zb.setAttribute('aria-label',zb.title); zb.textContent=zb.title; zb.setAttribute('aria-pressed','false');
+    var k=z&&x1>x0?Math.max(1,Math.min(3.2,95/(x1-x0))):1, W=vw.clientWidth*k; pg.style.width=k*100+'%'; zb.title=z?'כל הדף':('הגדל ל'+GM); zb.setAttribute('aria-label',zb.title); zb.textContent=zb.title; zb.setAttribute('aria-pressed','false');
     requestAnimationFrame(function(){ vw.scrollTo({left:rs.length?(x0+x1)/200*W-vw.clientWidth/2:0,top:rs.length?Math.max(0,y0/100*W*t.h/t.w-vw.clientHeight*.15):0,behavior:smooth?'smooth':'auto'}); }); }
   /* the divider: drag it (or arrow keys) to share the screen between the two sides; each view keeps its own width, a
      double click brings back the default. Kept as a share of the window, so another screen gets a sensible width too. */
@@ -1851,7 +1852,7 @@ function tzFlat(t){ if(t.flat) return t.flat; var A=[], K=Object.keys(t.r), F={}
   function side(v){ if(v) put('gp-side',v); document.documentElement.classList.toggle('gp-right',get('gp-side')==='r'); where(); }
   function refit(){ if(P.dataset.v==='z'&&tz.dataset.am) fitz(false); }
   function split(){ var g=el('div','gp-sp'), on=false, q=0; g.tabIndex=0; g.title='גררו לשינוי הרוחב · לחיצה כפולה לברירת המחדל';
-    g.setAttribute('role','separator'); g.setAttribute('aria-orientation','vertical'); g.setAttribute('aria-label','רוחב הגמרא וההסבר');
+    g.setAttribute('role','separator'); g.setAttribute('aria-orientation','vertical'); g.setAttribute('aria-label',('רוחב '+GMH+' וההסבר'));
     g.onpointerdown=function(e){ if(e.button) return; on=true; g.setPointerCapture(e.pointerId); document.documentElement.classList.add('gp-sizing'); e.preventDefault(); };
     g.onpointermove=function(e){ if(!on) return; var x=get('gp-side')==='r'?innerWidth-e.clientX:e.clientX; if(!q) q=requestAnimationFrame(function(){ q=0; width(x); refit(); }); };
     g.onpointerup=g.onpointercancel=function(){ if(on){ on=false; document.documentElement.classList.remove('gp-sizing'); } };
@@ -1871,7 +1872,7 @@ function tzFlat(t){ if(t.flat) return t.flat; var A=[], K=Object.keys(t.r), F={}
     g.addEventListener('pointerup',up); g.addEventListener('pointercancel',up);
     g.addEventListener('click',function(e){ if(!e.detail&&g.classList.contains('gp-grip')) height(HS[(HS.indexOf(P.dataset.h)+1)%3]); }); }
 
-  var btn=el('button','btn gp-btn'); btn.append(el('span','gp-ic'),'גמרא'); btn.type='button'; btn.title='הגמרא לצד הביאור'; btn.setAttribute('aria-pressed','false');
+  var btn=el('button','btn gp-btn'); btn.append(el('span','gp-ic'),(GM)); btn.type='button'; btn.title=(GMH+' לצד הביאור'); btn.setAttribute('aria-pressed','false');
   function open(){ if(!P){ build(); split(); side(); } place(); P.hidden=false; document.documentElement.classList.add('gp-open'); btn.setAttribute('aria-pressed','true'); put('gp-on','1');
     P.dataset.h=HS.indexOf(get('gp-h'))>=0?get('gp-h'):'half'; document.documentElement.dataset.gph=P.dataset.h; cur=null; view(get('gp-v')||'g'); sync(); }
   function close(user){ if(!P) return; P.hidden=true; document.documentElement.classList.remove('gp-open'); btn.setAttribute('aria-pressed','false'); sync(); if(user){ put('gp-on','0'); btn.focus({preventScroll:true}); } }
@@ -1881,7 +1882,7 @@ function tzFlat(t){ if(t.flat) return t.flat; var A=[], K=Object.keys(t.r), F={}
   function sync(){ var o=secNow(); art.querySelectorAll('.gp-sg').forEach(function(b){ b.setAttribute('aria-pressed',o!==null&&b.closest('section.sugya')===o); }); }
   [].forEach.call(art.querySelectorAll('section.sugya'),function(sec){ var f=-1; for(var i=0;i<list.length;i++) if(list[i].sec===sec){ f=i; break; } if(f<0) return;
     var re=sec.querySelector('.flow-row>.row-end'), fd=sec.querySelector('details.flowd'), row; if(!re){ if(!fd) return; row=el('div','flow-row'); re=el('span','row-end'); fd.before(row); row.append(fd,re); }
-    var b=el('button','tz-btn gp-sg'), ic=el('span','gp-ic'); b.type='button'; b.setAttribute('aria-pressed','false'); b.append(ic,'גמרא');
+    var b=el('button','tz-btn gp-sg'), ic=el('span','gp-ic'); b.type='button'; b.setAttribute('aria-pressed','false'); b.append(ic,(GM));
     b.onclick=function(){ if(secNow()===sec){ hold4(function(){ close(false); put('gp-on','0'); }); return; } if(!P||P.hidden) hold4(open); setTimeout(function(){ cur=null; mark(f); hold=Date.now()+500; },160); };
     re.prepend(b); });
   /* a split screen shows where the Gemara opens, its part filled: left / right on wide screens, below / above on a phone (owner, 2026-12-27) */
@@ -1889,7 +1890,7 @@ function tzFlat(t){ if(t.flat) return t.flat; var A=[], K=Object.keys(t.r), F={}
       box={r:'M12 3h5a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-5z',l:'M10 3H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h5z',t:'M3 9V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4z',b:'M3 11v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4z'}[d];
     [btn].concat([].slice.call(art.querySelectorAll('.gp-sg'))).forEach(function(b){ var s=b.querySelector('.gp-ic'); if(!s) return;
       s.innerHTML='<svg viewBox="0 0 22 20" aria-hidden="true"><rect x="2" y="2" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="'+box+'" fill="currentColor"/></svg>';
-      b.title=(b===btn?'הצג את הגמרא ':'הצג את הגמרא של הסוגיה ')+w; b.setAttribute('aria-label','גמרא '+w); }); }
+      b.title=(b===btn?('הצג את '+GMH+' '):('הצג את '+GMH+' של הסוגיה '))+w; b.setAttribute('aria-label',(GM+' ')+w); }); }
   where();
   function fitRow(){ art.querySelectorAll('.flow-row').forEach(function(r){ var e=r.querySelector('.row-end'); if(!e||!e.offsetWidth) return;
     r.style.setProperty('--re',(e.offsetWidth+8)+'px'); }); }
