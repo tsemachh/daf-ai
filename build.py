@@ -197,7 +197,7 @@ CSS = " ".join(open(os.path.join(ROOT, "site", "app.css"), encoding="utf8").read
 # cache-busting version for the scripts: a new deploy never runs against a stale cached copy
 import hashlib  # noqa: E402
 ASSET_V = hashlib.sha1(b"".join(open(os.path.join(ROOT, "site", f), "rb").read()
-                                for f in ("app.js", "progress.js", "pwa.js", "nav.js", "sw.js", "celebrate.js", "app.css"))).hexdigest()[:8]
+                                for f in ("app.js", "progress.js", "pwa.js", "nav.js", "sw.js", "celebrate.js", "yeru.js", "app.css"))).hexdigest()[:8]
 
 
 def git_dates():
@@ -1240,7 +1240,7 @@ def render_daf(d, prev, nxt, glossary, sources):
 {jscript(gl, id='glossary')}
 {catalog_json()}
 {site_pages.tips_json(sys.modules[__name__])}
-<script src="../../app.js" defer></script>
+{'<script src="../../yeru.js" defer></script>' if d["slug"] == "shekalim" else ""}<script src="../../app.js" defer></script>
 <script src="../../progress.js" defer></script>
 {milestone(d['slug'], d['daf'])}"""
     desc = re.sub("<[^>]+>", "", d["thesis"])
@@ -1661,7 +1661,7 @@ def main():
     if os.path.isdir(DIST):
         shutil.rmtree(DIST)
     os.makedirs(DIST)
-    for f in ("app.css", "app.js", "progress.js", "pwa.js", "nav.js", "celebrate.js", "rambam.css", "rambam.js"):
+    for f in ("app.css", "app.js", "progress.js", "pwa.js", "nav.js", "celebrate.js", "yeru.js", "rambam.css", "rambam.js"):
         shutil.copy(os.path.join(ROOT, "site", f), os.path.join(DIST, f))
     shutil.copytree(os.path.join(ROOT, "site", "fonts"), os.path.join(DIST, "fonts"))
     if os.path.isdir(os.path.join(ROOT, "site", "og")):

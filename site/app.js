@@ -1,4 +1,5 @@
 /* shared study-page runtime: glossary, sources, tree, chavruta, settings, quiz */
+function RSH(){ return window.__RSH||'רש״י' }   /* Shekalim has קרבן העדה in Rashi's place (yeru.js) */
 function remK(){ return (parseFloat(getComputedStyle(document.documentElement).fontSize)||16)/16 }   /* root size grows on wide screens (app.css) */
 (function(){
   var G={}; try{G=JSON.parse(document.getElementById('glossary').textContent)}catch(e){}
@@ -129,7 +130,7 @@ function remK(){ return (parseFloat(getComputedStyle(document.documentElement).f
       if(el.dataset.ref&&art.dataset.kind==='rambam'){var rb=mkSrc(SEF+el.dataset.ref+'?lang=he','לשון הרמב״ם'); if(rb.tagName==='BUTTON') rb.innerHTML='<span class="m-hide">לשון </span>הרמב״ם'; el.appendChild(rb); return;}
       if(el.dataset.ref){var sb=mkSrc(SEF+el.dataset.ref+'?lang=he','לשון הגמרא'); if(sb.tagName==='BUTTON') sb.innerHTML='<span class="m-hide">לשון </span>הגמרא'; el.appendChild(sb);
         if(sb.tagName==='BUTTON'){var st=mkSrc(SEF+el.dataset.ref+'?lang=he','שטיינזלץ'); st.dataset.st='1'; st.classList.add('st'); if(st.tagName==='BUTTON'){st.setAttribute('aria-label','שטיינזלץ'); st.textContent='שטיינזלץ'} el.appendChild(st);
-          var rs=mkSrc(SEF+el.dataset.ref+'?lang=he','רש״י'); rs.dataset.rs='1'; rs.classList.add('st'); el.appendChild(rs)} return;}
+          var rs=mkSrc(SEF+el.dataset.ref+'?lang=he',RSH()); rs.dataset.rs='1'; rs.classList.add('st'); el.appendChild(rs)} return;}
       var t=el.textContent, m=t.match(new RegExp('\\((['+H+']{1,3})([.:])\\)')), ref=null;
       if(m){ref=tr+'.'+gem(m[1])+(m[2]===':'?'b':'a')}
       else{var a=t.match(/עמוד ([אב])/); if(a) ref=tr+'.'+daf+(a[1]==='א'?'a':'b')}
@@ -243,7 +244,7 @@ function remK(){ return (parseFloat(getComputedStyle(document.documentElement).f
     x.onclick=close; bg2.addEventListener('click',function(e){ if(e.target===bg2) close(); }); document.addEventListener('keydown',esc); x.focus();
     var ams=[]; segs.forEach(function(g){ var a=g.split('.')[0]; if(ams.indexOf(a)<0) ams.push(a); });
     /* three views of the same lines: Steinsaltz (default) · Rashi · the Gemara text */
-    var MODES=[['gem','גמרא'],['st','שטיינזלץ'],['rashi','רש״י']], tabs={}, mode='st', row=document.createElement('div'); row.className='stg-tabs'; row.setAttribute('role','tablist');
+    var MODES=[['gem','גמרא'],['st','שטיינזלץ'],['rashi',RSH()]], tabs={}, mode='st', row=document.createElement('div'); row.className='stg-tabs'; row.setAttribute('role','tablist');
     MODES.forEach(function(m){ var t=document.createElement('button'); t.type='button'; t.className='st-tog'; t.textContent=m[1]; t.setAttribute('aria-pressed',m[0]===mode);
       t.onclick=function(){ show(m[0]); }; tabs[m[0]]=t; row.appendChild(t); });
     h.after(row);
@@ -251,15 +252,15 @@ function remK(){ return (parseFloat(getComputedStyle(document.documentElement).f
     function getTx(){ return TX||(TX=Promise.all(ams.map(function(a){ return amudTexts(tr+'.'+a); }))); }
     function getRs(){ return RSX||(RSX=Promise.all(ams.map(function(a){ return loadRashi(tr+'.'+a).catch(function(){return []}); }))); }
     function show(m){ mode=m; MODES.forEach(function(x){ tabs[x[0]].setAttribute('aria-pressed',x[0]===m); });
-      h4.textContent=(m==='st'?'שטיינזלץ':m==='rashi'?'רש״י':'לשון הגמרא')+' · '+title;
-      sp.textContent=m==='st'?'ביאור שטיינזלץ · CC-BY-NC · ספריא':m==='rashi'?'רש״י · ספריא':'לשון הגמרא · ספריא';
+      h4.textContent=(m==='st'?'שטיינזלץ':m==='rashi'?RSH():'לשון הגמרא')+' · '+title;
+      sp.textContent=m==='st'?'ביאור שטיינזלץ · CC-BY-NC · ספריא':m==='rashi'?RSH()+' · ספריא':'לשון הגמרא · ספריא';
       b.innerHTML=''; var l2=document.createElement('p'); l2.className='gap'; l2.textContent='טוען…'; b.appendChild(l2);
       (m==='rashi'?Promise.all([getTx(),getRs()]):getTx().then(function(t){return [t,null]})).then(function(r){ if(mode!==m) return; b.innerHTML='';
         segs.forEach(function(g){ var a=g.split('.')[0], ai=ams.indexOf(a), t=r[0][ai], k=+g.split('.')[1]-1;
           if(m==='rashi'){ var cm=((r[1][ai]||[])[k]||[]); cm=(Array.isArray(cm)?cm:[cm]).filter(Boolean);
             cm.forEach(function(c){ var q=document.createElement('p'); safeInto(q,String(c)); b.appendChild(q); }); return; }
           var p=document.createElement('p'); if(m==='gem'){ p.className='stg-gm'; safeInto(p,t.g[k]||''); } else safeInto(p,t.s[k]||t.g[k]||''); b.appendChild(p); });
-        if(!b.childNodes.length){ var e=document.createElement('p'); e.className='gap'; e.textContent=m==='rashi'?'אין רש״י על שורות השלב.':'אין טקסט.'; b.appendChild(e); }
+        if(!b.childNodes.length){ var e=document.createElement('p'); e.className='gap'; e.textContent=m==='rashi'?'אין '+RSH()+' על שורות השלב.':'אין טקסט.'; b.appendChild(e); }
       }).catch(function(){ l2.textContent='לא ניתן לטעון מספריא כרגע.'; });
     }
     show('st');
@@ -274,7 +275,7 @@ function remK(){ return (parseFloat(getComputedStyle(document.documentElement).f
     var pop=probe?document.createElement('div'):window.__dafPop;   /* probe: the same search, off-screen, to learn whether Steinsaltz adds anything */
     if(!probe){ closePop(); pop.innerHTML=''; }
     var tabs=document.createElement('div'); tabs.className='cm-tabs'; tabs.setAttribute('role','tablist');
-    var T={}; [['st','שטיינזלץ'],['rashi','רש״י']].forEach(function(x){ var t=document.createElement('button'); t.type='button'; t.className='cm-tab'; t.setAttribute('role','tab'); t.textContent=x[1]; t.dataset.m=x[0]; T[x[0]]=t; tabs.appendChild(t); });
+    var T={}; [['st','שטיינזלץ'],['rashi',RSH()]].forEach(function(x){ var t=document.createElement('button'); t.type='button'; t.className='cm-tab'; t.setAttribute('role','tab'); t.textContent=x[1]; t.dataset.m=x[0]; T[x[0]]=t; tabs.appendChild(t); });
     var pd=document.createElement('div'); pd.className='st-pd'; pd.textContent='טוען…';
     var cr=document.createElement('div'); cr.className='st-cr';
     pop.append(tabs,pd,cr);
@@ -408,10 +409,10 @@ function remK(){ return (parseFloat(getComputedStyle(document.documentElement).f
       });
     }
     function showRashi(seg){
-      cr.textContent='רש״י · ספריא';
+      cr.textContent=RSH()+' · ספריא';
       return rashiFor(seg).then(function(list){
         if(cur!==q) return;
-        if(!list.length){ pd.textContent='אין רש״י על ציטוט זה.'; return; }
+        if(!list.length){ pd.textContent='אין '+RSH()+' על ציטוט זה.'; return; }
         pd.textContent='';
         list.forEach(function(c){ var p=document.createElement('p'); p.className='cm-r';
           var h=c.replace(/<(?!\/?b>)[^>]+>/g,''); if(h.indexOf('<b>')<0) h=h.replace(/^([^]*?)(\s[-–—]\s)/,'<b>$1</b>$2');
@@ -488,7 +489,7 @@ function remK(){ return (parseFloat(getComputedStyle(document.documentElement).f
       var ready=function(){ return loadSt(key).then(function(segs){ paras.forEach(function(P){ if(P.al!==undefined) return; P.al=alignPara(segs,P.text); var ws=P.el.querySelectorAll('.w'); P.ws=ws; P.map=P.al?mapTokens(P.al,[].map.call(ws,function(w){return w.textContent})):[] }); credit(); return segs }) };
       var fail=function(){card.hidden=false; card.textContent='לא ניתן לטעון את ביאור שטיינזלץ מספריא כרגע.'};
       /* רש״י on the sugya: each Gemara paragraph followed by Rashi's comments on that segment (dibbur hamatchil bold) */
-      var rtog=document.createElement('button'); rtog.type='button'; rtog.className='st-tog'; rtog.textContent='רש״י'; rtog.setAttribute('aria-pressed','false'); row.appendChild(rtog);
+      var rtog=document.createElement('button'); rtog.type='button'; rtog.className='st-tog'; rtog.textContent=RSH(); rtog.setAttribute('aria-pressed','false'); row.appendChild(rtog);
       /* same order everywhere: גמרא · שטיינזלץ · רש״י; ״גמרא״ = the text alone (turns the commentaries off) */
       var sync=function(){ setTimeout(function(){ gb.setAttribute('aria-pressed', tog.getAttribute('aria-pressed')!=='true'&&rtog.getAttribute('aria-pressed')!=='true'); },0); };
       tog.addEventListener('click',sync); rtog.addEventListener('click',sync);
@@ -509,8 +510,8 @@ function remK(){ return (parseFloat(getComputedStyle(document.documentElement).f
                 var bb=document.createElement('b'); bb.textContent=dh.replace(/<[^>]+>/g,'').trim(); q.appendChild(bb); q.appendChild(document.createTextNode(' '+rest.replace(/<[^>]+>/g,'').replace(/^\s*[-–—]\s*/,'— ').trim())); dv.appendChild(q); });
               var after=P.el; while(after.nextElementSibling&&after.nextElementSibling.classList.contains('stx')) after=after.nextElementSibling;
               after.after(dv); any=true; });
-            sp.textContent='רש״י · ספריא'; rtog.classList.remove('busy'); flush();
-            if(!any){ card.hidden=false; card.textContent='לא נמצאו דברי רש״י לקטע זה.'; }
+            sp.textContent=RSH()+' · ספריא'; rtog.classList.remove('busy'); flush();
+            if(!any){ card.hidden=false; card.textContent='לא נמצאו דברי '+RSH()+' לקטע זה.'; }
           });
         }).catch(function(){ flush(); rtog.classList.remove('busy'); rtog.setAttribute('aria-pressed','false'); sync(); card.hidden=false; card.textContent='לא ניתן לטעון את רש״י מספריא כרגע.'; });
       };

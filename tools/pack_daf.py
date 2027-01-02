@@ -42,6 +42,9 @@ def amud(cache, slug, daf, a):
         return None
     s = load(os.path.join(d, f'steinsaltz_he_{a}.json')) or []
     r = load(os.path.join(d, f'rashi_he_{a}.json')) or []
+    if slug == 'shekalim':   # Yerushalmi: קרבן העדה sits in Rashi's place, פני משה is the second view
+        x = load(os.path.join(d, f'extra_he_{a}.json')) or []
+        r = [[y for y in (r[i] if i < len(r) else []) if y] + ['פני משה: ' + clean(y) for y in (x[i] if i < len(x) else []) if y] for i in range(len(g))]
     return g, s, r
 
 
@@ -64,7 +67,7 @@ def build(cache, slug, daf):
     meta_p = os.path.join(cache, slug, str(daf), 'meta.json')
     meta = json.load(open(meta_p, encoding='utf-8')) if os.path.exists(meta_p) else {}
     out = [f'# {meta.get("tractate_he", slug)} {daf} ({meta.get("tractate", "")})',
-           'Format: [<daf><amud>.<seg>] G=Gemara S=Steinsaltz R=Rashi M=detected moves (hints only)', '']
+           'Format: [<daf><amud>.<seg>] G=Gemara S=Steinsaltz R=Rashi M=detected moves (hints only)' + (' · This is Yerushalmi: there is no Rashi. R = קרבן העדה, and after ״פני משה:״ the second commentary. Write ״קרבן העדה״ / ״פני משה״ by name, never ״רש״י״' if slug == 'shekalim' else ''), '']
     for a in 'ab':
         am = amud(cache, slug, daf, a)
         if not am:
