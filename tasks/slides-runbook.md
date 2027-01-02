@@ -141,3 +141,4 @@ and stage it FROM THAT PATH for prep.sh (record the path in tasks/slides-stock.m
 01/01 14:00 (chat): see slides-stock.md, first line under CLAIMED. SEND next: tasks/nlm-queue.json (Chagigah 4–27, notebook "מסכת חגיגה", sources in), then publish.
 
 02/01 21:43: Tsemach: publish cap is 20 decks a day until Tuesday 2027-01-05 inclusive (5 again from 06/01). Wins over the numbers in the scheduled runs' prompts. Until then keep SENDING to the limit in every window. Queues: tasks/nlm-queue.json (Chagigah), then tasks/nlm-queue-2.json (Shekalim); tasks/nlm_queue.json is old.
+02/01 22:43 evening run: nothing done — the chat session claims the next send (Chagigah 11–17, ~01:55; see slides-stock.md CLAIMED) and nothing is ready in Studio. Chrome not opened.
