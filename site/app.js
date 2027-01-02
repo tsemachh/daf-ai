@@ -1758,7 +1758,7 @@ function tzFlat(t){ if(t.flat) return t.flat; var A=[], K=Object.keys(t.r), F={}
     return out.length===n?out:[]; }
   var list=[], amLen={}; art.querySelectorAll('ol.steps > li[data-seg]').forEach(function(li){ var m=/^(\d+[ab])\.(\d+)$/.exec(li.dataset.seg); if(m) amLen[m[1]]=Math.max(amLen[m[1]]||0,+m[2]); });
   secs.forEach(function(sec,si){ var am=sec.querySelector('.amud[data-ref]'), ref=am&&am.dataset.ref, it=ref&&S[ref]; if(!it||!it.p) return;
-    var g=ids(ref,it.p.length); it.p.forEach(function(t,i){ list.push({sec:sec,si:si,seg:g[i]||'',t:t}); }); });
+    var g=it.s&&it.s.length===it.p.length?it.s:ids(ref,it.p.length); it.p.forEach(function(t,i){ list.push({sec:sec,si:si,seg:g[i]||'',t:t}); }); });
   if(!list.length) return;
   var HEB={a:'ע״א',b:'ע״ב'}, wide=matchMedia('(min-width:1200px)'), P=null, body, tz, tabs, cur=null, hold=0;
   var tzj=document.querySelector('script.tz-data'), TZ=null; try{ TZ=tzj&&JSON.parse(tzj.textContent); }catch(e){}
@@ -1811,7 +1811,8 @@ function tzFlat(t){ if(t.flat) return t.flat; var A=[], K=Object.keys(t.r), F={}
     if(!best){ mark(0); return; }
     var li=null; best.querySelectorAll('ol.steps > li[data-seg]').forEach(function(n){ if(n.offsetParent&&n.getBoundingClientRect().top<=y+4) li=n; });
     var f=-1, n=0; for(i=0;i<list.length;i++) if(list[i].sec===best){ if(f<0) f=i; n++; if(li&&list[i].seg===li.dataset.seg) return mark(i); }
-    if(f<0) return; if(!li||list[f].seg) return mark(f);
+    if(f<0) return; if(!li) return mark(f);
+    if(list[f].seg){ var b4=f; [].some.call(best.querySelectorAll('ol.steps > li[data-seg]'),function(x){ for(var z=f;z<f+n;z++) if(list[z].seg===x.dataset.seg) b4=z; return x===li; }); return mark(b4); }   /* a step on a line that is not shown here: stay on the line before it */
     /* lines that could not be numbered: keep pace with the steps instead of staying on the first line */
     var u=[]; best.querySelectorAll('ol.steps > li[data-seg]').forEach(function(x){ if(u.indexOf(x.dataset.seg)<0) u.push(x.dataset.seg); });
     mark(f+(u.length>1?Math.round(u.indexOf(li.dataset.seg)*(n-1)/(u.length-1)):0)); }

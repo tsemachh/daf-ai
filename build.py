@@ -522,7 +522,10 @@ def mishna_segs(d):
         if not m or not p:
             continue
         d1, a1, s1 = int(m[1]), m[2], int(m[3])
-        if m[4] and (int(m[4]), m[5]) != (d1, a1):   # across the amud break: the rest of the first amud, then 1..s2 of the next
+        given = d["srctext"][sec["ref"]].get("s")   # explicit segment ids (fill_srctext: three amudim or more)
+        if given and len(given) == len(p):
+            ids = given
+        elif m[4] and (int(m[4]), m[5]) != (d1, a1):   # across the amud break: the rest of the first amud, then 1..s2 of the next
             s2 = int(m[6]); n1 = len(p) - s2
             ids = [f"{d1}{a1}.{i}" for i in range(s1, s1 + n1)] + [f"{m[4]}{m[5]}.{i}" for i in range(1, s2 + 1)]
         else:
@@ -530,7 +533,7 @@ def mishna_segs(d):
         for sid, t in zip(ids, p):
             t = re.sub(r"[\u0591-\u05c7]|<[^>]+>", "", str(t)).strip()
             if re.match(r"(?:הלכה [א-ט] )?מתני[׳']", t) or sid == "2a.1": inm = True   # only the ״מתני׳״ mark, not Gemara opening ״מתניתין דלא כ…״ (reader note #108); a masechet opens with a Mishnah (Berakhot 2a.1 has no ״מתני׳״ mark)
-            elif t.startswith("גמ׳") or t.startswith("גמרא"): inm = False
+            elif re.match(r"גמ[׳']|גמרא", t): inm = False
             if inm: out.add(sid)
     return out
 

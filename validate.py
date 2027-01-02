@@ -97,6 +97,9 @@ def check(path, glossary):
                 E(f'{where}: srctext missing for {s["ref"]}')
             elif not re.match(r"^[A-Z][A-Za-z_]+\.\d+[ab]\.\d+(-(\d+[ab]\.)?\d+)?$", s["ref"]):
                 E(f'{where}: bad ref {s["ref"]}')
+            ent = src.get(s.get("ref")) or {}
+            if "s" in ent and len(ent["s"]) != len(ent.get("p", [])):
+                E(f'{where}: srctext "s" (segment ids) and "p" differ in length')
             steps = s.get("steps", [])
             if not steps:
                 E(f"{where}: no steps")
