@@ -38,6 +38,9 @@ ${extra.join('\n')}
 ${TAIL}
 המצגת כולה על ${title} בלבד: אם כותבים שם מסכת או דף בתגית או בכותרת, כותבים רק "${title}", בלי שם של מסכת או ספר אחר.
 קושיה שנשארה בגמרא בקשיא או בתיקו — לכתוב כך, ולא להציג תירוץ שלא נאמר.`;
+// Shekalim is Yerushalmi: other sources, and no Rashi
+window.mk0 = window.mk; window.mk = (t, r, x) => /^שקלים /.test(t) ? mk0(t, r, x).replace('רק לפי שלושת המקורות שנבחרו (הגמרא בספריא, עמוד א ו־ב, ודף החזרה שלנו)', 'רק לפי המקורות שנבחרו (התלמוד הירושלמי בספריא ודף החזרה שלנו). ההיקף הוא בדיוק מה שבדף החזרה שלנו, לא כל ההלכה שבספריא')
+  .replace('שום דבר מחוץ לגמרא, רש״י והדף שלנו', 'שום דבר מחוץ לגמרא ולדף שלנו. אין רש״י על מסכת זו: המפרשים הם שטיינזלץ, קרבן העדה ופני משה, ורק כפי שהם מובאים בדף שלנו') : mk0(t, r, x);
 window.makeDeck = async function (srcs, title, rows, go, extra) {
   if (!Array.isArray(extra) || extra.length !== rows.length) return 'no slide counts: use the line from slides_prompt.py --js';
   const tile = btn(document, /^מצגת$/); if (!tile) return 'no tile'; tile.click(); await sleep(1500);

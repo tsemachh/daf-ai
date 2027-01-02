@@ -23,9 +23,19 @@ for i, s in enumerate(d["sections"], 1):
         extra[-1] += "; השקף הראשון הוא המשנה כולה: " + " / ".join(m)
 if "--js" in sys.argv:   # sources: Sefaria pages are titled "<Name> 5a | …", our pages "<מסכת> ה׳ · …"
     sef = {"arachin": "Arakhin", "temurah": "Temurah", "keritot": "Keritot", "meilah": "Meilah", "kinnim": "Kinnim", "tamid": "Tamid",
-           "middot": "Middot", "niddah": "Niddah", "berachot": "Berakhot", "sukkah": "Sukkah", "bechorot": "Bekhorot", "beitzah": "Beitzah", "shabbat": "Shabbat", "eruvin": "Eruvin", "pesachim": "Pesachim", "yoma": "Yoma", "rosh-hashanah": "Rosh Hashanah", "taanit": "Taanit", "megillah": "Megillah", "moed-katan": "Moed Katan", "chagigah": "Chagigah"}[slug]
+           "middot": "Middot", "niddah": "Niddah", "berachot": "Berakhot", "sukkah": "Sukkah", "bechorot": "Bekhorot", "beitzah": "Beitzah", "shabbat": "Shabbat", "eruvin": "Eruvin", "pesachim": "Pesachim", "yoma": "Yoma", "rosh-hashanah": "Rosh Hashanah", "taanit": "Taanit", "megillah": "Megillah", "moed-katan": "Moed Katan", "chagigah": "Chagigah", "shekalim": "Jerusalem Talmud Shekalim"}[slug]
     j = lambda x: json.dumps(x, ensure_ascii=False)
-    print(f"await makeDeck({j([f'{sef} {daf}a |', f'{sef} {daf}b |', d.get('title', '') + ' ·'])}, {j(d.get('title', ''))}, {j([r.split(': ', 1)[1] for r in rows])}, true, {j(extra)})")
+    src = [f'{sef} {daf}a |', f'{sef} {daf}b |']
+    if slug == 'shekalim':   # Yerushalmi: the sources are the halachot that the page's refs touch (Sefaria titles them "… 1:4 |")
+        M = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'site/static/yeru-shekalim.json'), encoding='utf-8'))['seg']
+        hs = []
+        for s_ in d['sections']:
+            g = re.match(r'\w+\.(\d+)([ab])\.(\d+)(?:-(?:(\d+)([ab])\.)?(\d+))?$', s_.get('ref') or '')
+            if not g: continue
+            lo, hi = (int(g[1]), g[2], int(g[3])), (int(g[4] or g[1]), g[5] or g[2], int(g[6] or g[3]))
+            hs += [x[0].rsplit('.', 1)[0] for am, L in M.items() for k, x in enumerate(L, 1) if lo <= (int(am[:-1]), am[-1], k) <= hi]
+        src = [f'{sef} {h.replace(".", ":")} |' for h in dict.fromkeys(hs)]
+    print(f"await makeDeck({j(src + [d.get('title', '') + ' ·'])}, {j(d.get('title', ''))}, {j([r.split(': ', 1)[1] for r in rows])}, true, {j(extra)})")
     sys.exit()
 print(f"""מצגת למלמד על {d.get('title', '')} — רק לפי שלושת המקורות שנבחרו (הגמרא בספריא, עמוד א ו־ב, ודף החזרה שלנו).
 עקוב בדיוק אחרי רשימת הסוגיות של הדף שלנו, באותו סדר ובאותם שמות:
