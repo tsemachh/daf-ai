@@ -165,7 +165,7 @@ V_SWITCH = ('<div class="r-ver"><b>שתי גרסאות להשוואה:</b> '
             '<a href="{a}"{ca}>גרסה א׳ — לפי נושאים</a> · <a href="{b}"{cb}>גרסה ב׳ — הלכה אחר הלכה, לשון והסבר</a> (מומלצת)</div>')
 
 
-def render_v1(B, d, meta, work, glossary, sources):
+def render_v1(B, d, meta, work, glossary, sources, has_b=True, have=()):
     """Version A (topic layout, the daf page's structure), kept for comparison with the clause-by-clause version."""
     n = d["daf"]
     sl = f"rambam-{work}"
@@ -180,8 +180,17 @@ def render_v1(B, d, meta, work, glossary, sources):
                 .replace("שאלות הבנה על הדף", "שאלות חשיבה על הפרק").replace("מצגת הדף", "מצגת הפרק")
                 .replace("מהלך הדף", "מהלך הפרק").replace("הסיפור של הדף", "מבנה הפרק").replace("מפתח לסוגיה", "מפתח לנושא")
                 .replace("על מה הסוגיה", "על מה ההלכה").replace("מפת הסוגיות", "מפת הנושאים"))
-    sw = V_SWITCH.format(a="./", ca=' aria-current="page"', b="../", cb="")
+    sw = V_SWITCH.format(a="./", ca=' aria-current="page"', b="../", cb="") if has_b else ""
+    pn = "".join(f'<a class="back" href="../../{k}/a/">{fmt.format(hnum(k))}</a>'
+                 for k, fmt in ((n - 1, "→ פרק {}"), (n + 1, "פרק {} ←")) if k in have)
+    if pn:
+        html = html.replace(f'<section class="sugya" id="{d["key"]}-more"', f'<div class="pager">{pn}</div>\n<section class="sugya" id="{d["key"]}-more"', 1)
     return html.replace("<header>", '<link rel="stylesheet" href="../../../../rambam.css">' + sw + "\n<header>", 1)
+
+
+def card(B, n, href, d):
+    return (f'<a class="card" href="{href}"><span class="c-daf">פרק {hnum(n)}</span><span class="c-t">{B.esc(d["title"])}</span>'
+            f'<span class="c-s">{B.esc(re.sub("<[^>]+>", "", d["thesis"]))}</span></a>')
 
 
 def render_all(B, glossary, sources=None):
@@ -195,7 +204,8 @@ def render_all(B, glossary, sources=None):
         files = sorted(glob.glob(os.path.join(root, work, "*.json")), key=lambda f: int(os.path.basename(f)[:-5]))
         ds = [json.load(open(f, encoding="utf8")) for f in files]
         have = {d["perek"] for d in ds}
-        cards = []
+        v1s = {int(os.path.basename(f)[:-5]): json.load(open(f, encoding="utf8")) for f in glob.glob(os.path.join(root, work, "v1", "*.json"))}
+        cards = {}
         for d in ds:
             n = d["perek"]
             texts = json.load(open(os.path.join(root, work, "text", f"{n}.json"), encoding="utf8"))
@@ -205,20 +215,29 @@ def render_all(B, glossary, sources=None):
             out = os.path.join(B.DIST, "rambam", work, str(n))
             os.makedirs(out, exist_ok=True)
             html = render_page(B, d, meta, work, texts, have, glossary)
-            v1 = os.path.join(root, work, "v1", f"{n}.json")
-            if os.path.exists(v1):
+            if n in v1s:
                 html = html.replace("<header>", V_SWITCH.format(a="./a/", ca="", b="./", cb=' aria-current="page"') + "\n<header>", 1)
                 os.makedirs(os.path.join(out, "a"), exist_ok=True)
                 open(os.path.join(out, "a", "index.html"), "w", encoding="utf8").write(
-                    render_v1(B, json.load(open(v1, encoding="utf8")), meta, work, glossary, sources or {}))
+                    render_v1(B, v1s[n], meta, work, glossary, sources or {}, True, v1s))
             open(os.path.join(out, "index.html"), "w", encoding="utf8").write(html)
-            cards.append(f'<a class="card" href="./{n}/"><span class="c-daf">פרק {hnum(n)}</span><span class="c-t">{B.esc(d["title"])}</span>'
-                         f'<span class="c-s">{B.esc(re.sub("<[^>]+>", "", d["thesis"]))}</span></a>')
+            cards[n] = card(B, n, f"./{n}/", d)
+        for n in sorted(set(v1s) - have):   # chapters that exist only in the topic layout (version A)
+            d = v1s[n]
+            out = os.path.join(B.DIST, "rambam", work, str(n))
+            os.makedirs(os.path.join(out, "a"), exist_ok=True)
+            open(os.path.join(out, "a", "index.html"), "w", encoding="utf8").write(
+                render_v1(B, d, meta, work, glossary, sources or {}, False, v1s))
+            open(os.path.join(out, "index.html"), "w", encoding="utf8").write(
+                f'<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><title>{B.esc(d["title"])}</title>'
+                f'<link rel="canonical" href="{B.SITE_URL}/rambam/{work}/{n}/a/"><meta http-equiv="refresh" content="0;url=./a/">'
+                f'<a href="./a/">{B.esc(d["title"])}</a></html>')
+            cards[n] = card(B, n, f"./{n}/a/", d)
         idx = B.page(f"{meta['he']} לרמב״ם · {B.BRAND}", f"""<div class="wrap" id="app"><section>
 <a class="back" href="../../">→ דף הבית</a>
 <h1>{meta['he']} לרמב״ם</h1>
 <p class="thesis">דפי לימוד לפי פרקים: כל הלכה מחולקת לקטעים — לשון הרמב״ם ומיד אחריו ההסבר, עזרים ושאלות חשיבה.</p>
 <div class="cards">
-{chr(10).join(cards)}
+{chr(10).join(cards[k] for k in sorted(cards))}
 </div></section></div>""", f"{meta['he']} לרמב״ם — דפי לימוד", depth=2)
         open(os.path.join(B.DIST, "rambam", work, "index.html"), "w", encoding="utf8").write(idx)

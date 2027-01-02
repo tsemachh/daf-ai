@@ -41,3 +41,8 @@ HARD RULES
    the part where it is needed.
 6. Plain text in "t" (no HTML). HTML allowed in "x", "sum", "think", quiz.
 Reply: number of parts per halacha, that the join check passed, and anything you were unsure of.
+
+## Status (2027-01-02)
+Chapters 1-10 exist in version A (topic layout, `data_rambam/teshuva/v1/<n>.json`, page `/rambam/teshuva/<n>/a/`).
+Version B (clause by clause, this brief) exists for chapter 1 only; `rambam.py` shows the version switch only where both
+exist. Slides: chapter 1 only.
